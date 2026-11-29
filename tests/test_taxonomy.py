@@ -275,6 +275,87 @@ def test_bare_ownership_is_the_soft_skill_but_home_ownership_isnt():
     assert tx.canonical("employee ownership plan") is None
 
 
+@pytest.mark.parametrize("text, skill", [
+    # Skills review, Nov 29 2026: real posting wording.
+    ("React and Next.js on the web and React Native in the Wealth mobile app", "Next.js"),
+    ("React and Next.js on the web and React Native in the Wealth mobile app", "React Native"),
+    ("Ruby/Rails exposure is a plus for Lending", "Ruby on Rails"),
+    ("Our purchase applications use Ruby on Rails (Must have)", "Ruby on Rails"),
+    ("Excellent knowledge of Relational Databases, SQL and ORM technologies (JPA2, Hibernate)",
+     "ORM (Hibernate / Entity Framework)"),
+    ("ASP.NET WebForms, or Entity Framework is an asset", "ORM (Hibernate / Entity Framework)"),
+    ("event-driven microservices on RabbitMQ and AWS (SQS, SNS, Lambda)", "RabbitMQ"),
+    ("event-driven microservices on RabbitMQ and AWS (SQS, SNS, Lambda)", "event-driven architecture / message queues"),
+    ("Directory Tables, Scoped URLs, Snowpark", "Snowpark"),
+    ("deployed to Kubernetes through ArgoCD and monitored in Datadog", "Argo CD"),
+    ("contribute to the planned migration to AWS", "cloud migration"),
+    ("migrating legacy reporting platforms to cloud-based solutions", "cloud migration"),
+    ("Help design/build distributed real-time systems and features", "distributed systems"),
+    ("Good understanding of distributed computing principles", "distributed systems"),
+    ("Experience with test-driven development is a plus", "testing (unit/automated)"),
+    ("Strong understanding of QA methodologies, testing practices", "QA / UAT"),
+    ("Identify, document, and track defects; validate fixes", "defect tracking / management"),
+    ("Strong understanding of QA methodologies, testing practices, and defect management processes",
+     "defect tracking / management"),
+    ("test reports, traceability matrices, and compliance records", "requirements traceability"),
+    ("Worked on multithreaded applications", "multithreading / concurrency"),
+    ("a deep, practical understanding of concurrency models and memory management", "multithreading / concurrency"),
+    ("Work with AI coding tools, write clear specs, and critically review AI-generated code", "AI-assisted development"),
+    ("Experience with AI-assisted development tools such as GitHub Copilot", "AI-assisted development"),
+    ("Exposure to PLM/CAD integrations", "PLM (product lifecycle management)"),
+    ("Product Lifecycle Management (PLM) toolsets (e.g., Aras, Jira)", "PLM (product lifecycle management)"),
+    ("structured change-control environments (ITIL or equivalent)", "ITIL / IT service management"),
+    ("Experience using ITSM ticketing tools", "ITIL / IT service management"),
+    ("Certifications such as Certified Quality Analyst (CQA)", "QA certification (ISTQB / CQA)"),
+    ("ISTQB Foundation certification", "QA certification (ISTQB / CQA)"),
+    ("synthetic data creation, and data quality assurance", "synthetic data"),
+    ("Knowledge of supply chain, fulfillment, or logistics domains preferred", "supply chain / logistics"),
+    ("BOM structuring, supply chain operations, and inventory control", "supply chain / logistics"),
+    ("BOM structuring, supply chain operations, and inventory control", "manufacturing"),
+    ("engineering drawings, manufacturing instructions, BOMs, and work orders", "manufacturing"),
+    ("building predictive models for forecasting, churn prediction, fraud detection", "fraud detection / AML"),
+    ("Financial Crime, Anti-Money Laundering (AML), Fraud, and Security teams", "fraud detection / AML"),
+    ("You have strong design instincts, humility, hunger", "humility"),
+    ("Persistence, patience and a strong sense of responsibility", "patience"),
+])
+def test_nov_29_review_skills(text, skill):
+    assert skill in taxonomy.find(text)
+
+
+@pytest.mark.parametrize("text, wrong", [
+    ("routing across payment rails", "Ruby on Rails"),
+    ("build MicroK8s for on-rails K8s", "Ruby on Rails"),
+    ("a proud founding member of the Rails Foundation", "Ruby on Rails"),
+    ("Partner with Account Executives to multi-thread stakeholders", "multithreading / concurrency"),
+    ("Sales, Marketing, Product Line Management (PLM), Strategy", "PLM (product lifecycle management)"),
+    ("We use Tofu, a fraud detection tool, to validate the authenticity of applications", "fraud detection / AML"),
+    ("embed Indigenous Cultural Safety and Humility", "humility"),
+    ("DP World is pushing trade towards a seamless supply chain", "supply chain / logistics"),
+    ("event-driven marketing campaigns", "event-driven architecture / message queues"),
+    ("migrate data to the new schema", "cloud migration"),
+    # Oracle next to PLM is Seaspan's Oracle ERP, not the database.
+    ("functional testing for systems such as Oracle, PLM/CAD integrations", "SQL"),
+])
+def test_nov_29_review_false_matches(text, wrong):
+    assert wrong not in taxonomy.find(text)
+
+
+def test_nov_29_review_products_and_concepts():
+    assert "ERP (SAP/Oracle/Workday)" in taxonomy.find("systems such as Oracle, PLM/CAD integrations")
+    for name in ["multithreading / concurrency", "ORM (Hibernate / Entity Framework)",
+                 "event-driven architecture / message queues", "cloud migration", "defect tracking / management",
+                 "requirements traceability", "ITIL / IT service management", "AI-assisted development",
+                 "synthetic data", "supply chain / logistics", "QA certification (ISTQB / CQA)", "humility"]:
+        assert not _is_tool(name), name
+    for product, platform in [("Next.js", "React"), ("React Native", "React"), ("Ruby on Rails", "Ruby"),
+                              ("Snowpark", "Snowflake"), ("Argo CD", "Kubernetes")]:
+        assert _is_tool(product) and product in taxonomy.TOOL_TYPES, product
+        assert taxonomy.RELATED[product] == platform
+        assert taxonomy.category(platform), platform
+    for product in ["RabbitMQ", "PLM (product lifecycle management)"]:
+        assert _is_tool(product) and product in taxonomy.TOOL_TYPES, product
+
+
 def test_owasp_is_its_own_skill_not_data_privacy():
     from src.tailor import taxonomy as tx
 
