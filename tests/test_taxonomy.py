@@ -208,6 +208,124 @@ def test_new_skills(text, skill):
     assert skill in taxonomy.find(text)
 
 
+# Skills review, Nov 30 2026: real posting wording.
+@pytest.mark.parametrize("text, skill", [
+    ("Leverage Snowflake's unstructured data capabilities (Directory Tables, Scoped URLs, Snowpark)", "Snowpark"),
+    ("ETL/ELT processes using BigQuery, Cloud Storage, and Dataflow", "Google Cloud Storage"),
+    ("Cloud Run services and jobs, Cloud Scheduler", "Google Cloud Run / Cloud Functions"),
+    ("GCP services — Cloud Run, Cloud Functions, and Pub/Sub", "Google Cloud Run / Cloud Functions"),
+    ("Exposure to SQL Server, AWS or Azure, ASP.NET WebForms, or Entity Framework is an asset",
+     "ORM (Hibernate / Entity Framework)"),
+    ("Relational Databases, SQL and ORM technologies (JPA2, Hibernate) is a plus", "ORM (Hibernate / Entity Framework)"),
+    ("Experience with test-driven development is a plus", "testing (unit/automated)"),
+    ("Experience with test driven design and software test automation", "testing (unit/automated)"),
+    ("You will write and maintain tests, participate in code reviews", "testing (unit/automated)"),
+    ("1-5 years experience in Java, Shell, Python development", "Bash/Shell"),
+    ("Experience in Shell and Python", "Bash/Shell"),
+    ("Familiarity with REST APIs, Git, CI/CD, containers, Linux", "Docker"),
+    ("Familiarity with containers and orchestration (Docker, Kubernetes)", "Docker"),
+    ("Understanding of multithreaded architectures and synchronization principles", "concurrency / multithreading"),
+    ("Worked on multithreaded applications", "concurrency / multithreading"),
+    ("event-driven microservices on RabbitMQ and AWS (SQS, SNS, Lambda)", "RabbitMQ / message queues"),
+    ("event-driven microservices on RabbitMQ and AWS (SQS, SNS, Lambda)", "event-driven architecture"),
+    ("Pub/Sub or other event-streaming experience", "event-driven architecture"),
+    ("deployed to Kubernetes through ArgoCD and monitored in Datadog", "Argo CD / GitOps"),
+    ("Working knowledge of Kubernetes, containers, Helm and GitOps workflows", "Argo CD / GitOps"),
+    ("React and Next.js on the web and React Native in the Wealth mobile app", "Next.js"),
+    ("React and Next.js on the web and React Native in the Wealth mobile app", "React Native"),
+    ("Ruby/Rails exposure is a plus for Lending", "Ruby on Rails"),
+    ("Experience with Ruby, Ruby on Rails, Python, or Kotlin", "Ruby on Rails"),
+    ("Own reliable Bronze layer ingestion for your assigned sources", "medallion architecture (bronze / silver / gold)"),
+    ("medallion architecture (bronze, silver, gold)", "medallion architecture (bronze / silver / gold)"),
+    ("staging vs. modeled layers, incremental loads, deduplication, and idempotent design", "incremental loads / CDC"),
+    ("staging vs. modeled layers, incremental loads, deduplication, and idempotent design", "data quality / validation"),
+    ("Demonstrated experience analyzing and working with large datasets", "large datasets"),
+    ("Leverage AI-assisted development tools", "AI-assisted coding"),
+    ("critically review AI-generated code", "AI-assisted coding"),
+    ("Leverage AI coding assistants and agents to support development", "AI-assisted coding"),
+    ("Practical experience integrating third-party APIs (REST, OAuth2) into data workflows",
+     "authentication (OAuth / SSO)"),
+    ("Understanding of Okta SSO integration", "authentication (OAuth / SSO)"),
+    ("follow least-privilege access practices", "data privacy / security"),
+    ("Exposure to AI/NLQ, MMM modeling, and ML optimization layers", "marketing analytics / attribution"),
+    ("Awareness of privacy-compliant measurement (consent signals, server-side tracking)",
+     "marketing analytics / attribution"),
+    ("Direct experience with a major ad platform API (Google Ads, Meta Marketing API, or Microsoft Ads)",
+     "ad platforms (Google Ads / Meta Ads)"),
+    ("Prepare regular reports on fraud metrics, loss trends, and key risk indicators",
+     "risk management / regulatory compliance"),
+    ("Familiarity with machine learning concepts applied to fraud/risk modelling",
+     "risk management / regulatory compliance"),
+    ("hands-on experience with fraud prevention, chargeback mitigation in electronic payments",
+     "fraud detection / prevention"),
+    ("hands-on experience with fraud prevention, chargeback mitigation in electronic payments",
+     "payments (chargebacks / disputes)"),
+    ("consumer credit products, including onboarding, credit decisioning, repayments", "credit risk / lending"),
+    ("Prior experience in SCM, fulfillment, eCommerce, or retail industry analytics", "e-commerce"),
+    ("Knowledge of supply chain, fulfillment, or logistics domains preferred", "supply chain / logistics"),
+    ("Ability to work with large datasets, synthetic data creation, and data quality assurance", "synthetic data"),
+    ("Familiarity with structured change-control environments (ITIL or equivalent)", "ITIL / IT service management"),
+    ("Strong understanding of QA methodologies, testing practices, and defect management processes", "QA / UAT"),
+    ("Maintain testing documentation, including test reports, traceability matrices", "QA / UAT"),
+    ("Certifications such as Certified Quality Analyst (CQA).", "QA certification (ISTQB / CQA)"),
+    ("ISTQB Foundation certification", "QA certification (ISTQB / CQA)"),
+    ("Experience working with industrial or engineering systems (ERP, PLM, CAD integrations)",
+     "manufacturing systems (PLM / CAD / BOM)"),
+    ("manufacturing instructions, BOMs, and work orders", "manufacturing systems (PLM / CAD / BOM)"),
+])
+def test_nov_30_review_skills(text, skill):
+    assert skill in taxonomy.find(text)
+
+
+@pytest.mark.parametrize("text, wrong", [
+    ("React and Next.js on the web and React Native in the Wealth mobile app", None),
+    ("React Native in the Wealth mobile app", "React"),
+    ("routing across payment rails", "Ruby on Rails"),
+    ("including Duracell, McDonald's, Shell, DHL and Volvo", "Bash/Shell"),
+    ("Shell's business model between Trading and Products", "Bash/Shell"),
+    ("Amazon Web Services' Cloud Storage, AWS S3, is one of the largest", "Google Cloud Storage"),
+    ("Azure Cloud Storage accounts", "Google Cloud Storage"),
+    ("multi-thread stakeholders, neutralize architectural risk", "concurrency / multithreading"),
+    ("load shipping containers and cargo", "Docker"),
+    ("Sales, Marketing, Product Line Management (PLM), Strategy", "manufacturing systems (PLM / CAD / BOM)"),
+    ("Compensation: CA$90,000 - $120,000 CAD per year", "manufacturing systems (PLM / CAD / BOM)"),
+    ("managing indirect taxes, dispute resolution", "payments (chargebacks / disputes)"),
+    ("guidance from the CDC on infection control", "incremental loads / CDC"),
+    ("a seat on the Gold tier sponsors list", "medallion architecture (bronze / silver / gold)"),
+    ("Cloud Storage: AWS S3 with intelligent file organization", "Google Cloud Storage"),
+    ("the container's first run in the cloud runs nightly", "Google Cloud Run / Cloud Functions"),
+    ("Planned event logistics and promotion", "supply chain / logistics"),
+    ("Budget planning and logistics, coordinated with the VP Finance", "supply chain / logistics"),
+    ("OAuth 2.0 + JWT auth: Google login", "IAM (identity and access management)"),
+])
+def test_nov_30_review_false_matches(text, wrong):
+    if wrong:
+        assert wrong not in taxonomy.find(text)
+    else:
+        assert "React" in taxonomy.find(text)  # plain React still counts next to React Native
+
+
+def test_nov_30_review_products_and_concepts():
+    for product, platform in [("Snowpark", "Snowflake"), ("Google Cloud Run / Cloud Functions", "GCP"),
+                              ("Next.js", "React"), ("React Native", "React"), ("Ruby on Rails", "Ruby"),
+                              ("Argo CD / GitOps", "Kubernetes")]:
+        assert _is_tool(product), product
+        assert product in taxonomy.TOOL_TYPES, product
+        assert taxonomy.RELATED[product] == platform
+        assert taxonomy.category(platform), platform
+    for name in ["RabbitMQ / message queues", "ad platforms (Google Ads / Meta Ads)"]:
+        assert _is_tool(name) and name in taxonomy.TOOL_TYPES, name
+    for name in ["ORM (Hibernate / Entity Framework)", "concurrency / multithreading", "event-driven architecture",
+                 "medallion architecture (bronze / silver / gold)", "incremental loads / CDC", "large datasets",
+                 "AI-assisted coding", "ITIL / IT service management", "fraud detection / prevention",
+                 "payments (chargebacks / disputes)", "credit risk / lending", "e-commerce", "supply chain / logistics",
+                 "manufacturing systems (PLM / CAD / BOM)", "synthetic data", "QA certification (ISTQB / CQA)",
+                 "authentication (OAuth / SSO)"]:
+        assert not _is_tool(name), name
+    assert taxonomy.members("Google Ads, Meta Ads, and Microsoft/Bing Ads APIs")["ad platforms (Google Ads / Meta Ads)"] \
+        == {"Google Ads", "Meta Ads", "Microsoft Ads"}
+
+
 def test_new_concepts_are_not_tier_score_tools():
     # Practices and domain knowledge aren't tools a posting can list as alternatives.
     for name in ["debugging / troubleshooting", "code review", "requirements gathering",
