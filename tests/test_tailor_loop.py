@@ -557,6 +557,33 @@ def test_gap_round_builds_on_a_letter_round(tmp_path, monkeypatch):
     assert fb and fb["round"] == 3 and fb["build_on"] == 2
 
 
+def test_no_gap_round_after_a_repair_round_that_changed_nothing(tmp_path, monkeypatch):
+    # Numrah, Dec 1 2026: next-round stopped on an unchanged round 3, then extra-round asked for
+    # round 4 with the same items, which changed nothing again.
+    import src.tailor.grade as grade
+    from src.tailor.loop import gap_round
+
+    app = new_app(tmp_path)
+    add_round(app, 1, 60, ats=55)
+    add_round(app, 2, 62, ats=56)
+    add_round(app, 3, 62, ats=56)
+    write_json(app / "drafts" / "r3" / "feedback.json", {"round": 3, "build_on": 2})
+    write_json(app / "app.json", {"history": [], "best_round": 2})
+    write_json(app / "requirements.json", {"requirements": []})
+    for n in (2, 3):
+        (app / "drafts" / f"r{n}" / "resume.yaml").write_text("summary:\n  text: Analyst.\n", encoding="utf-8")
+    line = {"id": "ats.unused", "sentence": "Use the posting's own words ...: SQL.", "sections": ["summary"]}
+    monkeypatch.setattr(grade, "graded_evidence", lambda *a: {})
+    monkeypatch.setattr(grade, "_vault_wording", lambda *a: None)
+    monkeypatch.setattr(grade, "ats_gap", lambda *a, **k: {"unused": ["SQL"], "unused_soft": [], "ceiling": 80.0})
+    monkeypatch.setattr(grade, "ats_score", lambda *a: {"total": 56.0})
+    monkeypatch.setattr(grade, "ats_gap_lines", lambda *a: [line])
+    assert gap_round(app, CFG) is None
+    # Round 3 did change the resume: the gap round is still due.
+    (app / "drafts" / "r3" / "resume.yaml").write_text("summary:\n  text: SQL analyst.\n", encoding="utf-8")
+    assert gap_round(app, CFG)["round"] == 4
+
+
 def test_gap_round_asked_for_when_the_best_round_is_far_under_reach(tmp_path, monkeypatch):
     import src.tailor.grade as grade
     from src.tailor.loop import gap_round, pending_round
