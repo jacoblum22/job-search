@@ -281,3 +281,39 @@ def test_owasp_is_its_own_skill_not_data_privacy():
     assert tx.canonical("OWASP Top 10") == "secure coding / OWASP"
     assert tx.canonical("secure coding practices") == "secure coding / OWASP"
     assert tx.canonical("data security") == "data privacy / security"
+
+
+# Daily review, Dec 1 2026.
+@pytest.mark.parametrize("text, skill", [
+    ("Experience or exposure to HR data and People Analytics is strongly preferred", "people analytics / HR data"),
+    ("Experience with employee lifecycle surveys", "people analytics / HR data"),
+    ("Analyze engagement survey, exit interview and other feedback data", "people analytics / HR data"),
+    ("Experience with Tricentis Tosca or a comparable automation tool", "Tricentis Tosca"),
+    ("Experience with Temenos T24 or another core banking platform", "core banking systems (Temenos / Fiserv)"),
+    ("implementing the Fiserv DNA core banking platform", "core banking systems (Temenos / Fiserv)"),
+    ("add or maintain automated regression checks using our existing automation framework",
+     "testing (unit/automated)"),
+    ("Design test scenarios, prepare test data", "QA / UAT"),
+    ("Fluent in how LLM agents work: prompts, tool calls, context handling", "AI agents / agentic AI / MCP"),
+])
+def test_dec_1_review_matches(text, skill):
+    assert skill in taxonomy.find(text)
+
+
+@pytest.mark.parametrize("text, wrong", [
+    ("add or maintain automated regression checks using our existing automation framework", "regression"),
+    ("run the regression pack before each release", "regression"),
+    ("configuring autoscaling, and troubleshooting cluster issues", "Tricentis Tosca"),
+    ("Interest in developing expertise in SAP S/4HANA and Tricentis qTest", "Tricentis Tosca"),
+    ("Temenos is a global leader in banking technology", "core banking systems (Temenos / Fiserv)"),
+    ("validation requirements when handling identity, access, and employee data", "people analytics / HR data"),
+])
+def test_dec_1_review_false_matches(text, wrong):
+    assert wrong not in taxonomy.find(text)
+
+
+def test_dec_1_review_types():
+    assert not _is_tool("people analytics / HR data")
+    for name in ["Tricentis Tosca", "core banking systems (Temenos / Fiserv)"]:
+        assert _is_tool(name), name
+        assert name in taxonomy.TOOL_TYPES, name
