@@ -200,7 +200,7 @@ T = [
 ("Cloud & DevOps","MLflow",r"mlflow"),
 # Regression testing is re-running tests after a change, not statistical regression.
 ("Cloud & DevOps","testing (unit/automated)",r"unit test|automated test|test automation|pytest|\btdd\b|(?-i:\bBDD\b)|behaviou?r.driven"
- r"|regression test|integration test|end.to.end test"),
+ r"|regression (?:test|checks?)|integration test|end.to.end test"),
 ("Cloud & DevOps","microservices",r"microservice"),
 ("Cloud & DevOps","distributed systems",r"distributed system"),
 # ML / stats methods
@@ -210,7 +210,7 @@ T = [
 ("ML & statistics","descriptive statistics / correlation",r"descriptive statistic|standard deviation|\bmedian\b(?! (?:salary|pay|base|compensation|income))"
  r"|\bcorrelations?\b(?! rules)|\bquartiles?\b|trendline"),
 ("ML & statistics","predictive modeling",r"predictive|forecast"),
-("ML & statistics","regression",r"regression(?! test| suites?)(?!,? (?:acceptance|integration|system|unit|smoke)\b)"),
+("ML & statistics","regression",r"regression(?! test| suites?| checks?| packs?)(?!,? (?:acceptance|integration|system|unit|smoke)\b)"),
 ("ML & statistics","classification",r"classification|classifier"),
 # Kubernetes, Hadoop and "clustered data processing" clusters are compute, not the method.
 ("ML & statistics","clustering/segmentation",r"clustering(?! (?:and|or) (?:high availability|replication|failover))|cluster analysis|k.means|segmentation"),
@@ -282,6 +282,8 @@ T = [
 ("Business tools","Marketo",r"marketo"),
 ("Business tools","Agentforce",r"agentforce"),
 # The terminal and data, not the company: "At Bloomberg, we..." isn't a skill.
+# Bare "Temenos" is the vendor describing itself in its own postings, not the system.
+("Business tools","core banking systems (Temenos / Fiserv)",r"core banking (?:systems?|platforms?|data)|temenos (?:t24|transact)|fiserv dna"),
 ("Business tools","Bloomberg",r"bloomberg (?:terminal|bql|api|data license)|(?-i:(?<!At )(?<!at )\bBloomberg\b(?=[,)]| (?:and|or|is (?:desired|an asset|required|preferred))\b))"
  r"|(?<=, )bloomberg\b|(?<=and )bloomberg\b"),
 ("Business tools","GIS",r"\bgis\b|arcgis|geospatial"),
@@ -289,10 +291,10 @@ T = [
 ("Business tools","SharePoint",r"sharepoint"),
 ("Data platforms","GraphQL",r"graphql"),
 ("Data platforms","JSON",r"\bjson\b"),
-("ML & statistics","AI agents / agentic AI / MCP",r"agentic|ai agents?|\bmcp\b|model context protocol|langgraph|tool.calling|function.calling|\btool.use\b"),
+("ML & statistics","AI agents / agentic AI / MCP",r"agentic|ai agents?|\bmcp\b|model context protocol|langgraph|tool.call(?:ing|s)\b|function.calling|\btool.use\b"),
 ("Cloud & DevOps","SDLC",r"\bsdlc\b|software development life ?cycle"),
 ("Cloud & DevOps","networking (TCP/IP)",r"tcp/ip|\btcp\b|\budp\b|networking protocols"),
-("Cloud & DevOps","QA / UAT",r"\buat\b|user acceptance|quality assurance|acceptance testing|manual testing|exploratory testing|test (?:cases|plans)\b"
+("Cloud & DevOps","QA / UAT",r"\buat\b|user acceptance|quality assurance|acceptance testing|manual testing|exploratory testing|test (?:cases|plans|scenarios)\b"
  r"|\b(?:acceptance|exploratory)\b[^.\n]{0,50}\btests\b"),
 # Data work and engineering practice (Oct 19 2026, from an audit of the 73 A-tier postings).
 ("Data platforms","data transformation / preparation",r"data (?:transformations?|preparation|prep|wrangling|manipulation|munging)|transform(?:s|ed|ing)? (?!(?:the way|how) )(?:[\w-]+ ){0,2}data\b|prepar(?:e|ing) data|\bwrangl"),
@@ -330,6 +332,8 @@ T = [
 ("Cloud & DevOps","Postman",r"(?-i)\bPostman\b"),
 ("Cloud & DevOps","JMeter / k6",r"jmeter|(?-i:\bk6\b)"),
 ("Cloud & DevOps","Jest / Vitest",r"(?-i)\bJest\b|\b[Vv]itest\b"),
+# \b so "autoscaling" doesn't match. Bare "Tricentis" isn't Tosca: Tricentis also makes qTest (test management).
+("Cloud & DevOps","Tricentis Tosca",r"\btosca\b"),
 ("Cloud & DevOps","performance / load testing",r"performance test(?:s|ing)?\b|load test(?:s|ing)?\b"),
 ("Cloud & DevOps","threat modeling / penetration testing",r"threat model|penetration test|\bpen ?test"),
 # The practice. "Azure DevOps" is the CI/CD product (above).
@@ -376,6 +380,9 @@ T = [
 # B2B marketing's lead funnel. Uppercase MQL only; "SQLs" is left out, it reads as the language.
 ("Domain knowledge","demand generation / lead funnel (MQLs)",r"demand gen(?:eration)?\b|(?-i:\bMQLs?\b)|marketing.qualified leads?"
  r"|(?:marketing|sales|lead) funnels?"),
+# Not bare "employee data": that's usually privacy or HR-admin wording.
+("Domain knowledge","people analytics / HR data",r"people analytics|workforce analytics|\bhr (?:data|analytics|metrics)\b|human resources (?:data|analytics)"
+ r"|employee (?:engagement |lifecycle |exit |pulse )?surveys?|engagement surveys?"),
 ("Domain knowledge","epidemiology / biostatistics",r"epidemiolog|biostatistic"),
 # Uppercase IoT: "NYSE: IOT" is a ticker.
 ("Domain knowledge","IoT / sensor data",r"(?-i:\bIoT\b)|internet of things|sensor data"),
@@ -480,7 +487,7 @@ _TYPES = {
                        "Amazon EMR", "Amazon EC2", "AWS CloudFormation", "Google Cloud Composer", "Google Cloud Storage",
                        "Google Cloud Dataflow / Apache Beam", "Google Cloud Pub/Sub", "Amazon SQS / SNS", "Amazon ECS",
                        "AWS API Gateway", "Amazon CloudWatch", "Amazon RDS", "Azure OpenAI"],
-    "test tool": ["Playwright", "Selenium", "Cypress", "Postman", "JMeter / k6", "Jest / Vitest"],
+    "test tool": ["Playwright", "Selenium", "Cypress", "Postman", "JMeter / k6", "Jest / Vitest", "Tricentis Tosca"],
     "ML / AI platform": ["Amazon SageMaker", "Azure Machine Learning", "Vertex AI", "MLflow", "Databricks",
                          "Amazon Bedrock", "Snowflake Cortex", "Dataiku", "Azure OpenAI"],
     "DevOps tool": ["Docker", "Kubernetes", "CI/CD", "Git", "Terraform/IaC", "Linux/Unix", "Datadog", "Ansible / Puppet",
@@ -491,7 +498,8 @@ _TYPES = {
                           "ServiceNow", "Stripe", "test management (TestRail, qTest, Xray)",
                           "project controls (Primavera P6, EcoSys)",
                           "Microsoft Power Platform", "Power Apps", "Power Automate", "Power Query", "Dataverse",
-                          "Anaplan", "Marketo", "Agentforce", "Bloomberg", "Acumatica"],
+                          "Anaplan", "Marketo", "Agentforce", "Bloomberg", "Acumatica",
+                          "core banking systems (Temenos / Fiserv)"],
 }
 # Entries above that bundle several different tools. The bundle says a posting wants this kind of tool;
 # MEMBERS says which one. Having one member covers the entry only partly for a posting that names a
