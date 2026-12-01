@@ -603,6 +603,24 @@ def test_letter_gap_with_a_bridge_names_a_tool_it_denies(tmp_path):
     assert len(msgs) == 1 and "Power BI" in msgs[0]
 
 
+def test_letter_naming_the_role_claims_no_skill_in_its_title(tmp_path):
+    # The opener must name the role; a skill word in the title ("Quantitative") is not a claim there.
+    app, cfg = make_app(tmp_path)
+    req = read_json(app / "requirements.json")
+    req["title"] = "Quantitative Retail Analyst"
+    write_json(app / "requirements.json", req)
+    put_draft(app, base_data(cfg))
+    paras = [dict(p) for p in LETTER["paragraphs"]]
+    paras[0] = {**paras[0], "text": "I'm applying for the Quantitative Retail Analyst role at Contoso."}
+    write_letter(app, with_(paragraphs=paras))
+    assert not any(c["code"] == "invented_skill" for c in run_check(app, 1, cfg, None)["criticals"])
+    # The same words as a claim about the candidate are still checked.
+    paras[0] = {**paras[0], "text": "I'm a Quantitative Retail Analyst applying to Contoso."}
+    write_letter(app, with_(paragraphs=paras))
+    msgs = [c["message"] for c in run_check(app, 1, cfg, None)["criticals"] if c["code"] == "invented_skill"]
+    assert any("quantitative" in m for m in msgs)
+
+
 def test_letter_keen_sentence_may_name_any_skill_in_a_must_term(tmp_path):
     # "Snowflake SQL" names SQL and Snowflake; canonical() gives only SQL, so Snowflake was "invented".
     app, cfg = make_app(tmp_path)

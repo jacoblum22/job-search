@@ -194,6 +194,11 @@ def run_letter_checks(app_dir: Path, rnd: int, cfg: dict[str, Any], ctx: dict[st
                   for s in taxonomy.find(t) | {taxonomy.canonical(t) or t}}
     posting_terms = {s for t in _terms(req) for s in taxonomy.find(t) | {taxonomy.canonical(t) or t}}
     confirmed = ctx.get("confirmed") or set()
+    # Naming the role applied for (paragraph 1 must, _name_missing) claims no skill its title names:
+    # "the Quantitative Equity Developer role" isn't quantitative analysis (CC&L, Dec 1 2026).
+    title = str(req.get("title") or "").strip()
+    roles = sorted({t for t in (title, re.split(r"[(\[,|]| - ", title)[0].strip()) if t}, key=len, reverse=True)
+    role_re = re.compile(r"\b(?:the|your|this)\s+(?:" + "|".join(map(re.escape, roles)) + r")", re.I) if roles else None
 
     cited_fact = False
     for i, p in enumerate(paras):
@@ -233,7 +238,8 @@ def run_letter_checks(app_dir: Path, rnd: int, cfg: dict[str, Any], ctx: dict[st
         keen_ok |= {s for m in _DENIED.finditer(text) for s in taxonomy.find(m.group(1)) & posting_terms}
         # As on the resume, a confirmed (skill, passage) pair backs the skill where that passage is cited.
         srcs = p.get("sources") or []
-        for skill in sorted(taxonomy.find(text) - vault_skills - fact_skills - keen_ok):
+        claim_text = role_re.sub(" ", text) if role_re else text
+        for skill in sorted(taxonomy.find(claim_text) - vault_skills - fact_skills - keen_ok):
             if taxonomy.is_hard(skill) and not any((rejects.key(skill), sid) in confirmed for sid in srcs):
                 crit("invented_skill", f"{where}: mentions {skill}, which the passages it cites don't back", where, term=skill)
         for m in _FAMILIAR.finditer(text):

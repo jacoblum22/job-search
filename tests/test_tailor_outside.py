@@ -244,6 +244,9 @@ def test_parse_notes_reads_the_skills_own_verdicts():
                         "## Cover letter\n\n1. **It never names the role or the company.** Open with it.\n\n"
                         "**Questions only you can answer**\n\n1. How many sources?\n")
     assert first["verdict"] == "not yet"
+    # A hyphenated "-ready" describes the posting, not the draft.
+    assert parse_notes("**Verdict:** A fair fit. The role wants client-ready reports and the "
+                       "materials show none, so apply.\n")["verdict"] == "not yet"
     assert first["sections"]["cover letter"][0].startswith("**It never names the role")
     assert first["sections"]["questions only you can answer"] == ["How many sources?"]
 

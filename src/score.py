@@ -76,7 +76,9 @@ _LANGUAGE_RE = re.compile(r"\b(" + "|".join(_LANGUAGES) + r")\b", re.IGNORECASE)
 # The line asks the candidate to speak or write it, not just mentions it.
 _LANGUAGE_ASK_RE = re.compile(
     r"fluen|bilingual|proficien|\bnative\b|\b[BC][12] level|(?:spoken|oral) and written|written and (?:spoken|oral)"
-    r"|communicate (?:\w+ ){0,2}in\b|-speaking\b.*\b(?:required|mandatory)|\b(?:required|mandatory|must)\b",
+    r"|communicate (?:\w+ ){0,2}in\b|-speaking\b.*\b(?:required|mandatory)|\b(?:required|mandatory|must)\b"
+    # "Be an Arabic speaker" as must-have 1 (Numrah, Dec 1 2026), "ability to speak Korean".
+    r"|\ban? \w+ speaker\b|\b(?:able|ability) to speak\b",
     re.IGNORECASE,
 )
 # Wanted but not needed, needed only somewhere else, or a test the employer may give.

@@ -152,6 +152,11 @@ def gap_round(app_dir: Path, cfg: dict[str, Any]) -> dict[str, Any] | None:
         return None
     if any(_feedback(app_dir, n).get("revisit") and _feedback(app_dir, n).get("build_on") == best for n in dirs):
         return None
+    # A repair round on the best round that changed nothing had these same items and found nothing it
+    # could honestly change; a gap round would repeat it (Numrah, Dec 1 2026: rounds 3 and 4).
+    if any(n != best and not _feedback(app_dir, n).get("letter_only")
+           and int(_feedback(app_dir, n).get("build_on") or 0) == best and unchanged(app_dir, n, best) for n in dirs):
+        return None
     req = read_json(app_dir / "requirements.json")
     evidence = graded_evidence(app_dir, cfg, req)
     data = load_resume(rdir / "resume.yaml")

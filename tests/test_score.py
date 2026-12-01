@@ -314,6 +314,8 @@ def test_required_language_skipped():
         "* Fully bilingual (English/French)",
         "• Spanish-speaking candidates mandatory",
         "* Ability to communicate effectively in French in a bilingual environment.",
+        "1. **Be an Arabic speaker**",
+        "* Ability to speak Korean with clients",
     ]:
         r = _score("Data Analyst", line + "\n" + desc)
         assert r.tier == "skip", line
@@ -329,6 +331,8 @@ def test_optional_language_not_skipped():
         "complete an attribute-based assessment and other skills test (such as simulation, coding, French proficiency)",
         "bilingualism (French, English, both oral and written) is required **for Quebec only**",
         "* Excellent written and verbal communication skills in English.",
+        "* You'll support our Spanish-speaking customers",
+        "* Being a French speaker is an asset",
     ]:
         assert _score("Data Analyst", line + "\n" + desc).tier != "skip", line
 
