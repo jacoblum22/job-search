@@ -275,6 +275,59 @@ def test_bare_ownership_is_the_soft_skill_but_home_ownership_isnt():
     assert tx.canonical("employee ownership plan") is None
 
 
+@pytest.mark.parametrize("text, skill", [
+    # Daily review, Dec 2 2026: real posting wording.
+    ("Develop production-grade automation scripts, CLI tools, Helm charts, and reference architectures", "Helm"),
+    ("Experience deploying applications to Kubernetes via Helm", "Helm"),
+    ("Familiarity with Redshift, Gong, ZoomInfo, Slack, integration platforms", "Gong"),
+    ("Familiarity with Redshift, Gong, ZoomInfo, Slack, integration platforms", "ZoomInfo"),
+    ("sales tech stack (Salesforce CRM, HubSpot, Gong, ZoomInfo, LeanData, and Clay)", "Gong"),
+    ("Familiarity with logical solvers, intermediate representation design or domain-specific languages",
+     "compilers / intermediate representations"),
+    ("design compiler IRs and lowering strategies", "compilers / intermediate representations"),
+    ("System Software Engineer for GCC/LLVM compiler, tooling, and ecosystem",
+     "compilers / intermediate representations"),
+    ("Demonstrated ability to think critically and pay attention to details.", "critical thinking"),
+    ("Skilled at using analytical tools such as Excel, Access, Word and SPSS on a desktop.", "Microsoft Access"),
+    ("Skilled at using analytical tools such as Excel, Access, Word and SPSS on a desktop.", "Microsoft Word"),
+    ("Proficiency in Excel and Access for data analysis", "Microsoft Access"),
+    ("Build AI assistants and agents for account research", "AI agents / agentic AI / MCP"),
+    ("Production-level Python and PyTorch skills, along with the Transformers ecosystem.", "Hugging Face"),
+    ("data science and AI libraries such as PyTorch and Transformers.", "Hugging Face"),
+])
+def test_dec_02_review_matches(text, skill):
+    assert skill in taxonomy.find(text)
+
+
+@pytest.mark.parametrize("text, wrong", [
+    ("the Maintenance and Compliance (M&C) product team at Helm, you will design", "Helm"),
+    ("one of Helm CONNECT's most widely adopted product lines", "Helm"),
+    ("ensure design and coding adhere to Helm's standards", "Helm"),
+    ("Since 1999, Helm Operations has been developing", "Helm"),
+    ("lead the team at the helm of our data platform", "Helm"),
+    ("ZoomInfo is hiring a FinOps Engineer", "ZoomInfo"),
+    ("The Infrastructure Engineering group (IE) at ZoomInfo is responsible", "ZoomInfo"),
+    ("We power AI agents for Clay, Zoominfo, Dun & Bradstreet", "ZoomInfo"),
+    ("At Gong, we build revenue intelligence", "Gong"),
+    ("obsessed with computers, programming, big data, databases, compilers, hardware",
+     "compilers / intermediate representations"),
+    ("We also understand that thinking critically about AI in its current forms will help us",
+     "critical thinking"),
+    ("Proficiency in Excel, Access controls and permissions", "Microsoft Access"),
+    ("familiarity with Transformers and Mixtures of Experts (MoE)", "Hugging Face"),
+])
+def test_dec_02_review_false_matches(text, wrong):
+    assert wrong not in taxonomy.find(text)
+
+
+def test_dec_02_review_products_and_concepts():
+    assert not _is_tool("compilers / intermediate representations")
+    for name in ["Helm", "Gong", "ZoomInfo"]:
+        assert _is_tool(name), name
+        assert name in taxonomy.TOOL_TYPES, name
+    assert taxonomy.RELATED["Helm"] == "Kubernetes"
+
+
 def test_owasp_is_its_own_skill_not_data_privacy():
     from src.tailor import taxonomy as tx
 
