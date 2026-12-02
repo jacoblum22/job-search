@@ -62,7 +62,8 @@ T = [
 ("Libraries","PyTorch",r"pytorch|\btorch\b"),
 ("Libraries","TensorFlow/Keras",r"tensorflow|\bkeras\b"),
 ("Libraries","XGBoost/LightGBM",r"xgboost|lightgbm|catboost|gradient boost"),
-("Libraries","Hugging Face",r"hugging ?face|transformers library"),
+# Capitalised "Transformers" alone is usually the architecture; next to PyTorch it's the library.
+("Libraries","Hugging Face",r"hugging ?face|transformers (?:library|ecosystem)|(?-i:(?<=PyTorch and )Transformers\b)"),
 ("Libraries","JAX",r"(?-i)\b(?:JAX|Jax)\b"),
 ("Libraries","spaCy / NLTK",r"\b(?:med)?spacy\b|\bnltk\b"),
 ("Libraries","vLLM",r"\bvllm\b"),
@@ -192,6 +193,8 @@ T = [
 ("Cloud & DevOps","Vertex AI",r"vertex ai"),
 ("Cloud & DevOps","Docker",r"docker|containeri[sz]"),
 ("Cloud & DevOps","Kubernetes",r"kubernetes|\bk8s\b"),
+# Capitalised only: "at the helm" is the idiom, and Helm (Helm CONNECT) is also a maritime software company.
+("Cloud & DevOps","Helm",r"(?-i)(?<!at )(?<!the )\bHelm\b(?! CONNECT| Operations|['’]s)|\bhelm charts?\b"),
 ("Cloud & DevOps","CI/CD",r"ci/cd|continuous integration|continuous deliver|github actions|jenkins|azure devops|azure pipelines"),
 ("Cloud & DevOps","Git",r"\bgit\b|github(?! copilot)|gitlab|bitbucket|version control"),
 ("Cloud & DevOps","Terraform/IaC",r"terraform|infrastructure as code"),
@@ -248,10 +251,14 @@ T = [
 ("Business tools","Visio / diagramming",r"\bvisio\b|lucidchart|draw\.io|\bmiro\b"),
 # A bare "Access" or "Word" only counts as the Microsoft tool when it is the whole term
 # (a posting's tools list), never as a word inside a sentence ("access tokens").
-("Business tools","Microsoft Access",r"microsoft access|ms access|access database|^access$"),
+# ...or a capitalised "Access" in a list with Excel or Word ("Excel, Access, Word and SPSS").
+("Business tools","Microsoft Access",r"microsoft access|ms access|access database|^access$"
+ r"|(?-i:(?:(?<=Excel, )|(?<=Excel and )|(?<=Word, )|(?<=Word and ))Access\b(?! (?:to|controls?|management)\b)"
+ r"|\bAccess\b(?=,? (?:and |or )?(?:Word|Excel|SPSS)\b))"),
 # "Word" and "Outlook" are capitalised and sit in a list of Office apps; the plain words aren't tools.
 ("Business tools","Microsoft Word",r"(?-i)[Mm]icrosoft [Ww]ord|MS Word|^[Ww]ord$|\bWord\b(?=[^.\n]{0,40}\b(?:Excel|PowerPoint|Outlook|OneNote|Access)\b)"
- r"|(?<=Excel, )Word\b|(?<=Excel and )Word\b|(?<=Excel & )Word\b|(?<=Outlook, )Word\b|(?<=PowerPoint, )Word\b"),
+ r"|(?<=Excel, )Word\b|(?<=Excel and )Word\b|(?<=Excel & )Word\b|(?<=Outlook, )Word\b|(?<=PowerPoint, )Word\b"
+ r"|(?<=Access, )Word\b|(?<=Access and )Word\b"),
 ("Business tools","Microsoft Outlook",r"(?-i)[Mm]icrosoft Outlook|MS Outlook|^Outlook$|\bOutlook\b(?=[^.\n]{0,40}\b(?:Excel|PowerPoint|Word|OneNote|Teams)\b)"
  r"|(?<=Excel, )Outlook\b|(?<=Word, )Outlook\b|(?<=PowerPoint, )Outlook\b|(?<=\()Outlook\b"),
 ("Business tools","Microsoft PowerPoint",r"powerpoint"),
@@ -281,6 +288,9 @@ T = [
 ("Business tools","Acumatica",r"acumatica"),
 ("Business tools","Marketo",r"marketo"),
 ("Business tools","Agentforce",r"agentforce"),
+# Sales tools. Not the employers themselves: "At Gong", "ZoomInfo is hiring", a customer list.
+("Business tools","Gong",r"(?-i)(?<!At )(?<!at )\bGong\b(?!\.io| is\b)"),
+("Business tools","ZoomInfo",r"(?<!at )(?<!for clay, )\bzoominfo\b(?! is\b)"),
 # The terminal and data, not the company: "At Bloomberg, we..." isn't a skill.
 ("Business tools","Bloomberg",r"bloomberg (?:terminal|bql|api|data license)|(?-i:(?<!At )(?<!at )\bBloomberg\b(?=[,)]| (?:and|or|is (?:desired|an asset|required|preferred))\b))"
  r"|(?<=, )bloomberg\b|(?<=and )bloomberg\b"),
@@ -289,7 +299,7 @@ T = [
 ("Business tools","SharePoint",r"sharepoint"),
 ("Data platforms","GraphQL",r"graphql"),
 ("Data platforms","JSON",r"\bjson\b"),
-("ML & statistics","AI agents / agentic AI / MCP",r"agentic|ai agents?|\bmcp\b|model context protocol|langgraph|tool.calling|function.calling|\btool.use\b"),
+("ML & statistics","AI agents / agentic AI / MCP",r"agentic|ai (?:assistants? and )?agents?|\bmcp\b|model context protocol|langgraph|tool.calling|function.calling|\btool.use\b"),
 ("Cloud & DevOps","SDLC",r"\bsdlc\b|software development life ?cycle"),
 ("Cloud & DevOps","networking (TCP/IP)",r"tcp/ip|\btcp\b|\budp\b|networking protocols"),
 ("Cloud & DevOps","QA / UAT",r"\buat\b|user acceptance|quality assurance|acceptance testing|manual testing|exploratory testing|test (?:cases|plans)\b"
@@ -312,6 +322,9 @@ T = [
 # The CS fundamentals. "Create and populate data structures using schema definition languages" is data modelling.
 ("Languages","data structures / algorithms",r"data structures(?=[^.\n]{0,40}algorithm)|algorithms?[^.\n]{0,30}data structures"
  r"|(?:knowledge|foundation|understanding|fundamentals) (?:of |in )?data structures"),
+# Compiler work. Bare "compilers" is left out: it sits in culture blurbs ("databases, compilers, hardware").
+("Languages","compilers / intermediate representations",r"(?:ai|ml|optimi[sz]ing) compilers?|compiler (?:engineer\w*|optimi[sz]ation|irs?\b|passes"
+ r"|design|development|software|backend|frontend|infrastructure|toolchains?)|\bmlir\b|\bllvm\b|intermediate representations?"),
 ("Data platforms","data engineering",r"data engineering"),
 ("Data platforms","analytics engineering",r"analytics engineer"),
 ("Data platforms","data migration",r"data migrations?|migrat(?:e|ing|ion of) (?:the )?data\b"),
@@ -386,7 +399,8 @@ T = [
 ("Soft skills","stakeholder management",r"stakeholder|relationships with (?:key |our )?(?:internal|external|partners|clients|customers)|partner relationships"),
 ("Soft skills","attention to detail",r"attention to detail|detail.oriented|meticulous"),
 ("Soft skills","analytical thinking",r"analytical"),
-("Soft skills","critical thinking",r"critical thinking"),
+# Not one employer's AI-policy line ("thinking critically about AI in its current forms").
+("Soft skills","critical thinking",r"critical thinking|\bthink critically|thinking critically(?! about ai in its)"),
 ("Soft skills","presentation / storytelling",r"present(?:ation|ing|ed) (?:skills|findings|results|insights|to)|storytelling|\bpresentations?\b(?! layer)"),
 ("Soft skills","time management / prioritization",r"time management|prioriti[sz]|multi.?task|deadlines|multiple (?:tasks|projects|priorities)|competing priorities|several (?:projects|tasks|things) at once"),
 ("Soft skills","independent / self-starter",r"independently|self.starter|self.motivated|self.directed|self.driven|autonomous|initiative|(?:minimal|limited|little) supervision|on (?:your|my|their) own"),
@@ -445,7 +459,7 @@ RELATED = {"AWS S3": "AWS", "AWS Lambda": "AWS", "Amazon SageMaker": "AWS", "Ama
            "SQL stored procedures": "SQL", "Amazon SQS / SNS": "AWS", "Amazon ECS": "AWS",
            "Delta Lake": "Databricks", "Unity Catalog": "Databricks", "Snowflake Cortex": "Snowflake",
            "Dataform": "GCP", "Agentforce": "Salesforce/CRM", "ELK Stack": "Elasticsearch",
-           "SOQL": "Salesforce/CRM", "Acumatica": "ERP (SAP/Oracle/Workday)"}
+           "SOQL": "Salesforce/CRM", "Acumatica": "ERP (SAP/Oracle/Workday)", "Helm": "Kubernetes"}
 
 # The kind of tool each one is. An open list ("e.g. Tableau, QuickSight", "or similar tools")
 # takes its type from the tools it names, so any tool of that type can stand in. Excel isn't a
@@ -484,14 +498,14 @@ _TYPES = {
     "ML / AI platform": ["Amazon SageMaker", "Azure Machine Learning", "Vertex AI", "MLflow", "Databricks",
                          "Amazon Bedrock", "Snowflake Cortex", "Dataiku", "Azure OpenAI"],
     "DevOps tool": ["Docker", "Kubernetes", "CI/CD", "Git", "Terraform/IaC", "Linux/Unix", "Datadog", "Ansible / Puppet",
-                    "AWS CloudFormation", "Grafana", "Prometheus", "ELK Stack"],
+                    "AWS CloudFormation", "Grafana", "Prometheus", "ELK Stack", "Helm"],
     "business software": ["Salesforce/CRM", "ERP (SAP/Oracle/Workday)", "Jira/Confluence", "Visio / diagramming",
                           "Microsoft Access", "Microsoft Word", "Microsoft Office", "SharePoint", "Excel",
                           "Microsoft Outlook", "Microsoft PowerPoint", "Microsoft Teams", "Google Sheets / Workspace",
                           "ServiceNow", "Stripe", "test management (TestRail, qTest, Xray)",
                           "project controls (Primavera P6, EcoSys)",
                           "Microsoft Power Platform", "Power Apps", "Power Automate", "Power Query", "Dataverse",
-                          "Anaplan", "Marketo", "Agentforce", "Bloomberg", "Acumatica"],
+                          "Anaplan", "Marketo", "Agentforce", "Bloomberg", "Acumatica", "Gong", "ZoomInfo"],
 }
 # Entries above that bundle several different tools. The bundle says a posting wants this kind of tool;
 # MEMBERS says which one. Having one member covers the entry only partly for a posting that names a
