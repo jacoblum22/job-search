@@ -281,3 +281,47 @@ def test_owasp_is_its_own_skill_not_data_privacy():
     assert tx.canonical("OWASP Top 10") == "secure coding / OWASP"
     assert tx.canonical("secure coding practices") == "secure coding / OWASP"
     assert tx.canonical("data security") == "data privacy / security"
+
+
+# Daily review, Dec 3 2026.
+@pytest.mark.parametrize("text, skill", [
+    ("Familiarity with healthcare data, including claims, CPT and ICD-10 codes", "medical coding / healthcare claims"),
+    ("That work depends on clinical and claims data pulled from dozens of different EHR systems",
+     "medical coding / healthcare claims"),
+    ("Current Procedural Terminology (CPT)/Healthcare Common Procedure Coding System (HCPCS) Codes",
+     "medical coding / healthcare claims"),
+    ("medical coding systems (ICD, ATC), or biomedical text", "medical coding / healthcare claims"),
+    ("may also support technical solutioning and pre sales activities", "pre-sales"),
+    ("Assist the sales team with pre-sales technical support, including presentations, demos", "pre-sales"),
+    ("Software Enterprise Presales Enablement team", "pre-sales"),
+    ("across the software development lifecycle, including requirements analysis, solution design",
+     "requirements gathering"),
+    ("Demonstrated ability to document processes, analyze requirements, and support governance",
+     "requirements gathering"),
+    ("requirements elicitation, process mapping, gap analysis", "requirements gathering"),
+    ("Build de-identified data exports for research partners", "data privacy / security"),
+    ("validate proper redaction or anonymization of PII", "data privacy / security"),
+    ("design secure, anonymized data sandboxes for experimental prototyping", "data privacy / security"),
+])
+def test_dec_3_review_skills(text, skill):
+    assert skill in taxonomy.find(text)
+
+
+@pytest.mark.parametrize("text, wrong", [
+    ("Valid ACSM - CPT certification or Valid CSEP - Certified Personal Trainer", "medical coding / healthcare claims"),
+    ("we cannot accept OPT or CPT visas at this time", "medical coding / healthcare claims"),
+    ("Interpretation of CPT tests", "medical coding / healthcare claims"),
+    ("identifies factual errors, unsafe recommendations, unsupported clinical claims",
+     "medical coding / healthcare claims"),
+    ("Analyze requirements, ConOps, interface control documents (ICDs)", "medical coding / healthcare claims"),
+    ("Coordinate insurance claims and maintain supporting documentation", "medical coding / healthcare claims"),
+    ("we will either delete or anonymize it", "data privacy / security"),
+    ("to generate anonymized recruitment-related reports", "data privacy / security"),
+])
+def test_dec_3_review_false_matches(text, wrong):
+    assert wrong not in taxonomy.find(text)
+
+
+def test_dec_3_review_concepts():
+    for name in ["pre-sales", "medical coding / healthcare claims"]:
+        assert not _is_tool(name), name
