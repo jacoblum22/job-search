@@ -97,6 +97,8 @@ T = [
 ("BI & analytics","Power Apps",r"power apps"),
 ("BI & analytics","Microsoft Power Platform",r"power platform"),
 ("BI & analytics","Dataverse",r"dataverse"),
+# Power Platform's formula language. RELATED links it to Power Platform.
+("BI & analytics","Power Fx",r"power ?fx\b"),
 ("BI & analytics","Superset",r"\bsuperset\b"),
 ("BI & analytics","Metabase",r"metabase"),
 ("BI & analytics","Sigma",r"(?-i)(?<!Six )(?<!six )(?<!6 )\bSigma\b(?! ?(?:Xi|Chi))|sigma computing"),
@@ -183,6 +185,8 @@ T = [
 ("Cloud & DevOps","Grafana",r"grafana"),
 ("Cloud & DevOps","Prometheus",r"(?-i)\bPrometheus\b"),
 ("Cloud & DevOps","ELK Stack",r"elk stack|(?-i:\bELK\b)"),
+# Error tracking. Capitalised only: lowercase "sentry" is the word (a guard).
+("Cloud & DevOps","Sentry",r"(?-i)\bSentry\b"),
 ("Cloud & DevOps","Ansible / Puppet",r"\bansible\b|(?-i:\bPuppet\b)"),
 ("Cloud & DevOps","Azure",r"\bazure\b"),
 ("Cloud & DevOps","Azure Machine Learning",r"azure machine learning|azure ml\b"),
@@ -193,7 +197,7 @@ T = [
 ("Cloud & DevOps","Docker",r"docker|containeri[sz]"),
 ("Cloud & DevOps","Kubernetes",r"kubernetes|\bk8s\b"),
 ("Cloud & DevOps","CI/CD",r"ci/cd|continuous integration|continuous deliver|github actions|jenkins|azure devops|azure pipelines"),
-("Cloud & DevOps","Git",r"\bgit\b|github(?! copilot)|gitlab|bitbucket|version control"),
+("Cloud & DevOps","Git",r"\bgit\b|github(?! copilot)|gitlab|bitbucket|version control|\bperforce\b"),
 ("Cloud & DevOps","Terraform/IaC",r"terraform|infrastructure as code"),
 ("Cloud & DevOps","MLOps",r"mlops|llmops|model deployment|deploy(?:ing)? models|model monitoring|(?:model|data|concept) drift|retrain(?:ing)? models?|model retraining"
  r"|experiment tracking|model registr|feature stores?"),
@@ -323,7 +327,7 @@ T = [
 ("Cloud & DevOps","debugging / troubleshooting",r"debug|troubleshoot"),
 ("Cloud & DevOps","code review",r"code reviews?|review(?:ing)? (?:code|pull requests|prs)\b|pull requests?"),
 ("Cloud & DevOps","pipeline monitoring / alerting",r"\balerting\b|observability|monitor(?:ing)? (?:of )?(?:data )?(?:pipelines?|jobs|loads|dags|data quality)"),
-("Cloud & DevOps","incident response / on-call",r"\bon.call\b|incident (?:response|management)|production support|data incidents?"),
+("Cloud & DevOps","incident response / on-call",r"\bon.call\b|incident (?:response|management|detection|investigation|triage)|production support|data incidents?"),
 ("Cloud & DevOps","Playwright",r"playwright"),
 ("Cloud & DevOps","Selenium",r"selenium"),
 ("Cloud & DevOps","Cypress",r"(?-i)\bCypress\b"),
@@ -420,6 +424,9 @@ T = [
 ("Credentials","CBAP / IIBA",r"\bcbap\b|\bccba\b|\biiba\b|\bbabok\b"),
 ("Credentials","cloud certification",r"(?:aws|azure|google cloud|gcp|snowflake|databricks)[^.\n]{0,40}certifi|certifi\w* in google|snowpro|professional data engineer"
  r"|aws certified|azure [\w ]{0,30}associate\b"),
+# A named Microsoft exam ("PL-900", "DP-600") or credential ("Microsoft Certified: ..."). A bare
+# "Microsoft certifications" is too vague (Office, Dynamics or Azure) and stays out.
+("Credentials","Microsoft certification",r"(?-i)\b(?:PL|AI|AZ|DP|AB|MB|SC)-\d{3}\b|\bMicrosoft Certified\b"),
 # "MS" before a Microsoft product ("MS SQL", "MS Office") is Microsoft, not a Master of Science.
 ("Credentials","Master's degree",r"master'?s|\bm\.?sc\b|\bms\b(?![ -]?(?:sql|office|excel|word|access|teams|project|dynamics|azure|365|outlook|powerpoint|visio|sharepoint|fabric|power))|graduate degree"),
 ("Credentials","PhD",r"\bph\.?d"),
@@ -439,6 +446,7 @@ RELATED = {"AWS S3": "AWS", "AWS Lambda": "AWS", "Amazon SageMaker": "AWS", "Ama
            "Claude / Claude Code": "LLMs / generative AI", "RAG (retrieval-augmented generation)": "LLMs / generative AI", "OpenAI API": "LLMs / generative AI", "Azure Machine Learning": "Azure", "Vertex AI": "GCP", "MLflow": "MLOps",
            "Power Query": "Microsoft Power Platform", "Power Automate": "Microsoft Power Platform",
            "Power Apps": "Microsoft Power Platform", "Dataverse": "Microsoft Power Platform",
+           "Power Fx": "Microsoft Power Platform",
            "Looker Studio": "Looker", "Google Cloud Storage": "GCP",
            "Google Cloud Dataflow / Apache Beam": "GCP", "Google Cloud Pub/Sub": "GCP",
            "prompt engineering": "LLMs / generative AI", "SQL window functions / CTEs": "SQL",
@@ -484,13 +492,13 @@ _TYPES = {
     "ML / AI platform": ["Amazon SageMaker", "Azure Machine Learning", "Vertex AI", "MLflow", "Databricks",
                          "Amazon Bedrock", "Snowflake Cortex", "Dataiku", "Azure OpenAI"],
     "DevOps tool": ["Docker", "Kubernetes", "CI/CD", "Git", "Terraform/IaC", "Linux/Unix", "Datadog", "Ansible / Puppet",
-                    "AWS CloudFormation", "Grafana", "Prometheus", "ELK Stack"],
+                    "AWS CloudFormation", "Grafana", "Prometheus", "ELK Stack", "Sentry"],
     "business software": ["Salesforce/CRM", "ERP (SAP/Oracle/Workday)", "Jira/Confluence", "Visio / diagramming",
                           "Microsoft Access", "Microsoft Word", "Microsoft Office", "SharePoint", "Excel",
                           "Microsoft Outlook", "Microsoft PowerPoint", "Microsoft Teams", "Google Sheets / Workspace",
                           "ServiceNow", "Stripe", "test management (TestRail, qTest, Xray)",
                           "project controls (Primavera P6, EcoSys)",
-                          "Microsoft Power Platform", "Power Apps", "Power Automate", "Power Query", "Dataverse",
+                          "Microsoft Power Platform", "Power Apps", "Power Automate", "Power Query", "Dataverse", "Power Fx",
                           "Anaplan", "Marketo", "Agentforce", "Bloomberg", "Acumatica"],
 }
 # Entries above that bundle several different tools. The bundle says a posting wants this kind of tool;

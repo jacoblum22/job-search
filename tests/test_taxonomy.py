@@ -281,3 +281,35 @@ def test_owasp_is_its_own_skill_not_data_privacy():
     assert tx.canonical("OWASP Top 10") == "secure coding / OWASP"
     assert tx.canonical("secure coding practices") == "secure coding / OWASP"
     assert tx.canonical("data security") == "data privacy / security"
+
+
+@pytest.mark.parametrize("text, skill", [
+    ("error tracking tools such as Sentry, Datadog, Jaeger/Zipkin, Graylog, or AppDynamics", "Sentry"),
+    ("Own observability across Sentry and New Relic", "Sentry"),
+    ("Use Power Automate, Power Fx, Python and other tools", "Power Fx"),
+    ("Knowledge of Power Fx, connectors, custom connectors", "Power Fx"),
+    ("Microsoft PL-900 certification preferred.", "Microsoft certification"),
+    ("Microsoft DP-600 or DP-700 certification.", "Microsoft certification"),
+    ("Microsoft Certified: Security, Compliance, and Identity Fundamentals", "Microsoft certification"),
+    ("experience with SVN or Perforce is also valuable", "Git"),
+    ("fast incident detection, and operational stability", "incident response / on-call"),
+    ("Incident investigation and root cause analysis", "incident response / on-call"),
+])
+def test_dec_4_review_skills(text, skill):
+    assert skill in taxonomy.find(text)
+
+
+@pytest.mark.parametrize("text, wrong", [
+    ("stood sentry at the gate", "Sentry"),
+    ("Relevant Microsoft certifications or a demonstrated commitment", "Microsoft certification"),
+    ("ISO-9001 and covid-19 protocols", "Microsoft certification"),
+])
+def test_dec_4_review_guards(text, wrong):
+    assert wrong not in taxonomy.find(text)
+
+
+def test_dec_4_review_products():
+    assert taxonomy.RELATED["Power Fx"] == "Microsoft Power Platform"
+    for name in ["Power Fx", "Sentry"]:
+        assert _is_tool(name), name
+        assert name in taxonomy.TOOL_TYPES, name
