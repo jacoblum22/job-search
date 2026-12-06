@@ -225,7 +225,7 @@ T = [
 ("ML & statistics","time series",r"time.series"),
 ("ML & statistics","hypothesis testing / inference",r"hypothesis|statistical inference|significance test|causal|\bt-tests?\b|chi.squared?|\banova\b"
  r"|quasi.experiment|difference.in.differences|propensity score"),
-("ML & statistics","feature engineering",r"feature engineering"),
+("ML & statistics","feature engineering",r"feature engineering|feature extractions?"),
 ("ML & statistics","model evaluation/validation",r"model (?:evaluation|validation|performance)|cross.validation"),
 # Query, performance and process optimisation are tuning work, not operations research.
 ("ML & statistics","optimization / OR",r"(?<!query )(?<!performance )(?<!sql )(?<!process )(?<!engine )(?<!code )(?<!-specific )(?<!inference )optimi[sz]ation|operations research|linear programming|integer programming"),
@@ -274,6 +274,8 @@ T = [
 ("Business tools","Agile/Scrum",r"\bagile\b|scrum|kanban|sprint"),
 ("Business tools","project management",r"project management|project manager|pmp|pmbok|\bcapm\b"),
 ("Business tools","change management",r"change management"),
+# A staffing firm's "Vendor Management Programs" is its product, not the practice.
+("Business tools","vendor management",r"vendor management(?! programs?)|managing (?:third.party )?vendors|vendor relationship management"),
 ("Business tools","market research",r"market research|market sizing|competitive (?:analysis|landscape|intelligence)"),
 ("Business tools","robotic process automation (RPA)",r"robotic process automation|(?-i:\bRPA\b)|uipath|automation anywhere|blue prism"),
 ("Business tools","low-code / no-code",r"low.code|\bno-code\b"),
@@ -351,7 +353,10 @@ T = [
 ("BI & analytics","report / process automation",r"automat(?:e|ed|ing|ion of) (?:the |our )?(?:recurring |manual |routine )?(?:reports?|reporting|processes|workflows?|tasks|data (?:loads|ingest|ingestion|collection))|(?:report|reporting|process|workflow) automation|automat(?:e|es|ed|ing) (?:repetitive|manual)\b"),
 ("ML & statistics","anomaly detection",r"anomaly detection|detect(?:ing)? anomalies|outlier detection"),
 ("ML & statistics","model interpretability / explainability",r"interpretab|explainab|(?-i:\bSHAP\b)"),
-("ML & statistics","responsible AI / AI ethics",r"responsible ai|ai ethics|ethical ai|ethics of ai|model governance|ai governance|bias mitigation"),
+# Using AI tools responsibly counts; an employer's AI-policy or hiring-privacy line doesn't
+# ("expected to use AI responsibly and in compliance", "safeguarding your privacy and using AI responsibly").
+("ML & statistics","responsible AI / AI ethics",r"responsible ai|ai ethics|ethical ai|ethics of ai|model governance|ai governance|bias mitigation"
+ r"|(?<!expected to )(?<!privacy and )\b(?:use|using) ai(?:[- ](?:assisted|enabled|powered) [\w-]+(?: tools)?)? responsibly|responsibly use ai\b"),
 ("ML & statistics","LLM / AI evaluation",r"llm evaluation|evaluat(?:e|ing|ion of) (?:llms?|model outputs?|ai outputs?|agents?|ai systems)|llm.as.a.judge|llm judges?|\bevals\b"),
 ("ML & statistics","prompt engineering",r"prompt (?:engineering|design|development|evaluation|optimi[sz]ation|templates?)|structured prompting|\bprompting\b"),
 ("ML & statistics","unstructured data / OCR",r"unstructured data|(?-i:\bOCR\b)|document ai|document (?:understanding|extraction|parsing)"),
@@ -379,6 +384,10 @@ T = [
 ("Domain knowledge","epidemiology / biostatistics",r"epidemiolog|biostatistic"),
 # Uppercase IoT: "NYSE: IOT" is a ticker.
 ("Domain knowledge","IoT / sensor data",r"(?-i:\bIoT\b)|internet of things|sensor data"),
+# Experience in the industry, not an employer blurb ("one of Canada's leading mining companies")
+# or mining data ("experience in data mining", "mining insights").
+("Domain knowledge","mining / natural resources",r"(?:experience|background|knowledge|exposure|familiarity)(?: \w+){0,2} (?:in|with|of|within) (?:the )?mining\b(?! (?:data|insights|logs|text)\b)"
+ r"|natural resources (?:industry|sector)|mining (?:or|and) natural resources|mining engineering"),
 # soft skills
 ("Soft skills","communication",r"communicat"),
 ("Soft skills","collaboration/teamwork",r"collaborat|team ?work|cross.functional|team player|(?:works?|interact) well with others"),

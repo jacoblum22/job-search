@@ -281,3 +281,41 @@ def test_owasp_is_its_own_skill_not_data_privacy():
     assert tx.canonical("OWASP Top 10") == "secure coding / OWASP"
     assert tx.canonical("secure coding practices") == "secure coding / OWASP"
     assert tx.canonical("data security") == "data privacy / security"
+
+
+# Skills review, Dec 6 2026.
+@pytest.mark.parametrize("text, right", [
+    ("Experience in the mining or natural resources industry is an asset.", "mining / natural resources"),
+    ("Some experience in the mining industry, with a focus on rock mechanics is an asset.",
+     "mining / natural resources"),
+    ("Bachelor's degree in Mining Engineering or a related engineering discipline.", "mining / natural resources"),
+    ("Solid knowledge and experience with vendor management experience", "vendor management"),
+    ("Project management or vendor management experience", "vendor management"),
+    ("Knowledge of computer vision concepts such as image processing, feature extraction, object detection",
+     "feature engineering"),
+    ("Use AI-assisted analytics responsibly to identify business opportunities", "responsible AI / AI ethics"),
+    ("Help evaluate opportunities to responsibly use AI-enabled tools within internal workflows",
+     "responsible AI / AI ethics"),
+    ("an interest in using AI responsibly to support software development", "responsible AI / AI ethics"),
+])
+def test_dec_6_additions_match(text, right):
+    assert right in taxonomy.find(text)
+
+
+@pytest.mark.parametrize("text, wrong", [
+    ("Presenting data mining and early data finding results", "mining / natural resources"),
+    ("experience in data mining and machine learning", "mining / natural resources"),
+    ("experience with mining insights from customer data", "mining / natural resources"),
+    ("one of Canada's leading mining companies and join our team", "mining / natural resources"),
+    ("clients across transportation, infrastructure, energy, water, mining and metals", "mining / natural resources"),
+    ("Permanent Placement Services and Vendor Management Programs.", "vendor management"),
+    ("Employees are expected to use AI responsibly and in compliance with company policies",
+     "responsible AI / AI ethics"),
+    ("while safeguarding your privacy and using AI responsibly.", "responsible AI / AI ethics"),
+])
+def test_dec_6_false_matches(text, wrong):
+    assert wrong not in taxonomy.find(text)
+
+
+def test_vendor_management_is_a_concept():
+    assert not _is_tool("vendor management")
