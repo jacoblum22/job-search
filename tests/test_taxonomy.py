@@ -49,6 +49,13 @@ from src.tailor import taxonomy
      "product analytics (funnels / cohorts / LTV)"),
     ("Strong SQLs and Python", "demand generation / lead funnel (MQLs)"),
     ("generate demand for our products", "demand generation / lead funnel (MQLs)"),
+    # Skills review, Dec 8 2026.
+    ("- $74,000 - $100,000 (CDN) a year", "CDN / edge networking"),
+    ("Salary: CDN $85,000", "CDN / edge networking"),
+    ("C/C++ software on Linux platforms for cutting-edge networking products", "CDN / edge networking"),
+    ("using propensity score matching", "lead / account scoring"),
+    ("proxy infrastructure, rate limiting, web application firewalls, and failover capabilities",
+     "web development (full-stack)"),
 ])
 def test_false_matches_are_gone(text, wrong):
     assert wrong not in taxonomy.find(text)
@@ -66,6 +73,25 @@ def test_false_matches_are_gone(text, wrong):
     ("degree in Business or Economics", "degree in economics/business"),
     ("Data QA and integration of third-party e-commerce/marketing sources", "data integration"),
     ("integrated external vendor data feeds", "data integration"),
+    # Skills review, Dec 8 2026: real posting wording (6870, 1192, 2659, 4340, 4545, 6871, 3993, 6861, 4369, 4610).
+    ("experience with CDNs, DNS, TLS, HTTP, or edge networking technologies", "CDN / edge networking"),
+    ("Own the delivery path (DNS, CDN, WAF, Origin)", "CDN / edge networking"),
+    ("making production changes safely through staged rollouts, testing, and rollback strategies",
+     "safe deployment (canary / staged rollouts / rollback)"),
+    ("Investigating requirements for safe deployment and rollback strategies",
+     "safe deployment (canary / staged rollouts / rollback)"),
+    ("canary rollouts, shadow deployment, and automated rollback", "safe deployment (canary / staged rollouts / rollback)"),
+    ("Projects include account enrichment, new-business and expansion scoring", "lead / account scoring"),
+    ("Build and maintain a lead scoring model", "lead / account scoring"),
+    ("Expérience en entreposage et modélisation de données", "data warehouse"),
+    ("Expérience en entreposage et modélisation de données", "data modeling"),
+    ("Aisance en méthodologies Agiles", "Agile/Scrum"),
+    ("Bonnes connaissances en SQL et bases de données relationnelles", "relational databases / database design"),
+    ("BAC en informatique ou l’équivalent", "Bachelor's degree"),
+    ("BAC en informatique ou l’équivalent", "degree in CS"),
+    ("Check for missing values, duplicates, inconsistent naming", "data quality / validation"),
+    ("metrics to measure model quality, accuracy, reliability", "model evaluation/validation"),
+    ("Experience building web applications", "web development (full-stack)"),
 ])
 def test_real_matches_still_work(text, right):
     assert right in taxonomy.find(text)
