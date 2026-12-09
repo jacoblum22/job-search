@@ -49,6 +49,16 @@ from src.tailor import taxonomy
      "product analytics (funnels / cohorts / LTV)"),
     ("Strong SQLs and Python", "demand generation / lead funnel (MQLs)"),
     ("generate demand for our products", "demand generation / lead funnel (MQLs)"),
+    # Skills review, Dec 9 2026: employer and EEO boilerplate.
+    ("taking adverse action against any candidate or employee for reporting a possible violation of this policy",
+     "reporting"),
+    ("At Workday, we value our candidates’ privacy and data security.", "data privacy / security"),
+    ("Our culture is rooted in integrity, empathy, and shared enthusiasm.", "integrity / trustworthiness"),
+    ("Our culture is rooted in integrity, empathy, and shared enthusiasm.", "empathy / compassion"),
+    ("the ability to explain expected behavior and reproducible verification steps", "reproducibility"),
+    ("Familiarity with AI tooling such as Gemini, Claude, Cursor, Codex", "AI-assisted coding (coding agents)"),
+    ("content-addressed storage with SHA256 deduplication", "data quality / validation"),
+    ("Content deduplication: SHA256 hashing prevents re-processing identical uploads", "data quality / validation"),
 ])
 def test_false_matches_are_gone(text, wrong):
     assert wrong not in taxonomy.find(text)
@@ -203,6 +213,27 @@ def test_real_matches_still_work(text, right):
     ("Identify opportunities to automate repetitive reporting", "report / process automation"),
     ("automate manual processes where possible", "report / process automation"),
     ("conversion funnels and cohort retention", "product analytics (funnels / cohorts / LTV)"),
+    # Skills review, Dec 9 2026: real posting wording.
+    ("Practical Python proficiency and experience using coding agents", "AI-assisted coding (coding agents)"),
+    ("Regular use of AI coding tools such as Claude Code or Codex", "AI-assisted coding (coding agents)"),
+    ("Experience with AI-assisted development tools such as GitHub Copilot", "AI-assisted coding (coding agents)"),
+    ("training and inference workflows, numerical computing, and performance optimization",
+     "numerical methods / scientific computing"),
+    ("Experience with Python or other scientific computing language", "numerical methods / scientific computing"),
+    ("Build reproducible workflows using Python and command-line tools", "reproducibility"),
+    ("Ability to build reproducible training or inference workflows", "reproducibility"),
+    ("Build reproducible workflows using Python and command-line tools", "Bash/Shell"),
+    ("Foundational proficiency in Python for parsing files (JSON/CSV)", "CSV"),
+    ("Prior experience or project exposure to dbt (Data Build Tool)", "dbt"),
+    ("Design automated data-validation tests and schema-enforcement scripts", "data quality / validation"),
+    ("sanitize, standardize, and deduplicate complex distributor catalog sheets", "data quality / validation"),
+    ("Snowflake, BigQuery, Synapse, ADF, Redshift, or AWS Glue", "Microsoft Fabric / Azure Synapse / ADF"),
+    ("LLM-based approaches such as retrieval and prompt tuning", "prompt engineering"),
+    ("Schema Mapping: Map unstructured vendor and accounting ERP datasets", "data mapping"),
+    ("Python/PySpark skills, with experience working with large datasets", "big data"),
+    ("Obsession with Detail: You love clean data.", "attention to detail"),
+    ("act with integrity, empathy and respect", "empathy / compassion"),
+    ("build reporting and dashboards", "reporting"),
 ])
 def test_new_skills(text, skill):
     assert skill in taxonomy.find(text)
@@ -281,3 +312,10 @@ def test_owasp_is_its_own_skill_not_data_privacy():
     assert tx.canonical("OWASP Top 10") == "secure coding / OWASP"
     assert tx.canonical("secure coding practices") == "secure coding / OWASP"
     assert tx.canonical("data security") == "data privacy / security"
+
+
+def test_dec_9_review_concepts_and_members():
+    for name in ["AI-assisted coding (coding agents)", "numerical methods / scientific computing", "reproducibility"]:
+        assert not _is_tool(name), name
+    assert taxonomy.members("Synapse, ADF, Redshift") == {
+        "Microsoft Fabric / Azure Synapse / ADF": {"Azure Synapse", "Azure Data Factory"}}
