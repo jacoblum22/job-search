@@ -281,3 +281,27 @@ def test_owasp_is_its_own_skill_not_data_privacy():
     assert tx.canonical("OWASP Top 10") == "secure coding / OWASP"
     assert tx.canonical("secure coding practices") == "secure coding / OWASP"
     assert tx.canonical("data security") == "data privacy / security"
+
+
+def test_dec_11_review_products_and_fixes():
+    from src.tailor import taxonomy as tx
+
+    # Delta Sharing (7108 A) is a Databricks product of its own.
+    assert "Delta Sharing" in tx.find("sharing data across organizations using technologies such as Delta Sharing")
+    assert tx.RELATED["Delta Sharing"] == "Databricks"
+    # 3D tools (7074, 6464, 5579). The kitchen blender and "Godot" in lowercase prose don't count.
+    tools = "tools such as Unity, Unreal, Godot, three.js, WebGL, Phaser, Babylon.js, Blender, or Maya"
+    assert {"Blender", "Godot"} <= tx.find(tools)
+    assert "Blender" in tx.find("computer-aided design and modeling (Blender, AutoCAD, etc)")
+    assert "Blender" not in tx.find("a stocked kitchen with a blender and espresso machine")
+    for name in ["Delta Sharing", "Blender", "Godot"]:
+        assert _is_tool(name), name
+        assert name in tx.TOOL_TYPES, name
+    # Bare "identity management" is IAM (7108 A), but not Thales' blurb or a health client index (4485, 4583).
+    iam = "IAM (identity and access management)"
+    assert iam in tx.find("Establish role-based access controls, identity management, cross-tenant Azure access")
+    assert iam not in tx.find("Thales people architect identity management and data protection solutions")
+    assert iam not in tx.find("new client administration applications including for Client Identity Management")
+    # "data verification" is data quality work (6838 A, 7064).
+    assert "data quality / validation" in tx.find("Conduct data verification and resolve inconsistencies")
+    assert "data quality / validation" in tx.find("Experience with data entry, data verification, and quality control")
