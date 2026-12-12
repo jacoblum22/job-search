@@ -243,9 +243,11 @@ T = [
 ("Business tools","ERP (SAP/Oracle/Workday)",r"\berp\b|(?<!× )(?<!\bx )\bsap\b(?! ?(?:datathon|hackathon|challenge|customer|competition))|s/4 ?hana"
  r"|oracle ?(?:erp|fusion|e-?business|netsuite|cloud erp|financials|hcm)|netsuite"
  r"|\boracle\b(?=[^.;\n]{0,80}" + _BUSINESS_SYSTEMS + r")|(?<=sap, )oracle|(?<=sap or )oracle|(?<=sap/)oracle"
- r"|workday (?:hcm|financials|adaptive|prism)"),
+ r"|workday (?:hcm|financials|adaptive|prism)"
+ # Microsoft's ERP lines. Bare "Dynamics 365" stays with CRM; "AppDynamics" and "team dynamics" aren't ERP.
+ r"|microsoft dynamics|\bdynamics (?:nav|ax|gp)\b|\bd365\b|(?-i:\bBusiness Central\b)"),
 ("Business tools","Jira/Confluence",r"\bjira\b|confluence(?! cloud)"),
-("Business tools","Visio / diagramming",r"\bvisio\b|lucidchart|draw\.io|\bmiro\b"),
+("Business tools","Visio / diagramming",r"\bvisio\b|lucidchart|draw\.io|\bmiro\b|data.flow diagrams?"),
 # A bare "Access" or "Word" only counts as the Microsoft tool when it is the whole term
 # (a posting's tools list), never as a word inside a sentence ("access tokens").
 ("Business tools","Microsoft Access",r"microsoft access|ms access|access database|^access$"),
@@ -371,6 +373,10 @@ T = [
 ("Domain knowledge","healthcare knowledge",r"health ?care (?:data|systems?|terminology|environment|sector|settings?|experience|industry|operations)|clinical (?:data|terminology|systems?|workflows?)|health (?:information|records|data)|electronic (?:health|medical) records?|(?-i:\b(?:HL7|EHR|CIHI)\b)|\bcerner\b|medical terminology|healthcare analytics"),
 ("Domain knowledge","financial analysis / FP&A",r"financial (?:analysis|modell?ing|planning|statements)|fp&a|variance analysis|unit economics|budget(?:ing)? and forecast"),
 ("Domain knowledge","investment performance / attribution",r"performance attribution|return attribution|attribution, risk|risk (?:and|&) exposure|investment (?:performance|analytics)|portfolio management theory"),
+# Valuing companies and assets. Not a funding round ("doubled our valuation to $2B"), customs or
+# actuarial "Valuation files", or a team name ("Valuation Insights team").
+("Domain knowledge","equity research / valuation",r"equity research|\bvaluation (?:techniques|methods|methodolog(?:y|ies)|models?|analysis)"
+ r"|\b(?:asset|company|business|equity|financial) valuations?\b|\b(?:modell?ing|models?) (?:and|&) valuation"),
 ("Domain knowledge","accounting (GAAP / IFRS)",r"\bgaap\b|\bifrs\b|revenue recognition|accounting (?:knowledge|principles|standards|concepts|working knowledge)|knowledge of (?:[a-z]+(?:,\s*(?:and\s+)?|\s+and\s+))*accounting|(?:basic|sound) accounting"),
 ("Domain knowledge","risk management / regulatory compliance",r"risk management|regulatory (?:compliance|requirements|reporting|frameworks)"),
 # B2B marketing's lead funnel. Uppercase MQL only; "SQLs" is left out, it reads as the language.

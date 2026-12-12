@@ -281,3 +281,32 @@ def test_owasp_is_its_own_skill_not_data_privacy():
     assert tx.canonical("OWASP Top 10") == "secure coding / OWASP"
     assert tx.canonical("secure coding practices") == "secure coding / OWASP"
     assert tx.canonical("data security") == "data privacy / security"
+
+
+def test_dec_12_review_equity_research_dynamics_and_data_flow_diagrams():
+    from src.tailor import taxonomy as tx
+
+    eq = "equity research / valuation"
+    assert eq in tx.find("1–3 years of experience in investment banking, equity research, or buy-side roles.")
+    assert eq in tx.find("Strong understanding of financial statements and valuation techniques.")
+    assert eq in tx.find("Develop financial models for asset valuations")
+    assert eq in tx.find("financial modeling and valuation, corporate finance/FP&A")
+    assert eq not in tx.find("doubled our valuation to $2B")
+    assert eq not in tx.find("Assist with Monthly, Quarterly, and Annual Valuation files.")
+    assert eq not in tx.find("our Valuation Insights team")
+    assert eq not in tx.find("Customs Regulations, Customs Tariffs, Customs Valuation")
+    assert eq not in tx.find("model evaluation methods")
+
+    erp = "ERP (SAP/Oracle/Workday)"
+    assert erp in tx.find("Microsoft Dynamics")
+    assert erp in tx.find("Team members within Application Development will use Dynamics NAV, SQL Server")
+    assert erp in tx.find("(Microsoft Business Central, Power BI and JET Reports)")
+    assert erp in tx.find("Experience with D365 Finance & Operations, AS400, or similar ERP systems.")
+    assert erp not in tx.find("AppDynamics")
+    assert erp not in tx.find("strong understanding of team dynamics")
+    assert erp not in tx.find("our business central to the community")
+
+    dg = "Visio / diagramming"
+    assert dg in tx.find("including data flow diagrams, lineage, and logical/physical model")
+    assert dg in tx.find("develop business flow diagrams and data-flow diagrams")
+    assert dg not in tx.find("monitor data flows across systems")
