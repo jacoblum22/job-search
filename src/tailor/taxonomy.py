@@ -105,6 +105,8 @@ T = [
 ("BI & analytics","Amplitude / Mixpanel",r"(?-i)\bAmplitude\b|\b[Mm]ixpanel\b"),
 ("BI & analytics","Hex",r"(?-i)\bHex\b(?! (?:code|codes|colou?rs?|values?|keys?))"),
 ("BI & analytics","Statsig",r"statsig"),
+# Omni Analytics, the BI tool. Capitalised only; not "Omni Hotels" or "Omni-channel".
+("BI & analytics","Omni",r"(?-i)\bOmni\b(?![- ]?[Cc]hannel)(?! (?:Hotels?|Resorts?|Logistics|Health))"),
 # The discipline, not a tool. Bare "BI" counts only when it isn't part of "Power BI" or Databricks' "AI/BI".
 ("BI & analytics","business intelligence",r"business intelligence|(?-i:(?<!Power )(?<!AI/)\bBI\b)"),
 ("BI & analytics","data analysis",r"\bdata analysis\b|exploratory data analys"),
@@ -284,6 +286,14 @@ T = [
 # The terminal and data, not the company: "At Bloomberg, we..." isn't a skill.
 ("Business tools","Bloomberg",r"bloomberg (?:terminal|bql|api|data license)|(?-i:(?<!At )(?<!at )\bBloomberg\b(?=[,)]| (?:and|or|is (?:desired|an asset|required|preferred))\b))"
  r"|(?<=, )bloomberg\b|(?<=and )bloomberg\b"),
+# The private-markets database. Lowercase or plural "pitch books" are bankers' pitch decks.
+("Business tools","PitchBook",r"(?-i)\bPitch[Bb]ook\b|\bPITCHBOOK\b"),
+# The sales engagement platform. "Outreach" is mostly the word (community outreach, a job category),
+# so it counts only capitalised and within a few words of another sales tool, as Outreach.io, or
+# as the whole term (a posting's tools list).
+("Business tools","Outreach",r"(?-i)\bOutreach\.io\b|^Outreach$"
+ r"|(?i:salesforce|hubspot|salesloft|apollo\.io|gong|6sense|zoominfo|customer\.io)[^.\n]{0,40}\bOutreach\b"
+ r"|\bOutreach\b(?=[^.\n]{0,40}(?i:salesforce|hubspot|salesloft|apollo\.io|gong|6sense|zoominfo|customer\.io))"),
 ("Business tools","GIS",r"\bgis\b|arcgis|geospatial"),
 ("BI & analytics","Amazon QuickSight",r"quicksight"),
 ("Business tools","SharePoint",r"sharepoint"),
@@ -462,7 +472,7 @@ _TYPES = {
     "AI assistant": ["Claude / Claude Code", "ChatGPT", "GitHub Copilot", "Microsoft Copilot", "Cursor", "Codex",
                      "Gemini"],
     "BI / visualization tool": ["Power BI", "Tableau", "Looker", "Looker Studio", "Qlik", "Superset", "Metabase",
-                                "Sigma", "MicroStrategy", "Cognos", "Amazon QuickSight", "SSIS/SSRS", "Hex"],
+                                "Sigma", "MicroStrategy", "Cognos", "Amazon QuickSight", "SSIS/SSRS", "Hex", "Omni"],
     "product analytics": ["Google Analytics", "Amplitude / Mixpanel", "Statsig"],
     "data warehouse": ["Snowflake", "Databricks", "BigQuery", "Redshift", "Microsoft Fabric / Azure Synapse / ADF"],
     "table format": ["Delta Lake", "Apache Iceberg"],
@@ -491,7 +501,8 @@ _TYPES = {
                           "ServiceNow", "Stripe", "test management (TestRail, qTest, Xray)",
                           "project controls (Primavera P6, EcoSys)",
                           "Microsoft Power Platform", "Power Apps", "Power Automate", "Power Query", "Dataverse",
-                          "Anaplan", "Marketo", "Agentforce", "Bloomberg", "Acumatica"],
+                          "Anaplan", "Marketo", "Agentforce", "Bloomberg", "Acumatica", "PitchBook",
+                          "Outreach"],
 }
 # Entries above that bundle several different tools. The bundle says a posting wants this kind of tool;
 # MEMBERS says which one. Having one member covers the entry only partly for a posting that names a

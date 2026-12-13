@@ -281,3 +281,28 @@ def test_owasp_is_its_own_skill_not_data_privacy():
     assert tx.canonical("OWASP Top 10") == "secure coding / OWASP"
     assert tx.canonical("secure coding practices") == "secure coding / OWASP"
     assert tx.canonical("data security") == "data privacy / security"
+
+
+def test_dec_13_review_omni_pitchbook_and_outreach():
+    from src.tailor import taxonomy as tx
+
+    # Real posting phrases (7215, 5771, 4703, 4664, 6795).
+    assert "Omni" in tx.find("experience with Airtable, SQL, and modern BI tools (Omni, Tableau, Looker)")
+    assert "Omni" in tx.find("from dbt model design and data quality to Omni BI dashboards")
+    assert "PitchBook" in tx.find("to market intelligence tools (Pitchbook) to workflow and project systems")
+    assert "PitchBook" in tx.find("financial data tools such as PitchBook, Crunchbase, CB Insights")
+    assert "Outreach" in tx.find("outbound and lifecycle platforms (Outreach, Customer.io)")
+    assert "Outreach" in tx.find("Experience with HubSpot, Salesforce or Outreach data and APIs.")
+    assert "Outreach" in tx.find("Familiarity with Salesforce, 6sense, Outreach, Seismic, WordPress")
+    assert tx.canonical("Outreach") == "Outreach"
+    assert tx.canonical("Outreach.io") == "Outreach"
+    # Guarded false matches.
+    assert "Omni" not in tx.find("Omni Hotels & Resorts")
+    assert "Omni" not in tx.find("an Omni-channel retail experience")
+    assert "PitchBook" not in tx.find("prepare pitchbooks and client presentations")
+    assert "PitchBook" not in tx.find("Pitch books for clients")
+    assert "Outreach" not in tx.find("Category: Counseling/Support/Outreach")
+    assert "Outreach" not in tx.find("Marketing, Communications, and Outreach")
+    assert "Outreach" not in tx.find("lead community outreach programs")
+    assert tx.TOOL_TYPES["Omni"] == {"BI / visualization tool"}
+    assert tx.TOOL_TYPES["PitchBook"] == tx.TOOL_TYPES["Outreach"] == {"business software"}
