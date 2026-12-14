@@ -279,6 +279,8 @@ T = [
 ("Business tools","low-code / no-code",r"low.code|\bno-code\b"),
 ("Business tools","Anaplan",r"anaplan"),
 ("Business tools","Acumatica",r"acumatica"),
+# The help-desk platform, not the company ("At Zendesk, we...", "Zendesk is...").
+("Business tools","Zendesk",r"(?<!\bat )\bzendesk\b(?! (?:is|was)\b)"),
 ("Business tools","Marketo",r"marketo"),
 ("Business tools","Agentforce",r"agentforce"),
 # The terminal and data, not the company: "At Bloomberg, we..." isn't a skill.
@@ -372,6 +374,9 @@ T = [
 ("Domain knowledge","financial analysis / FP&A",r"financial (?:analysis|modell?ing|planning|statements)|fp&a|variance analysis|unit economics|budget(?:ing)? and forecast"),
 ("Domain knowledge","investment performance / attribution",r"performance attribution|return attribution|attribution, risk|risk (?:and|&) exposure|investment (?:performance|analytics)|portfolio management theory"),
 ("Domain knowledge","accounting (GAAP / IFRS)",r"\bgaap\b|\bifrs\b|revenue recognition|accounting (?:knowledge|principles|standards|concepts|working knowledge)|knowledge of (?:[a-z]+(?:,\s*(?:and\s+)?|\s+and\s+))*accounting|(?:basic|sound) accounting"),
+# The finance cycles that ERP and business-systems roles support. Not an employer's own product
+# ("an AI-enhanced procure-to-pay experience") or a team name ("the Order-to-Cash team").
+("Domain knowledge","finance processes (GL / P2P / O2C)",r"general ledger|(?:(?:procure|purchase).to.pay|order.to.cash|record.to.report)\b(?! (?:experience|platform|solutions?|software|products?|teams?)\b)"),
 ("Domain knowledge","risk management / regulatory compliance",r"risk management|regulatory (?:compliance|requirements|reporting|frameworks)"),
 # B2B marketing's lead funnel. Uppercase MQL only; "SQLs" is left out, it reads as the language.
 ("Domain knowledge","demand generation / lead funnel (MQLs)",r"demand gen(?:eration)?\b|(?-i:\bMQLs?\b)|marketing.qualified leads?"
@@ -491,7 +496,7 @@ _TYPES = {
                           "ServiceNow", "Stripe", "test management (TestRail, qTest, Xray)",
                           "project controls (Primavera P6, EcoSys)",
                           "Microsoft Power Platform", "Power Apps", "Power Automate", "Power Query", "Dataverse",
-                          "Anaplan", "Marketo", "Agentforce", "Bloomberg", "Acumatica"],
+                          "Anaplan", "Marketo", "Agentforce", "Bloomberg", "Acumatica", "Zendesk"],
 }
 # Entries above that bundle several different tools. The bundle says a posting wants this kind of tool;
 # MEMBERS says which one. Having one member covers the entry only partly for a posting that names a
