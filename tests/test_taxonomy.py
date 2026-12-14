@@ -275,6 +275,25 @@ def test_bare_ownership_is_the_soft_skill_but_home_ownership_isnt():
     assert tx.canonical("employee ownership plan") is None
 
 
+def test_dec_14_review_zendesk_and_finance_processes():
+    from src.tailor import taxonomy as tx
+
+    fp = "finance processes (GL / P2P / O2C)"
+    # 7272
+    assert fp in tx.find("finance system workflows (such as Procure-to-Pay, Order-to-Cash, and General Ledger)")
+    assert fp in tx.find("Reconcile monthly marketing opex and headcount actuals to the general ledger")
+    assert fp in tx.find("record-to-report")
+    assert fp not in tx.find("building an AI-enhanced procure-to-pay experience for our customers")
+    assert fp not in tx.find("partner with the Order-to-Cash team")
+    assert fp not in tx.find("in order to report results")
+    assert not _is_tool(fp)
+    assert "Zendesk" in tx.find("Celigo iPaaS connecting NetSuite, Coupa, Zendesk, and internal applications")
+    assert "Zendesk" in tx.find("Utilize tools like Zendesk, Guru, Notion, and JIRA")
+    assert "Zendesk" not in tx.find("At Zendesk, we build customer service software")
+    assert "Zendesk" not in tx.find("Zendesk is an equal opportunity employer")
+    assert _is_tool("Zendesk") and "business software" in tx.TOOL_TYPES["Zendesk"]
+
+
 def test_owasp_is_its_own_skill_not_data_privacy():
     from src.tailor import taxonomy as tx
 
