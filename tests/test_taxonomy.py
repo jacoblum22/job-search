@@ -281,3 +281,87 @@ def test_owasp_is_its_own_skill_not_data_privacy():
     assert tx.canonical("OWASP Top 10") == "secure coding / OWASP"
     assert tx.canonical("secure coding practices") == "secure coding / OWASP"
     assert tx.canonical("data security") == "data privacy / security"
+
+
+# Skills review, Dec 15 2026: real posting wording.
+@pytest.mark.parametrize("text, skill", [
+    ("Foundational knowledge of operating systems (Windows Server and/or Linux)", "Windows / Windows Server"),
+    ("Infrastructure as Code (e.g., Terraform, Bicep, CloudFormation)", "Azure Bicep"),
+    ("automation across Azure, Entra ID, Active Directory, SharePoint", "Active Directory / Entra ID"),
+    ("Experience with monitoring tools like Splunk or Datadog", "Splunk"),
+    ("knowledge of React.js, Dynatrace, and Big Data technologies", "Dynatrace"),
+    ("Comfortable with Linux, containerization and virtualization (Docker, Proxmox, Kubernetes)", "virtualization"),
+    ("Exposure to ITSM tools (e.g., ServiceNow, Jira Service Management)", "IT service management (ITSM / ITIL)"),
+    ("ITIL/Service Management knowledge", "IT service management (ITSM / ITIL)"),
+    ("Maintain runbooks and technical documentation for pipelines", "runbooks"),
+    ("Awareness of cloud security fundamentals (least privilege, vulnerability management, CSPM)", "cloud security"),
+    ("Awareness of cloud security fundamentals (least privilege, vulnerability management, CSPM)",
+     "vulnerability management / patching"),
+    ("Assist with patching, vulnerability remediation, backup verification", "vulnerability management / patching"),
+    ("detection content across SIEM, EDR, and related security platforms", "security operations (SIEM / threat detection)"),
+    ("market-leading threat hunting, detection, response", "security operations (SIEM / threat detection)"),
+    ("Strong computer science fundamentals, including data structures", "data structures / algorithms"),
+    ("Experience building reliable systems, performance optimization, clean architecture",
+     "software architecture / system design"),
+    ("design or architecture (design patterns, reliability and scaling)", "software architecture / system design"),
+    ("networking (TCP/IP, DNS, VPN)", "networking (TCP/IP)"),
+    ("Configure routers, switches, firewalls, VPNs", "networking (TCP/IP)"),
+    ("Entry-level certifications such as Microsoft AZ-900 / AI-900", "cloud certification"),
+    ("AWS Certified Cloud Practitioner, or Google Cloud Digital Leader", "cloud certification"),
+    ("tools, structured outputs, human review, and workflow integration", "structured outputs"),
+    ("tools, structured outputs, human review, and workflow integration", "human-in-the-loop / human review"),
+    ("Implement and improve human-in-the-loop mechanisms", "human-in-the-loop / human review"),
+    ("prompt and context design, AI agents, tool integration", "prompt engineering"),
+    ("context engineering for agents", "prompt engineering"),
+    ("Working knowledge of statistics, experimental design, sampling, machine learning", "sampling methods"),
+    ("descriptive statistics, including averages, distributions, percentages, and sampling", "sampling methods"),
+    ("Collect, analyze and present quantitative and qualitative data", "qualitative analysis"),
+    ("including survey design, advanced configuration, custom workflows", "survey design / analysis"),
+    ("Analyzing survey data, including basic statistical testing", "survey design / analysis"),
+    ("Apply quantitative and qualitative research methods", "research methods / design"),
+    ("planning, budgeting, accountability, program evaluation", "program evaluation"),
+    ("Provide benchmarking and other comparative data", "benchmarking"),
+    ("Designs surveys using platforms such as Qualtrics", "Qualtrics"),
+    ("Experience in healthcare, life sciences, clinical research, pharmacovigilance", "clinical research / trials"),
+    ("Familiarity with GxP, 21 CFR Part 11, HIPAA, GDPR, software validation", "GxP / FDA regulated systems (21 CFR)"),
+    ("Familiarity with key data sources such as Statistics Canada", "Statistics Canada / census data"),
+    ("from problem framing through production deployment", "problem framing"),
+])
+def test_dec_15_review_skills(text, skill):
+    assert skill in taxonomy.find(text)
+
+
+@pytest.mark.parametrize("text, wrong", [
+    ("Familiarity with key data sources such as Statistics Canada", "statistics"),
+    ("schedule work in maintenance windows", "Windows / Windows Server"),
+    ("bicep curls", "Azure Bicep"),
+    ("At Splunk, we build", "Splunk"),
+    ("data virtualization with Denodo", "virtualization"),
+    ("This is not your typical help desk job", "IT service management (ITSM / ITIL)"),
+    ("cable routing, labeling, patching, and physical connectivity troubleshooting",
+     "vulnerability management / patching"),
+    ("all decisions are made through human review", "human-in-the-loop / human review"),
+    ("groundwater sampling, hydraulic testing", "sampling methods"),
+    ("drilling, sampling, site investigations", "sampling methods"),
+    ("using the most reliable compensation survey data for our industry", "survey design / analysis"),
+    ("market location, industry benchmarks, internal equity", "benchmarking"),
+])
+def test_dec_15_review_false_matches(text, wrong):
+    assert wrong not in taxonomy.find(text)
+
+
+def test_dec_15_review_products_and_concepts():
+    for name in ["software architecture / system design", "virtualization", "IT service management (ITSM / ITIL)",
+                 "runbooks", "cloud security", "vulnerability management / patching",
+                 "security operations (SIEM / threat detection)", "benchmarking", "structured outputs",
+                 "clinical research / trials", "problem framing"]:
+        assert not _is_tool(name), name
+    for name in ["Windows / Windows Server", "Azure Bicep", "Active Directory / Entra ID", "Splunk", "Dynatrace",
+                 "Qualtrics"]:
+        assert _is_tool(name), name
+        assert name in taxonomy.TOOL_TYPES, name
+    for product, platform in [("Azure Bicep", "Azure"), ("Active Directory / Entra ID", "Azure"),
+                              ("structured outputs", "LLMs / generative AI"),
+                              ("Qualtrics", "survey design / analysis")]:
+        assert taxonomy.RELATED[product] == platform
+        assert taxonomy.category(platform), platform

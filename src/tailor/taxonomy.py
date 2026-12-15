@@ -206,7 +206,8 @@ T = [
 # ML / stats methods
 ("ML & statistics","machine learning",r"machine learning|\bml\b|(?:un)?supervised learning|tree.based models?|random forests?|decision trees?"),
 ("ML & statistics","AI (any mention)",r"\bai\b|artificial intelligence"),
-("ML & statistics","statistics",r"statistic|probability (?:theory|distributions)"),
+# Statistics Canada is the agency and its data (Domain knowledge below), not the skill.
+("ML & statistics","statistics",r"statistic(?!s canada)|probability (?:theory|distributions)"),
 ("ML & statistics","descriptive statistics / correlation",r"descriptive statistic|standard deviation|\bmedian\b(?! (?:salary|pay|base|compensation|income))"
  r"|\bcorrelations?\b(?! rules)|\bquartiles?\b|trendline"),
 ("ML & statistics","predictive modeling",r"predictive|forecast"),
@@ -258,6 +259,7 @@ T = [
 ("Business tools","Microsoft Teams",r"microsoft teams|ms teams|(?-i:(?<=SharePoint and )Teams\b)"),
 ("Business tools","Google Sheets / Workspace",r"google sheets|google workspace|g suite"),
 ("Business tools","ServiceNow",r"servicenow"),
+("Business tools","Qualtrics",r"qualtrics"),
 ("Business tools","Stripe",r"(?-i)\bStripe\b"),
 ("Business tools","test management (TestRail, qTest, Xray)",r"testrail|\bqtest\b|(?-i:\bXray\b)"),
 ("Business tools","project controls (Primavera P6, EcoSys)",r"primavera|\becosys\b"),
@@ -291,7 +293,7 @@ T = [
 ("Data platforms","JSON",r"\bjson\b"),
 ("ML & statistics","AI agents / agentic AI / MCP",r"agentic|ai agents?|\bmcp\b|model context protocol|langgraph|tool.calling|function.calling|\btool.use\b"),
 ("Cloud & DevOps","SDLC",r"\bsdlc\b|software development life ?cycle"),
-("Cloud & DevOps","networking (TCP/IP)",r"tcp/ip|\btcp\b|\budp\b|networking protocols"),
+("Cloud & DevOps","networking (TCP/IP)",r"tcp/ip|\btcp\b|\budp\b|networking protocols|(?-i:\bDNS\b|\bVPNs?\b)"),
 ("Cloud & DevOps","QA / UAT",r"\buat\b|user acceptance|quality assurance|acceptance testing|manual testing|exploratory testing|test (?:cases|plans)\b"
  r"|\b(?:acceptance|exploratory)\b[^.\n]{0,50}\btests\b"),
 # Data work and engineering practice (Oct 19 2026, from an audit of the 73 A-tier postings).
@@ -311,7 +313,9 @@ T = [
 ("Languages","object-oriented programming",r"object.oriented|(?-i:\bOOP\b)|\boo design"),
 # The CS fundamentals. "Create and populate data structures using schema definition languages" is data modelling.
 ("Languages","data structures / algorithms",r"data structures(?=[^.\n]{0,40}algorithm)|algorithms?[^.\n]{0,30}data structures"
- r"|(?:knowledge|foundation|understanding|fundamentals) (?:of |in )?data structures"),
+ r"|(?:knowledge|foundation|understanding|fundamentals) (?:of |in )?data structures"
+ r"|(?:computer science|\bcs) fundamentals"),
+("Languages","software architecture / system design",r"system design|software architecture|design patterns|clean architecture"),
 ("Data platforms","data engineering",r"data engineering"),
 ("Data platforms","analytics engineering",r"analytics engineer"),
 ("Data platforms","data migration",r"data migrations?|migrat(?:e|ing|ion of) (?:the )?data\b"),
@@ -341,7 +345,27 @@ T = [
 ("Cloud & DevOps","Google Cloud Storage",r"google cloud storage|(?-i:\bGCS\b)"),
 ("Cloud & DevOps","Google Cloud Dataflow / Apache Beam",r"(?-i:\bDataflow\b)|cloud dataflow|apache beam"),
 ("Cloud & DevOps","Google Cloud Pub/Sub",r"pub/sub|\bpubsub\b"),
+# IT operations and security (Dec 15 2026 review).
+# Capitalised only: "time windows", "maintenance windows" aren't the OS.
+("Cloud & DevOps","Windows / Windows Server",r"(?-i)\bWindows\b(?! (?:of|into)\b)"),
+# Azure's IaC language; capitalised only ("bicep curls").
+("Cloud & DevOps","Azure Bicep",r"(?-i)\bBicep\b"),
+("Cloud & DevOps","Active Directory / Entra ID",r"active directory|entra id|microsoft entra|azure ad\b"),
+# The tool, not the employer ("At Splunk, we...").
+("Cloud & DevOps","Splunk",r"(?-i)(?<!At )\b[Ss]plunk\b(?! (?:Inc|is a|team)\b)"),
+("Cloud & DevOps","Dynatrace",r"dynatrace"),
+# Data virtualization (Denodo) is a data-access layer, not VMs.
+("Cloud & DevOps","virtualization",r"(?<!data )virtuali[sz]ation|virtual machines?|hypervisors?"),
+# "This is not your typical help desk job" says what the role isn't.
+("Cloud & DevOps","IT service management (ITSM / ITIL)",r"\bitsm\b|\bitil\b|it service management|service desk|(?<!typical )help ?desk|ticketing (?:systems?|tools?)"),
+("Cloud & DevOps","runbooks",r"\brun ?books?\b"),
+("Cloud & DevOps","cloud security",r"cloud security|\bcspm\b|least privilege|devsecops|container security"),
+# Cable "patching" in a data centre isn't security patching, so bare "patching" is left out.
+("Cloud & DevOps","vulnerability management / patching",r"vulnerability (?:management|remediation|scanning|assessments?)|remediat\w* (?:\w+ )?vulnerabilit|patch management|security patch"),
+("Cloud & DevOps","security operations (SIEM / threat detection)",r"\bsiem\b|security operations|threat (?:hunting|detection|intelligence)|security monitoring"),
 ("BI & analytics","root cause analysis",r"root.cause"),
+# Comparative benchmarking. "Industry benchmarks" alone is usually pay-setting boilerplate.
+("BI & analytics","benchmarking",r"benchmarking (?:analys\w*|stud\w*|data|reports?|and (?:other )?comparative)|(?:competitive|peer|industry) benchmarking"),
 ("BI & analytics","data-driven decision-making",r"data.driven (?:decisions?|decision.making|insights?|approach|culture|recommendations)|evidence.based (?:decisions?|decision.making)|inform(?:s|ed|ing)? (?:business |key |strategic )?decisions|decision support"),
 # A marketing or sales funnel is demand generation (below), not in-product funnels.
 ("BI & analytics","product analytics (funnels / cohorts / LTV)",r"(?<!marketing )(?<!sales )(?<!lead )\bfunnels?\b|cohort|lifetime value|(?-i:\b(?:LTV|CLV|CLTV)\b)|feature adoption|product analytics"),
@@ -353,7 +377,8 @@ T = [
 ("ML & statistics","model interpretability / explainability",r"interpretab|explainab|(?-i:\bSHAP\b)"),
 ("ML & statistics","responsible AI / AI ethics",r"responsible ai|ai ethics|ethical ai|ethics of ai|model governance|ai governance|bias mitigation"),
 ("ML & statistics","LLM / AI evaluation",r"llm evaluation|evaluat(?:e|ing|ion of) (?:llms?|model outputs?|ai outputs?|agents?|ai systems)|llm.as.a.judge|llm judges?|\bevals\b"),
-("ML & statistics","prompt engineering",r"prompt (?:engineering|design|development|evaluation|optimi[sz]ation|templates?)|structured prompting|\bprompting\b"),
+("ML & statistics","prompt engineering",r"prompt (?:engineering|design|development|evaluation|optimi[sz]ation|templates?)|structured prompting|\bprompting\b"
+ r"|context engineering|prompt and context (?:design|management|engineering)"),
 ("ML & statistics","unstructured data / OCR",r"unstructured data|(?-i:\bOCR\b)|document ai|document (?:understanding|extraction|parsing)"),
 ("ML & statistics","scenario analysis / simulation",r"scenario (?:analysis|modell?ing|planning)|what.if (?:analysis|scenarios?)|stress test|monte carlo|simulation (?:models?|modell?ing|studies)|digital twins?"),
 # Model fine-tuning, not tuning a process. Uppercase LoRA only: LoRa is the IoT radio.
@@ -362,6 +387,19 @@ T = [
 ("ML & statistics","named entity recognition / entity resolution",r"named entity|entity (?:resolution|linking|extraction|recognition)|(?-i:\bNER\b)"),
 ("ML & statistics","model serving / inference optimization",r"model serving|serving models|inference (?:optimi[sz]ation|serving|latency|endpoints?)|quantization|(?:model|knowledge) distillation"),
 ("ML & statistics","search / information retrieval",r"information retrieval|retrieval systems|re-?rank(?:ing|ers?)\b|hybrid search|vector search|semantic search|search relevance|retrieval.based"),
+# LLM system design (Dec 15 2026 review). Structured outputs is its own technique; RELATED links it to LLMs.
+("ML & statistics","structured outputs",r"structured (?:llm )?outputs?"),
+# Hiring boilerplate says "all decisions are made through human review": only review built into a system counts.
+("ML & statistics","human-in-the-loop / human review",r"human.in.the.loop|(?<=, )human review(?=,)|(?:support|implement)\w* (?:\w+ ){0,3}human review"),
+# Statistical sampling, said next to statistics words: groundwater or field sampling isn't it.
+("ML & statistics","sampling methods",r"(?:statistic|distributions|experimental design|percentages)[^.\n]{0,60}\bsampling\b"
+ r"|\bsampling\b[^.\n]{0,60}(?:survey|statistic|machine learning)|sampling (?:methods?|methodolog\w*|design|techniques?|limitations|strateg\w*|bias|frames?)"
+ r"|(?:statistical|random|stratified|probability) sampling"),
+# Research methods (Dec 15 2026 review). "Compensation survey data" is pay benchmarking boilerplate.
+("ML & statistics","qualitative analysis",r"qualitative"),
+("ML & statistics","survey design / analysis",r"(?<!compensation )(?<!salary )survey (?:design|data|analysis|research|methodolog\w*|instruments?|results)|questionnaire design|survey and questionnaire"),
+("ML & statistics","research methods / design",r"research (?:methods|design|methodolog\w*)|mixed.methods"),
+("ML & statistics","program evaluation",r"program(?:me)? evaluations?"),
 ("ML & statistics","text-to-SQL / conversational analytics",r"text.to.sql|natural language (?:to sql|queries|querying)|conversational analytics"),
 ("Business tools","requirements gathering",r"requirements? gathering|gather(?:ing)?(?: and document(?:ing)?)? (?:the )?(?:business |data |reporting |user |stakeholder )?requirements|(?:business|data|reporting|analytical|analytics|user|functional) requirements|business analysis"),
 # Business Process Outsourcing is an industry (call centres), not process work.
@@ -379,10 +417,14 @@ T = [
 ("Domain knowledge","epidemiology / biostatistics",r"epidemiolog|biostatistic"),
 # Uppercase IoT: "NYSE: IOT" is a ticker.
 ("Domain knowledge","IoT / sensor data",r"(?-i:\bIoT\b)|internet of things|sensor data"),
+("Domain knowledge","clinical research / trials",r"clinical (?:research|trials?|development)|pharmacovigilance|real.world evidence"),
+("Domain knowledge","GxP / FDA regulated systems (21 CFR)",r"\bgxp\b|21 cfr|computer (?:system|software) validation|software validation"),
+("Domain knowledge","Statistics Canada / census data",r"statistics canada|statcan|census data"),
 # soft skills
 ("Soft skills","communication",r"communicat"),
 ("Soft skills","collaboration/teamwork",r"collaborat|team ?work|cross.functional|team player|(?:works?|interact) well with others"),
 ("Soft skills","problem solving",r"problem.solv"),
+("Soft skills","problem framing",r"problem framing|fram(?:e|ing) (?:the )?problems?"),
 ("Soft skills","stakeholder management",r"stakeholder|relationships with (?:key |our )?(?:internal|external|partners|clients|customers)|partner relationships"),
 ("Soft skills","attention to detail",r"attention to detail|detail.oriented|meticulous"),
 ("Soft skills","analytical thinking",r"analytical"),
@@ -419,7 +461,9 @@ T = [
 ("Credentials","CFA / FRM / CIPM",r"(?-i)\bCFA\b|\bFRM\b|\bCIPM\b"),
 ("Credentials","CBAP / IIBA",r"\bcbap\b|\bccba\b|\biiba\b|\bbabok\b"),
 ("Credentials","cloud certification",r"(?:aws|azure|google cloud|gcp|snowflake|databricks)[^.\n]{0,40}certifi|certifi\w* in google|snowpro|professional data engineer"
- r"|aws certified|azure [\w ]{0,30}associate\b"),
+ r"|aws certified|azure [\w ]{0,30}associate\b"
+ # Microsoft exam codes (AZ-900, AI-900, DP-203) and the entry-level AWS / Google Cloud certs.
+ r"|(?-i:\b(?:AZ|AI|DP|PL|SC|MS)-\d{3}\b)|cloud practitioner|cloud digital leader"),
 # "MS" before a Microsoft product ("MS SQL", "MS Office") is Microsoft, not a Master of Science.
 ("Credentials","Master's degree",r"master'?s|\bm\.?sc\b|\bms\b(?![ -]?(?:sql|office|excel|word|access|teams|project|dynamics|azure|365|outlook|powerpoint|visio|sharepoint|fabric|power))|graduate degree"),
 ("Credentials","PhD",r"\bph\.?d"),
@@ -445,7 +489,9 @@ RELATED = {"AWS S3": "AWS", "AWS Lambda": "AWS", "Amazon SageMaker": "AWS", "Ama
            "SQL stored procedures": "SQL", "Amazon SQS / SNS": "AWS", "Amazon ECS": "AWS",
            "Delta Lake": "Databricks", "Unity Catalog": "Databricks", "Snowflake Cortex": "Snowflake",
            "Dataform": "GCP", "Agentforce": "Salesforce/CRM", "ELK Stack": "Elasticsearch",
-           "SOQL": "Salesforce/CRM", "Acumatica": "ERP (SAP/Oracle/Workday)"}
+           "SOQL": "Salesforce/CRM", "Acumatica": "ERP (SAP/Oracle/Workday)",
+           "Azure Bicep": "Azure", "Active Directory / Entra ID": "Azure",
+           "structured outputs": "LLMs / generative AI", "Qualtrics": "survey design / analysis"}
 
 # The kind of tool each one is. An open list ("e.g. Tableau, QuickSight", "or similar tools")
 # takes its type from the tools it names, so any tool of that type can stand in. Excel isn't a
@@ -479,19 +525,21 @@ _TYPES = {
                        "Amazon Kinesis", "Azure Machine Learning", "Vertex AI", "AWS Glue", "Amazon Athena",
                        "Amazon EMR", "Amazon EC2", "AWS CloudFormation", "Google Cloud Composer", "Google Cloud Storage",
                        "Google Cloud Dataflow / Apache Beam", "Google Cloud Pub/Sub", "Amazon SQS / SNS", "Amazon ECS",
-                       "AWS API Gateway", "Amazon CloudWatch", "Amazon RDS", "Azure OpenAI"],
+                       "AWS API Gateway", "Amazon CloudWatch", "Amazon RDS", "Azure OpenAI", "Azure Bicep",
+                       "Active Directory / Entra ID"],
     "test tool": ["Playwright", "Selenium", "Cypress", "Postman", "JMeter / k6", "Jest / Vitest"],
     "ML / AI platform": ["Amazon SageMaker", "Azure Machine Learning", "Vertex AI", "MLflow", "Databricks",
                          "Amazon Bedrock", "Snowflake Cortex", "Dataiku", "Azure OpenAI"],
     "DevOps tool": ["Docker", "Kubernetes", "CI/CD", "Git", "Terraform/IaC", "Linux/Unix", "Datadog", "Ansible / Puppet",
-                    "AWS CloudFormation", "Grafana", "Prometheus", "ELK Stack"],
+                    "AWS CloudFormation", "Grafana", "Prometheus", "ELK Stack", "Windows / Windows Server",
+                    "Azure Bicep", "Splunk", "Dynatrace"],
     "business software": ["Salesforce/CRM", "ERP (SAP/Oracle/Workday)", "Jira/Confluence", "Visio / diagramming",
                           "Microsoft Access", "Microsoft Word", "Microsoft Office", "SharePoint", "Excel",
                           "Microsoft Outlook", "Microsoft PowerPoint", "Microsoft Teams", "Google Sheets / Workspace",
                           "ServiceNow", "Stripe", "test management (TestRail, qTest, Xray)",
                           "project controls (Primavera P6, EcoSys)",
                           "Microsoft Power Platform", "Power Apps", "Power Automate", "Power Query", "Dataverse",
-                          "Anaplan", "Marketo", "Agentforce", "Bloomberg", "Acumatica"],
+                          "Anaplan", "Marketo", "Agentforce", "Bloomberg", "Acumatica", "Qualtrics"],
 }
 # Entries above that bundle several different tools. The bundle says a posting wants this kind of tool;
 # MEMBERS says which one. Having one member covers the entry only partly for a posting that names a
