@@ -208,6 +208,82 @@ def test_new_skills(text, skill):
     assert skill in taxonomy.find(text)
 
 
+# Skills review, Dec 16 2026: real posting wording that must match...
+@pytest.mark.parametrize("text, skill", [
+    ("Investigate suspected fraud, including identity theft. Support the development, testing, and optimization of fraud detection rules",
+     "fraud detection / AML"),
+    ("Partner with Engineering, Operations, Compliance, and AML.", "fraud detection / AML"),
+    ("Familiarity with KYC/CIP, device intelligence", "fraud detection / AML"),
+    ("Conduct competitor and market price research to support pricing decisions", "pricing / margin analysis"),
+    ("Perform product-level cost and margin analysis", "pricing / margin analysis"),
+    ("Collect, analyze and present quantitative and qualitative data", "qualitative research"),
+    ("Must have at least 1 year of Quantitative & Qualitative Research experience.", "qualitative research"),
+    ("Analyzing survey data, including basic statistical testing.", "survey research / survey data"),
+    ("Experience designing surveys and evaluations", "survey research / survey data"),
+    ("planning, budgeting, accountability, program evaluation, and development of policy decisions",
+     "program evaluation"),
+    ("Use and help improve automation scripts, runbooks, and AI-assisted tooling", "runbooks"),
+    ("Write clear documentation and runbooks for the systems you work on.", "runbooks"),
+    ("Exposure to ITSM tools (e.g., ServiceNow, Jira Service Management)", "ITSM / ITIL"),
+    ("ITIL Foundation certification is a plus", "ITSM / ITIL"),
+    ("Assist with patching, vulnerability remediation, backup verification", "vulnerability management / patching"),
+    ("Manage endpoint security, software updates, and patch management", "vulnerability management / patching"),
+    ("Develop and maintain backend services using Go and event-driven architectures.", "event-driven architecture"),
+    ("Kafka for event streaming", "event-driven architecture"),
+    ("Demonstrated understanding of coding best practices would be an asset.", "clean code / coding standards"),
+    ("including coding standards, code reviews, source control management", "clean code / coding standards"),
+    ("operating systems (Windows Server and/or Linux)", "Windows Server"),
+    ("Infrastructure as Code (e.g., Terraform, Bicep, CloudFormation)", "Bicep"),
+    # Missed wording for existing skills.
+    ("networking (TCP/IP, DNS, VPN), and identity concepts", "networking (TCP/IP)"),
+    ("Awareness of cloud security fundamentals (least privilege, vulnerability management, CSPM)",
+     "IAM (identity and access management)"),
+    ("Entry-level certifications such as Microsoft AZ-900 / AI-900, AWS Certified Cloud Practitioner",
+     "cloud certification"),
+    ("Google Cloud Digital Leader", "cloud certification"),
+    ("learns new tools quickly", "curiosity / learning"),
+    ("Ability to quickly learn emerging technologies", "curiosity / learning"),
+    ("turn messy data into clear insights", "data quality / validation"),
+    ("the ability to manage and reconcile large datasets accurately", "data reconciliation"),
+    ("Statistics Canada data and statistical analysis", "statistics"),
+])
+def test_dec_16_review_matches(text, skill):
+    assert skill in taxonomy.find(text)
+
+
+# ...and the false matches each one guards against.
+@pytest.mark.parametrize("text, wrong", [
+    ("please report it as potential job fraud to the law enforcement", "fraud detection / AML"),
+    ("We use Tofu, a fraud detection tool, to validate the authenticity of applications", "fraud detection / AML"),
+    ("including pricing models, billing structures, and cost optimization", "pricing / margin analysis"),
+    ("using the most reliable compensation survey data for our industry", "survey research / survey data"),
+    ("Strong background in directional surveying, survey analysis, and drilling engineering",
+     "survey research / survey data"),
+    ("attention to detail in quantitative and qualitative tasks", "qualitative research"),
+    ("cable routing, labeling, patching, and physical connectivity", "vulnerability management / patching"),
+    ("Workflow versioning and patching, safe deployments", "vulnerability management / patching"),
+    ("design guidelines, project requirements, and engineering best practices", "clean code / coding standards"),
+    ("bicep curls and squats", "Bicep"),
+    ("Familiarity with key data sources such as Statistics Canada", "statistics"),
+    ("device intelligence, behavioral biometrics, or third-party fraud vendors", "KPIs/metrics"),
+    ("a digital leader in banking", "cloud certification"),
+    ("I quickly learned that people come to taekwondo for very different reasons", "curiosity / learning"),
+])
+def test_dec_16_review_false_matches(text, wrong):
+    assert wrong not in taxonomy.find(text)
+
+
+def test_dec_16_review_concepts_and_products():
+    for name in ["fraud detection / AML", "pricing / margin analysis", "survey research / survey data",
+                 "qualitative research", "program evaluation", "runbooks", "ITSM / ITIL",
+                 "vulnerability management / patching", "event-driven architecture", "clean code / coding standards"]:
+        assert not _is_tool(name), name
+    for name in ["Windows Server", "Bicep"]:
+        assert _is_tool(name), name
+        assert name in taxonomy.TOOL_TYPES, name
+    assert taxonomy.RELATED["Bicep"] == "Azure"
+
+
 def test_new_concepts_are_not_tier_score_tools():
     # Practices and domain knowledge aren't tools a posting can list as alternatives.
     for name in ["debugging / troubleshooting", "code review", "requirements gathering",
