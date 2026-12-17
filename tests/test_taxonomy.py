@@ -275,6 +275,84 @@ def test_bare_ownership_is_the_soft_skill_but_home_ownership_isnt():
     assert tx.canonical("employee ownership plan") is None
 
 
+@pytest.mark.parametrize("text, skill", [
+    # Skills review, Dec 17 2026: real posting wording.
+    ("Experience building ETL/ELT pipelines and understanding of medallion architecture", "medallion architecture"),
+    ("Develop and support bronze, silver, and gold data models", "medallion architecture"),
+    ("Identify opportunities to improve our overall data architecture", "data architecture"),
+    ("Stack: Python, Go, C++, PyTorch, Kubernetes/EKS, NVIDIA Triton, Ray, AWS", "Ray"),
+    ("Stack: Python, Go, C++, PyTorch, Kubernetes/EKS, NVIDIA Triton, Ray, AWS", "NVIDIA Triton"),
+    ("Stack: Python, Go, C++, PyTorch, Kubernetes/EKS, NVIDIA Triton, Ray, AWS", "Amazon EKS"),
+    ("optimization frameworks (e.g., Optuna, Ray Tune)", "Ray"),
+    ("Kubeflow, KServe, Ray, vLLM, and Triton Inference Server", "NVIDIA Triton"),
+    ("Amazon Elastic Kubernetes Service (EKS)", "Amazon EKS"),
+    ("Participate in deployment, release management, and change control activities", "IT service management (ITIL)"),
+    ("Understanding of incident, problem, and change management processes", "IT service management (ITIL)"),
+    ("Distributed systems, event processing, or high-volume data pipelines", "event-driven architecture"),
+    ("Familiarity with event-driven architectures, message queues", "event-driven architecture"),
+    ("Privacy, retention, deletion, or multi-tenant systems", "multi-tenant architecture"),
+    ("1+ years of professional data science experience", "data science"),
+    ("bias mitigation, human-in-the-loop systems, and governance", "human-in-the-loop AI"),
+    ("Use AI and GenAI tools (e.g., AI-assisted coding, GenAI copilots", "AI-assisted development"),
+    ("Daily hands-on experience with AI coding assistants and agents", "AI-assisted development"),
+    ("Experience in banking, credit unions, or financial services", "banking / financial services knowledge"),
+    ("Capital Markets experience an asset", "banking / financial services knowledge"),
+    ("Experience with SQL, Python, R, Tableau, Power BI, Looker, or insurance data platforms", "insurance knowledge"),
+    ("Understanding of the insurance domain (P&C preferred)", "insurance knowledge"),
+    # Missing synonyms added to existing entries.
+    ("Design, develop, test, and optimize scalable dimensional data models and data marts", "data warehouse"),
+    ("Support data ingestion, transformation, and integration", "data pipelines"),
+    ("everything from linear models to decision trees", "regression"),
+    ("Champion data literacy and AI adoption across the organization", "teaching / knowledge sharing"),
+    ("Design precise, task-specific grading criteria for data science deliverables", "LLM / AI evaluation"),
+    ("Evaluate **AI-generated** or human-created work", "LLM / AI evaluation"),
+    ("Grade AI-generated responses against structured rubrics", "LLM / AI evaluation"),
+    ("Develop objective evaluation rubrics for task assessment", "LLM / AI evaluation"),
+    ("linear and integer programming", "optimization / OR"),
+    ("Strong creative problem-solving", "creativity / innovation"),
+    ("Build data literacy across the team through training, templates and coaching", "teaching / knowledge sharing"),
+])
+def test_dec_17_review_matches(text, skill):
+    assert skill in taxonomy.find(text)
+
+
+@pytest.mark.parametrize("text, wrong", [
+    ("Mercor connects elite creative and technical talent with leading AI research labs", "creativity / innovation"),
+    ("no cost employee access to Modern Health coaching & therapy sessions", "teaching / knowledge sharing"),
+    ("Career coaching and development opportunities", "teaching / knowledge sharing"),
+    ("Contribute to the maintenance and optimization of data models and pipelines", "optimization / OR"),
+    ("the creation and optimization of data pipelines", "optimization / OR"),
+    ("low-level performance work of any kind: profiling, benchmarking, optimization", "optimization / OR"),
+    ("A-Journey-in-Cost-Optimization-and-Performance", "optimization / OR"),
+    ("DPO, or other preference-optimization methods", "optimization / OR"),
+    ("writing custom Triton kernels for attention", "NVIDIA Triton"),
+    ("Ray Smith, Hiring Manager", "Ray"),
+    ("X-Ray imaging and ray tracing", "Ray"),
+    ("ships in two weeks", "Amazon EKS"),
+    ("join our Data Science team", "data science"),
+    ("transforming how financial institutions deliver Intelligent Banking experiences", "banking / financial services knowledge"),
+    ("a leading financial services company", "banking / financial services knowledge"),
+    ("Coordinate annual renewals of all corporate insurance programs", "insurance knowledge"),
+    ("Marsh is a global leader in risk, reinsurance and capital", "insurance knowledge"),
+    ("Mark submitted assignments according to provided rubrics", "LLM / AI evaluation"),
+])
+def test_dec_17_review_false_matches(text, wrong):
+    assert wrong not in taxonomy.find(text)
+
+
+def test_dec_17_review_products_and_concepts():
+    for name in ["medallion architecture", "data architecture", "IT service management (ITIL)",
+                 "event-driven architecture", "multi-tenant architecture", "data science", "human-in-the-loop AI",
+                 "AI-assisted development", "banking / financial services knowledge", "insurance knowledge"]:
+        assert not _is_tool(name), name
+    for name in ["Ray", "NVIDIA Triton", "Amazon EKS"]:
+        assert _is_tool(name), name
+        assert name in taxonomy.TOOL_TYPES, name
+    for product, platform in [("Amazon EKS", "AWS"), ("NVIDIA Triton", "model serving / inference optimization")]:
+        assert taxonomy.RELATED[product] == platform
+        assert taxonomy.category(platform), platform
+
+
 def test_owasp_is_its_own_skill_not_data_privacy():
     from src.tailor import taxonomy as tx
 
