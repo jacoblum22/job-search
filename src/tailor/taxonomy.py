@@ -45,7 +45,9 @@ T = [
 ("Languages","Perl",r"\bperl\b"),
 ("Languages","Ruby",r"\bruby\b"),
 ("Languages","PowerShell",r"powershell"),
-("Languages","VBA",r"\bvba\b|\bmacros?\b"),
+# A bare singular "macro" is Excel only in a tools list ("macro, pivot tables") or as "macro code":
+# "Macro Space Planning", "macro and micro levels" and "macro themes" aren't VBA.
+("Languages","VBA",r"\bvba\b|\bmacros\b|\bmacro\b(?=,| code| recorder)|excel macro"),
 ("Languages","Bash/Shell",r"\bbash\b|shell script"),
 ("Cloud & DevOps","Linux/Unix",r"\blinux\b|\bunix\b"),
 ("Languages","Kotlin/Swift",r"\bkotlin\b|\bswift\b"),
@@ -228,7 +230,7 @@ T = [
 ("ML & statistics","feature engineering",r"feature engineering"),
 ("ML & statistics","model evaluation/validation",r"model (?:evaluation|validation|performance)|cross.validation"),
 # Query, performance and process optimisation are tuning work, not operations research.
-("ML & statistics","optimization / OR",r"(?<!query )(?<!performance )(?<!sql )(?<!process )(?<!engine )(?<!code )(?<!-specific )(?<!inference )optimi[sz]ation|operations research|linear programming|integer programming"),
+("ML & statistics","optimization / OR",r"(?<!query )(?<!performance )(?<!sql )(?<!process )(?<!engine )(?<!code )(?<!-specific )(?<!inference )(?<!processing and )optimi[sz]ation|operations research|linear programming|integer programming"),
 ("ML & statistics","recommendation systems",r"recommend(?:er|ation) (?:system|engine|model)|recommenders?\b|next best action|ranking models?"),
 # Churn is a business metric; only survival wording is the method.
 ("ML & statistics","survival analysis",r"survival analysis|survival models?|time.to.event|hazard models?"),
@@ -310,7 +312,7 @@ T = [
 ("Languages","SQL stored procedures",r"stored procedures?|stored procs?\b"),
 ("Languages","object-oriented programming",r"object.oriented|(?-i:\bOOP\b)|\boo design"),
 # The CS fundamentals. "Create and populate data structures using schema definition languages" is data modelling.
-("Languages","data structures / algorithms",r"data structures(?=[^.\n]{0,40}algorithm)|algorithms?[^.\n]{0,30}data structures"
+("Languages","data structures / algorithms",r"data structures?(?=[^.\n]{0,40}algorithm)|algorithms?[^.\n]{0,30}data structures?"
  r"|(?:knowledge|foundation|understanding|fundamentals) (?:of |in )?data structures"),
 ("Data platforms","data engineering",r"data engineering"),
 ("Data platforms","analytics engineering",r"analytics engineer"),
@@ -413,6 +415,8 @@ T = [
 ("Soft skills","organization",r"organi[sz]ational skills|(?:well|highly|very|extremely|stay) organi[sz]ed|strong organi[sz]ation"),
 ("Soft skills","empathy / compassion",r"empath|compassion"),
 ("Soft skills","interpersonal skills",r"interpersonal"),
+# Uppercase EQ only, and not EQ Bank (a Canadian bank).
+("Soft skills","emotional intelligence",r"emotional intelligence|(?-i:\bEQ\b)(?! Bank)"),
 # Credentials
 # \b before "b.sc": "subscriptions" contains "bsc".
 ("Credentials","Bachelor's degree",r"bachelor|undergraduate degree|\bb\.?sc|\bbs\b|\bba\b"),
