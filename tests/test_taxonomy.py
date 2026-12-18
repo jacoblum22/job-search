@@ -281,3 +281,27 @@ def test_owasp_is_its_own_skill_not_data_privacy():
     assert tx.canonical("OWASP Top 10") == "secure coding / OWASP"
     assert tx.canonical("secure coding practices") == "secure coding / OWASP"
     assert tx.canonical("data security") == "data privacy / security"
+
+
+def test_dec_18_review():
+    from src.tailor import taxonomy as tx
+
+    # Emotional intelligence (7578, 5824, 7063, 4889).
+    assert "emotional intelligence" in tx.find("You bring emotional intelligence and cultural awareness to your work")
+    assert "emotional intelligence" in tx.find("You have a strong EQ")
+    assert "emotional intelligence" not in tx.find("Open an EQ Bank savings account")
+    assert "emotional intelligence" not in tx.find("adjust the eq on the mixing desk")
+    # VBA: Excel macros still match; other "macro" words don't.
+    for s in ["using MS Excel (macro, pivot tables, vba)", "VBA scripts, & Macro code.", "pivot tables, formulas, macros"]:
+        assert "VBA" in tx.find(s), s
+    for s in ["The Macro Space Planning Analyst is responsible", "pricing strategies at both macro and micro levels",
+              "the world's biggest macro themes", "macro-friendly substitutions"]:
+        assert "VBA" not in tx.find(s), s
+    # Singular "data structure" next to algorithms (7120 A, 7554).
+    assert "data structures / algorithms" in tx.find(
+        "Experience with data structure implementation, basic algorithm development, and/or object-oriented design")
+    assert "data structures / algorithms" not in tx.find(
+        "recognize when a data structure will cause problems with reporting or performance")
+    # Query processing is database internals, not operations research (7554).
+    assert "optimization / OR" not in tx.find("Query Processing and Optimization")
+    assert "optimization / OR" in tx.find("Experience with linear programming and optimization")
