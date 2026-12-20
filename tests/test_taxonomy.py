@@ -49,6 +49,24 @@ from src.tailor import taxonomy
      "product analytics (funnels / cohorts / LTV)"),
     ("Strong SQLs and Python", "demand generation / lead funnel (MQLs)"),
     ("generate demand for our products", "demand generation / lead funnel (MQLs)"),
+    # Daily review, Dec 20 2026.
+    ("the business and strategic advisory of cybersecurity and technology resilience",
+     "resilience / working under pressure"),
+    ("Contribute to the development of resilient, low-latency systems", "resilience / working under pressure"),
+    ("deliver lasting solutions that strengthen resilience and benefit future generations",
+     "resilience / working under pressure"),
+    ("openai SDK, tenacity retries (requirements.txt)", "resilience / working under pressure"),
+    ("Dependencies: (pydantic, typing-extensions, openai, tenacity)", "resilience / working under pressure"),
+    ("Planner and narration paths; retries via tenacity (prototype runtime)", "resilience / working under pressure"),
+    ("Configure and integrate control systems design", "system design"),
+    ("Ubuntu, one of the most important open source projects", "open-source contributions"),
+    ("Experience using open source projects and software such as scikit-learn", "open-source contributions"),
+    ("Python, Go, as well as cryptography libraries such as OpenSSL and Go crypto", "blockchain / Web3 (smart contracts, DeFi)"),
+    ("Experience with Microsoft Project Management tools", "Microsoft Project"),
+    ("Participates in health information systems projects", "Microsoft Project"),
+    ("Optimize CTR, CPA, and ROAS across channels", "CPA"),
+    ("lower CPC/CPA on paid search", "CPA"),
+    ("SOC Analyst", "security / compliance frameworks (NIST, ISO 27001, SOC 2)"),
 ])
 def test_false_matches_are_gone(text, wrong):
     assert wrong not in taxonomy.find(text)
@@ -203,6 +221,45 @@ def test_real_matches_still_work(text, right):
     ("Identify opportunities to automate repetitive reporting", "report / process automation"),
     ("automate manual processes where possible", "report / process automation"),
     ("conversion funnels and cohort retention", "product analytics (funnels / cohorts / LTV)"),
+    # Daily review, Dec 20 2026: real posting wording.
+    ("Experience developing backend services, APIs, distributed systems, or event-driven architectures",
+     "event-driven architecture"),
+    ("A solid understanding of algorithms, data structures, system design, testing", "system design"),
+    ("Solid backend systems design and API development experience", "system design"),
+    ("meaningful open-source contributions", "open-source contributions"),
+    ("contributions to open-source bioinformatics software", "open-source contributions"),
+    ("meeting data service level agreements (SLAs)", "SLAs / SLOs"),
+    ("Familiarity with frameworks like HEART, SLOs/SLAs or DORA", "SLAs / SLOs"),
+    ("Assists in broader disaster recovery and business continuity planning", "business continuity / disaster recovery"),
+    ("Experience with Figma or other design and prototyping tools", "Figma"),
+    ("Microsoft Office Suite (Word, PowerPoint, Excel, Visio, Project)", "Microsoft Project"),
+    ("Software proficiencies including MS Excel, MS Project, Word", "Microsoft Project"),
+    ("Experience with AutoCAD/MicroStation, MFAD, and Microsoft Project is strongly preferred", "Microsoft Project"),
+    ("Knowledge of security frameworks (MITRE ATT&CK, NIST, ISO)", "security / compliance frameworks (NIST, ISO 27001, SOC 2)"),
+    ("Maintain mappings supporting ISO/IEC 42001, NIST AI RMF, ISO/IEC 27001",
+     "security / compliance frameworks (NIST, ISO 27001, SOC 2)"),
+    ("compliance-driven environments (SOC 2, ISO 27001, etc.)", "security / compliance frameworks (NIST, ISO 27001, SOC 2)"),
+    ("Hands-on experience with blockchain infrastructure, smart contracts, Solidity, the EVM",
+     "blockchain / Web3 (smart contracts, DeFi)"),
+    ("Demonstrable interest in crypto and DeFi", "blockchain / Web3 (smart contracts, DeFi)"),
+    ("facilitating workshops, leading discussions, and co-creating practical solutions", "workshop facilitation"),
+    ("Run workshops and requirement discussions to clarify needs", "workshop facilitation"),
+    ("Completion or working towards CPA designation", "CPA"),
+    ("A Chartered Professional Accountant (CPA) designation", "CPA"),
+    ("Information Security Certification (CISSP, CISM) is preferred", "security certification (CISSP / CISM)"),
+    ("certifications such as AZ-500, SC-100, SC-200, CISSP or CompTIA Security+", "security certification (CISSP / CISM)"),
+    # Fixes to existing entries.
+    ("As the Data Steward for the division", "data governance"),
+    ("conduct due diligence and third-party risk assessments", "risk management / regulatory compliance"),
+    ("Evaluate Vendor Risk", "risk management / regulatory compliance"),
+    ("facilitate cyber tabletop exercises", "incident response / on-call"),
+    ("Resilience, Tolerance for Change/Ambiguity", "resilience / working under pressure"),
+    ("We value adaptability, resilience, creativity, and curiosity", "resilience / working under pressure"),
+    ("Resilient and adaptable when facing technical challenges", "resilience / working under pressure"),
+    ("in a fast-paced environment, with a resilient work ethic", "resilience / working under pressure"),
+    ("You're curious, resilient, and adapt well when things change", "resilience / working under pressure"),
+    ("grit and tenacity", "resilience / working under pressure"),
+    ("Maintains positivity and a positive mental attitude under pressure.", "resilience / working under pressure"),
 ])
 def test_new_skills(text, skill):
     assert skill in taxonomy.find(text)
@@ -238,6 +295,16 @@ def test_oct_20_review_products_and_concepts():
         assert product in taxonomy.TOOL_TYPES, product
         assert taxonomy.RELATED[product] == platform
         assert taxonomy.category(platform), platform
+
+
+def test_dec_20_review_products_and_concepts():
+    for name in ["event-driven architecture", "system design", "open-source contributions", "SLAs / SLOs",
+                 "business continuity / disaster recovery", "security / compliance frameworks (NIST, ISO 27001, SOC 2)",
+                 "blockchain / Web3 (smart contracts, DeFi)", "workshop facilitation", "CPA"]:
+        assert not _is_tool(name), name
+    for name in ["Figma", "Microsoft Project"]:
+        assert _is_tool(name), name
+        assert name in taxonomy.TOOL_TYPES, name
 
 
 def test_named_api_products_and_node_get_their_own_skills():
