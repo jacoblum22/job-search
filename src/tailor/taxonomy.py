@@ -133,7 +133,7 @@ T = [
 ("Data platforms","data modeling",r"data model|dimensional model|star schema|fact (?:and|&) dimension|(?:fact|dimension) tables?|slowly changing dimension"),
 ("Data platforms","data quality / validation",r"data quality|data integrity|data validation|data cleans|data cleaning"
  r"|\bdata qa\b|\bvalidated\b[^.;]{0,100}\bdata\b"),
-("Data platforms","data governance",r"data governance|data stewardship|metadata"),
+("Data platforms","data governance",r"data governance|data steward|metadata"),
 # Relational databases (PostgreSQL, MySQL, SQL Server, SQLite) stay under SQL: SQL skill carries
 # over between them. NoSQL databases each work differently, so each is its own skill (Jake, Oct 18 2026).
 ("Data platforms","NoSQL",r"\bnosql\b"),
@@ -282,6 +282,9 @@ T = [
 ("Business tools","Marketo",r"marketo"),
 ("Business tools","Agentforce",r"agentforce"),
 # The terminal and data, not the company: "At Bloomberg, we..." isn't a skill.
+("Business tools","Figma",r"\bfigma\b|figjam"),
+# The scheduling tool, in a list of Office apps. "Microsoft Project Manager" is a job title.
+("Business tools","Microsoft Project",r"(?-i)[Mm]icrosoft Project\b(?! [Mm]anag)|\bMS Project\b|(?<=Visio, )Project\b|(?<=Excel, )Project\b"),
 ("Business tools","Bloomberg",r"bloomberg (?:terminal|bql|api|data license)|(?-i:(?<!At )(?<!at )\bBloomberg\b(?=[,)]| (?:and|or|is (?:desired|an asset|required|preferred))\b))"
  r"|(?<=, )bloomberg\b|(?<=and )bloomberg\b"),
 ("Business tools","GIS",r"\bgis\b|arcgis|geospatial"),
@@ -323,7 +326,16 @@ T = [
 ("Cloud & DevOps","debugging / troubleshooting",r"debug|troubleshoot"),
 ("Cloud & DevOps","code review",r"code reviews?|review(?:ing)? (?:code|pull requests|prs)\b|pull requests?"),
 ("Cloud & DevOps","pipeline monitoring / alerting",r"\balerting\b|observability|monitor(?:ing)? (?:of )?(?:data )?(?:pipelines?|jobs|loads|dags|data quality)"),
-("Cloud & DevOps","incident response / on-call",r"\bon.call\b|incident (?:response|management)|production support|data incidents?"),
+("Cloud & DevOps","incident response / on-call",r"\bon.call\b|incident (?:response|management)|production support|data incidents?|tabletop exercises?"),
+# Daily review, Dec 20 2026.
+("Cloud & DevOps","event-driven architecture",r"event.driven"),
+# Software system design. A control system's design is engineering hardware work.
+("Cloud & DevOps","system design",r"(?<!control )\bsystems? design\b"),
+# Contributing, not using: "one of the most important open source projects" is an employer blurb.
+("Cloud & DevOps","open-source contributions",r"open.source contribut|contribut\w* to (?:\w+ ){0,2}open.source"),
+# Service levels. Uppercase only: "sla" can be part of other words.
+("Cloud & DevOps","SLAs / SLOs",r"(?-i:\bSL[AO]'?s?\b)|service.level (?:agreements?|objectives?)"),
+("Cloud & DevOps","business continuity / disaster recovery",r"business continuity|disaster recovery|(?-i:\bBCP\b)"),
 ("Cloud & DevOps","Playwright",r"playwright"),
 ("Cloud & DevOps","Selenium",r"selenium"),
 ("Cloud & DevOps","Cypress",r"(?-i)\bCypress\b"),
@@ -372,7 +384,13 @@ T = [
 ("Domain knowledge","financial analysis / FP&A",r"financial (?:analysis|modell?ing|planning|statements)|fp&a|variance analysis|unit economics|budget(?:ing)? and forecast"),
 ("Domain knowledge","investment performance / attribution",r"performance attribution|return attribution|attribution, risk|risk (?:and|&) exposure|investment (?:performance|analytics)|portfolio management theory"),
 ("Domain knowledge","accounting (GAAP / IFRS)",r"\bgaap\b|\bifrs\b|revenue recognition|accounting (?:knowledge|principles|standards|concepts|working knowledge)|knowledge of (?:[a-z]+(?:,\s*(?:and\s+)?|\s+and\s+))*accounting|(?:basic|sound) accounting"),
-("Domain knowledge","risk management / regulatory compliance",r"risk management|regulatory (?:compliance|requirements|reporting|frameworks)"),
+("Domain knowledge","risk management / regulatory compliance",r"risk management|regulatory (?:compliance|requirements|reporting|frameworks)|risk assessments?|third.party risk|vendor risk"),
+# Security and compliance standards. Uppercase NIST; "SOC Analyst" is a security operations centre.
+("Domain knowledge","security / compliance frameworks (NIST, ISO 27001, SOC 2)",r"(?-i:\bNIST\b)|\biso(?:/iec)? ?(?:27001|27002|42001)\b|\bsoc ?2\b|\bcobit\b|pci.dss|fedramp"
+ r"|(?:security|compliance|cybersecurity|privacy) (?:and (?:security|privacy|compliance) )?frameworks?"),
+# Crypto and onchain finance. "Go crypto" and "crypto libraries" are cryptography.
+("Domain knowledge","blockchain / Web3 (smart contracts, DeFi)",r"blockchain|smart contracts?|(?-i:\bSolidity\b)|\bweb3\b|\bdefi\b|cryptocurrenc"
+ r"|\bcrypto\b(?! librar)(?<!go crypto)|ethereum|\bevm\b|\bsolana\b|\bon-?chain\b"),
 # B2B marketing's lead funnel. Uppercase MQL only; "SQLs" is left out, it reads as the language.
 ("Domain knowledge","demand generation / lead funnel (MQLs)",r"demand gen(?:eration)?\b|(?-i:\bMQLs?\b)|marketing.qualified leads?"
  r"|(?:marketing|sales|lead) funnels?"),
@@ -406,17 +424,26 @@ T = [
 ("Soft skills","entrepreneurial / bias to action",r"entrepreneur|bias (?:to|toward|towards|for) action|builder mindset|scrappy|startup (?:mindset|environment|experience)"),
 ("Soft skills","relationship building",r"(?:build|develop|maintain|cultivat|foster|nurtur|strengthen)\w* (?:\w+ ){0,3}relationships|relationship.building|trusted (?:partner|advisor)"),
 ("Soft skills","rigour / thoroughness",r"rigou?r|methodical|\bthorough"),
-("Soft skills","resilience / working under pressure",r"under pressure|resilien|persever|tenaci"),
+# Personal resilience only: "resilient systems", "technology resilience" and "resilient communities"
+# describe systems or the employer. A bulleted "Resilience" or one listed with other traits is the person.
+("Soft skills","resilience / working under pressure",r"under pressure|persever|tenacious|tenacity(?! retries)(?!\))(?<!via tenacity)|(?-i:(?:^|[\n*•:-])\s*Resilien)"
+ r"|(?:adaptab\w*|adaptable|curious|curiosity|creativity|integrity|composure),? (?:and )?resilien|resilien\w*,? (?:and|&) (?:adapt|toleran|composure)"
+ r"|resilient work ethic|personal resilience|resilience in the face|(?:show|demonstrat)\w* resilience"),
 ("Soft skills","continuous improvement",r"continuous(?:ly)? improv|improvement mindset"),
 ("Soft skills","creativity / innovation",r"creativ|innovative (?:solutions|ideas|thinking|approaches)|out.of.the.box|think outside"),
 ("Soft skills","strategic thinking",r"strategic (?:thinking|thinker|mindset)|think strategically"),
 ("Soft skills","organization",r"organi[sz]ational skills|(?:well|highly|very|extremely|stay) organi[sz]ed|strong organi[sz]ation"),
 ("Soft skills","empathy / compassion",r"empath|compassion"),
 ("Soft skills","interpersonal skills",r"interpersonal"),
+("Soft skills","workshop facilitation",r"facilitat\w* (?:\w+ ){0,2}workshops?|workshop facilitation|(?:lead|run)(?:s|ing)? (?:\w+ )?workshops"),
 # Credentials
 # \b before "b.sc": "subscriptions" contains "bsc".
 ("Credentials","Bachelor's degree",r"bachelor|undergraduate degree|\bb\.?sc|\bbs\b|\bba\b"),
 ("Credentials","CFA / FRM / CIPM",r"(?-i)\bCFA\b|\bFRM\b|\bCIPM\b"),
+# Accounting designation. Next to CPC, CTR or ROAS, "CPA" is marketing's cost per acquisition.
+("Credentials","CPA",r"(?-i)(?<!CPC, )(?<!CPC/)(?<!CTR, )\bCPA\b(?![/,] ?(?:CPC|ROAS|CTR|CPM))|[Cc]hartered [Pp]rofessional [Aa]ccountant"),
+("Credentials","security certification (CISSP / CISM)",r"(?-i)\bCISSP\b|\bCISM\b|\bCCSP\b|\bOSCP\b|\bCSSLP\b|\bGSEC\b|Security\+"
+ r"|Certified Information (?:Systems )?Security"),
 ("Credentials","CBAP / IIBA",r"\bcbap\b|\bccba\b|\biiba\b|\bbabok\b"),
 ("Credentials","cloud certification",r"(?:aws|azure|google cloud|gcp|snowflake|databricks)[^.\n]{0,40}certifi|certifi\w* in google|snowpro|professional data engineer"
  r"|aws certified|azure [\w ]{0,30}associate\b"),
@@ -491,7 +518,8 @@ _TYPES = {
                           "ServiceNow", "Stripe", "test management (TestRail, qTest, Xray)",
                           "project controls (Primavera P6, EcoSys)",
                           "Microsoft Power Platform", "Power Apps", "Power Automate", "Power Query", "Dataverse",
-                          "Anaplan", "Marketo", "Agentforce", "Bloomberg", "Acumatica"],
+                          "Anaplan", "Marketo", "Agentforce", "Bloomberg", "Acumatica", "Microsoft Project"],
+    "design / prototyping tool": ["Figma"],
 }
 # Entries above that bundle several different tools. The bundle says a posting wants this kind of tool;
 # MEMBERS says which one. Having one member covers the entry only partly for a posting that names a

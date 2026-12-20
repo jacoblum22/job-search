@@ -98,7 +98,10 @@ _CONCEPTS = {"dashboards", "data visualization", "reporting", "KPIs/metrics", "A
              "knowledge graphs / ontologies", "performance / load testing", "threat modeling / penetration testing",
              "DevOps", "serverless", "IAM (identity and access management)", "GPU computing / CUDA",
              "change management", "market research", "robotic process automation (RPA)", "low-code / no-code",
-             "demand generation / lead funnel (MQLs)"}
+             "demand generation / lead funnel (MQLs)", "event-driven architecture", "system design",
+             "open-source contributions", "SLAs / SLOs", "business continuity / disaster recovery",
+             "security / compliance frameworks (NIST, ISO 27001, SOC 2)",
+             "blockchain / Web3 (smart contracts, DeFi)"}
 
 
 def _is_tool(name: str) -> bool:
