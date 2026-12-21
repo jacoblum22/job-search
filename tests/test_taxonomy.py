@@ -281,3 +281,57 @@ def test_owasp_is_its_own_skill_not_data_privacy():
     assert tx.canonical("OWASP Top 10") == "secure coding / OWASP"
     assert tx.canonical("secure coding practices") == "secure coding / OWASP"
     assert tx.canonical("data security") == "data privacy / security"
+
+
+# Daily review, Dec 21 2026: real posting wording (7765, 7788, 7755, 6930, 7488, 6540, 5611, 5575, 5516).
+@pytest.mark.parametrize("text, skill", [
+    ("an interest in supply chain planning", "supply chain / supply planning"),
+    ("core planning concepts such as MRP, demand and supply, inventory and lead times",
+     "supply chain / supply planning"),
+    ("Experience with financial, accounting, banking or open-banking data", "financial / banking data"),
+    ("Experience integrating financial data and handling personally identifiable information",
+     "financial / banking data"),
+    ("Cloud experience", "cloud computing"),
+    ("Experience with other cloud platforms such as Google Cloud (BigQuery), AWS", "cloud computing"),
+    ("data modeling, SQL, Kafka, ETL pipelines, queues and event-driven processing, idempotency and retries",
+     "message queues"),
+    ("data modeling, SQL, Kafka, ETL pipelines, queues and event-driven processing, idempotency and retries",
+     "idempotency"),
+    ("Familiarity with event-driven architectures, message queues, or streaming systems", "message queues"),
+    ("Experience with Kafka, RabbitMQ, or comparable messaging", "RabbitMQ"),
+    ("You'll build and run ingestion at real scale", "data pipelines"),
+    ("SQL and dbt models to sanitize, standardize, and deduplicate complex distributor catalogs",
+     "data quality / validation"),
+    ("explain technical ideas to non-technical planners", "communication"),
+    ("Ability to effectively articulate technical challenges and solutions", "communication"),
+    ("Ability to solve complex problems and work through ambiguity", "problem solving"),
+    ("Validate AI-generated outputs against source data", "LLM / AI evaluation"),
+    ("including prompt design and evaluating output quality", "LLM / AI evaluation"),
+    ("service-to-service communication, eventual consistency, and resilience patterns", "distributed systems"),
+    ("Partner with supply planners to map current manual workflows", "process improvement"),
+])
+def test_dec_21_review_matches(text, skill):
+    assert skill in taxonomy.find(text)
+
+
+@pytest.mark.parametrize("text, wrong", [
+    ("An understanding of software supply chain security", "supply chain / supply planning"),
+    ("Helping to create robust software supply chains.", "supply chain / supply planning"),
+    ("Salesforce Service Cloud, Marketing Cloud services", "cloud computing"),
+    ("build a word cloud of survey answers", "cloud computing"),
+    ("including service-to-service communication, eventual consistency", "communication"),
+    ("Integrate 4G, 5G, LTE and Starlink satellite communication systems", "communication"),
+    ("SDEs use the latest technology to solve complex problems", "problem solving"),
+    ("a human always reviews AI-generated output", "LLM / AI evaluation"),
+])
+def test_dec_21_review_false_matches(text, wrong):
+    assert wrong not in taxonomy.find(text)
+
+
+def test_dec_21_review_concepts_and_products():
+    for name in ["cloud computing", "message queues", "idempotency", "supply chain / supply planning",
+                 "financial / banking data"]:
+        assert not _is_tool(name), name
+    assert _is_tool("RabbitMQ")
+    assert "RabbitMQ" in taxonomy.TOOL_TYPES
+    assert taxonomy.RELATED["RabbitMQ"] == "message queues"
