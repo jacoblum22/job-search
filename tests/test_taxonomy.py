@@ -49,6 +49,19 @@ from src.tailor import taxonomy
      "product analytics (funnels / cohorts / LTV)"),
     ("Strong SQLs and Python", "demand generation / lead funnel (MQLs)"),
     ("generate demand for our products", "demand generation / lead funnel (MQLs)"),
+    # Daily review, Dec 22 2026.
+    ("distributed systems concepts, including service-to-service communication", "communication"),
+    ("eventual consistency, and resilience patterns", "resilience / working under pressure"),
+    ("building secure and resilient systems", "resilience / working under pressure"),
+    ("Support branch initiatives related to client service", "independent / self-starter"),
+    ("contribute to this initiative, in line with", "independent / self-starter"),
+    ("member of the BlackNorth Initiative", "independent / self-starter"),
+    ("nucleic acid detection techniques", "data consistency (ACID / eventual consistency)"),
+    ("a key player in the financial services industry in Canada", "financial services / banking"),
+    ("employee banking advantages and group RRSP matching", "financial services / banking"),
+    ("Experience with financial modeling", "financial services / banking"),
+    ("our marketing funnel and sales cycle", "supply chain / planning"),
+    ("Bachelor's degree in Supply Chain, Business, Industrial Engineering", "supply chain / planning"),
 ])
 def test_false_matches_are_gone(text, wrong):
     assert wrong not in taxonomy.find(text)
@@ -203,6 +216,37 @@ def test_real_matches_still_work(text, right):
     ("Identify opportunities to automate repetitive reporting", "report / process automation"),
     ("automate manual processes where possible", "report / process automation"),
     ("conversion funnels and cohort retention", "product analytics (funnels / cohorts / LTV)"),
+    # Daily review, Dec 22 2026: real posting wording.
+    ("Build and support data ingestion, integration, and orchestration processes", "data ingestion"),
+    ("Make ingestion idempotent, recoverable and easy to reason about", "data ingestion"),
+    ("Make ingestion idempotent, recoverable and easy to reason about", "idempotency / retries"),
+    ("Experience with reconciliation, deduplication or data-quality tooling", "deduplication / record matching"),
+    ("Experience with reconciliation, deduplication or data-quality tooling", "data quality / validation"),
+    ("Diagnose data-quality and performance issues", "data quality / validation"),
+    ("queues and event-driven processing, idempotency and retries", "event-driven architecture / message queues"),
+    ("queues and event-driven processing, idempotency and retries", "idempotency / retries"),
+    ("relational databases where transactional data integrity and ACID principles are critical",
+     "data consistency (ACID / eventual consistency)"),
+    ("including service-to-service communication, eventual consistency, and resilience patterns",
+     "data consistency (ACID / eventual consistency)"),
+    ("algorithms, data structures, system design, testing", "system design"),
+    ("Solid backend systems design and API development experience", "system design"),
+    ("Experience with cloud platforms such as AWS, Azure, or Google Cloud Platform", "cloud computing"),
+    ("Familiarity with cloud infrastructure", "cloud computing"),
+    ("core planning concepts such as MRP, demand and supply, inventory and lead times", "supply chain / planning"),
+    ("prior experience in supply chain analytics is a very strong asset", "supply chain / planning"),
+    ("Experience in banking, credit unions, or financial services.", "financial services / banking"),
+    ("Experience with financial, accounting, banking or open-banking data", "financial services / banking"),
+    ("Knowledge of financial systems support or banking operations", "financial services / banking"),
+    ("Excellent interpersonal, listening, and communication skills", "active listening"),
+    ("Demonstrated computer literacy (Microsoft Word, Excel, PowerPoint, and Project)", "computer literacy"),
+    ("parsing files (JSON/CSV)", "CSV"),
+    ("Comfort integrating with third-party and external systems", "data integration"),
+    ("Excellent people skills, ability to manage different personalities", "interpersonal skills"),
+    ("ability to manage highly confidential information", "discretion / confidentiality"),
+    ("takes initiative, enjoys solving ambiguous problems", "independent / self-starter"),
+    ("Taking Initiative", "independent / self-starter"),
+    ("ability to work under pressure", "resilience / working under pressure"),
 ])
 def test_new_skills(text, skill):
     assert skill in taxonomy.find(text)
@@ -238,6 +282,16 @@ def test_oct_20_review_products_and_concepts():
         assert product in taxonomy.TOOL_TYPES, product
         assert taxonomy.RELATED[product] == platform
         assert taxonomy.category(platform), platform
+
+
+def test_dec_22_review_concepts():
+    for name in ["data ingestion", "deduplication / record matching", "event-driven architecture / message queues",
+                 "idempotency / retries", "data consistency (ACID / eventual consistency)", "system design",
+                 "cloud computing", "computer literacy", "supply chain / planning", "financial services / banking",
+                 "active listening"]:
+        assert not _is_tool(name), name
+    # A file format, like JSON.
+    assert _is_tool("CSV") == _is_tool("JSON")
 
 
 def test_named_api_products_and_node_get_their_own_skills():
