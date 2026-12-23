@@ -132,7 +132,10 @@ T = [
 ("Data platforms","data warehouse",r"data warehous|warehouse|data lake|lakehouse"),
 ("Data platforms","data modeling",r"data model|dimensional model|star schema|fact (?:and|&) dimension|(?:fact|dimension) tables?|slowly changing dimension"),
 ("Data platforms","data quality / validation",r"data quality|data integrity|data validation|data cleans|data cleaning"
- r"|\bdata qa\b|\bvalidated\b[^.;]{0,100}\bdata\b"),
+ r"|\bdata qa\b|\bvalidated\b[^.;]{0,100}\bdata\b"
+ # Cleaning as the verb ("Clean data by removing errors", "cleaning, and maintaining datasets"); not
+ # "clean data models" or "delivers clean data" (the result, not the work).
+ r"|(?<!delivers )(?<!deliver )\bclean(?:se|s|ing)?,?(?: (?:and|or) \w+(?: \w+)?)? (?:business |raw |the )?(?:data|datasets)\b(?! models?)"),
 ("Data platforms","data governance",r"data governance|data stewardship|metadata"),
 # Relational databases (PostgreSQL, MySQL, SQL Server, SQLite) stay under SQL: SQL skill carries
 # over between them. NoSQL databases each work differently, so each is its own skill (Jake, Oct 18 2026).
@@ -180,6 +183,12 @@ T = [
 ("Cloud & DevOps","Amazon RDS",r"(?-i)\bRDS\b|[Rr]elational [Dd]atabase [Ss]ervice"),
 ("Cloud & DevOps","Google Cloud Composer",r"cloud composer"),
 ("Cloud & DevOps","Datadog",r"datadog"),
+# Splunk only as a named tool in a list: Splunk's own postings ("across Splunk products",
+# "Cisco and Splunk integration") and its integration partners ("integrations with Splunk, ...") don't count.
+("Cloud & DevOps","Splunk",r"(?-i)(?<=, )Splunk\b|(?<=or )Splunk\b|(?<=like )Splunk\b|(?<=as )Splunk\b|(?<=\()Splunk\b"
+ r"|(?<!integrations with )\bSplunk(?=,| or\b)|(?i:splunk (?:enterprise|cloud|spl|dashboards?|queries))"),
+("Cloud & DevOps","Nagios / Zabbix",r"\bnagios\b|\bzabbix\b"),
+("Cloud & DevOps","PagerDuty",r"pagerduty"),
 ("Cloud & DevOps","Grafana",r"grafana"),
 ("Cloud & DevOps","Prometheus",r"(?-i)\bPrometheus\b"),
 ("Cloud & DevOps","ELK Stack",r"elk stack|(?-i:\bELK\b)"),
@@ -203,11 +212,15 @@ T = [
  r"|regression test|integration test|end.to.end test"),
 ("Cloud & DevOps","microservices",r"microservice"),
 ("Cloud & DevOps","distributed systems",r"distributed system"),
+("Cloud & DevOps","high availability / fault tolerance",r"high.availability|highly.available|\bfailover\b|fault.toleran"),
+# "Backup" alone is mostly a person ("act as backup to the lead", "backup support") or a benefit ("backup care").
+("Cloud & DevOps","backup / disaster recovery",r"backups?(?:,| and| &|/)? ?(?:and )?(?:recovery|restore)|disaster recovery"
+ r"|backup (?:strateg|verification|procedures|policies)|(?:database|data|system) backups?|(?:own|maintain|manag|tak)\w* backups|replication and backups"),
 # ML / stats methods
 ("ML & statistics","machine learning",r"machine learning|\bml\b|(?:un)?supervised learning|tree.based models?|random forests?|decision trees?"),
 ("ML & statistics","AI (any mention)",r"\bai\b|artificial intelligence"),
 ("ML & statistics","statistics",r"statistic|probability (?:theory|distributions)"),
-("ML & statistics","descriptive statistics / correlation",r"descriptive statistic|standard deviation|\bmedian\b(?! (?:salary|pay|base|compensation|income))"
+("ML & statistics","descriptive statistics / correlation",r"descriptive statistic|descriptive analy|standard deviation|\bmedian\b(?! (?:salary|pay|base|compensation|income))"
  r"|\bcorrelations?\b(?! rules)|\bquartiles?\b|trendline"),
 ("ML & statistics","predictive modeling",r"predictive|forecast"),
 ("ML & statistics","regression",r"regression(?! test| suites?)(?!,? (?:acceptance|integration|system|unit|smoke)\b)"),
@@ -291,7 +304,7 @@ T = [
 ("Data platforms","JSON",r"\bjson\b"),
 ("ML & statistics","AI agents / agentic AI / MCP",r"agentic|ai agents?|\bmcp\b|model context protocol|langgraph|tool.calling|function.calling|\btool.use\b"),
 ("Cloud & DevOps","SDLC",r"\bsdlc\b|software development life ?cycle"),
-("Cloud & DevOps","networking (TCP/IP)",r"tcp/ip|\btcp\b|\budp\b|networking protocols"),
+("Cloud & DevOps","networking (TCP/IP)",r"tcp/ip|\btcp\b|\budp\b|networking protocols|(?-i:\bDNS\b)|\bdhcp\b"),
 ("Cloud & DevOps","QA / UAT",r"\buat\b|user acceptance|quality assurance|acceptance testing|manual testing|exploratory testing|test (?:cases|plans)\b"
  r"|\b(?:acceptance|exploratory)\b[^.\n]{0,50}\btests\b"),
 # Data work and engineering practice (Oct 19 2026, from an audit of the 73 A-tier postings).
@@ -304,7 +317,9 @@ T = [
 ("Data platforms","data lineage / catalog",r"data lineage|\blineage\b|data catalog(?:ue)?s?|data dictionar|metadata management"),
 ("Data platforms","semantic layer / metrics layer",r"semantic (?:layers?|models?|views)|governed metrics|metrics? (?:layer|store|registry)|metric (?:definitions|governance)"),
 ("Data platforms","data reconciliation",r"data reconciliation|reconcil(?:e|ing) (?:data|numbers|figures|across)"),
-("Data platforms","relational databases / database design",r"(?<!non-)(?<!non)relational (?:databases?|tables?)|primary (?:and|&|/) foreign keys?|foreign keys?|database design|database (?:management|development|administration)|\brdbms\b|schema design"),
+("Data platforms","relational databases / database design",r"(?<!non-)(?<!non)relational (?:databases?|tables?)|primary (?:and|&|/) foreign keys?|foreign keys?|database design|database (?:management|development|administration)|\brdbms\b|schema design"
+ # Normalization in the database sense only; "data collection, normalization, and cleaning" is pipeline work.
+ r"|database normali[sz]ation|transactions, normali[sz]ation|normali[sz]ation(?:,)? and (?:constraints|denormali[sz]ation)"),
 ("Data platforms","real-time / streaming data",r"real.time (?:data|analytics|processing|pipelines?|streaming|ingestion)|stream processing|streaming (?:data|pipelines?|analytics)"),
 ("Languages","SQL window functions / CTEs",r"window functions?|\bctes?\b|common table expressions?"),
 ("Languages","SQL stored procedures",r"stored procedures?|stored procs?\b"),
@@ -324,6 +339,12 @@ T = [
 ("Cloud & DevOps","code review",r"code reviews?|review(?:ing)? (?:code|pull requests|prs)\b|pull requests?"),
 ("Cloud & DevOps","pipeline monitoring / alerting",r"\balerting\b|observability|monitor(?:ing)? (?:of )?(?:data )?(?:pipelines?|jobs|loads|dags|data quality)"),
 ("Cloud & DevOps","incident response / on-call",r"\bon.call\b|incident (?:response|management)|production support|data incidents?"),
+("Cloud & DevOps","runbooks",r"\brun ?books?\b"),
+# Contributing to or working on open-source projects. Using "open-source models/tools" isn't it, and
+# an employer describing itself ("committed to open-source contributions", "one of the most important
+# open-source projects") doesn't count.
+("Cloud & DevOps","open-source contributions",r"(?:contribut\w*|participat\w*|involvement) (?:to |in |back to |through )?(?:\w+ ){0,3}?open.source"
+ r"|(?<!committed to )open.source (?:contributions?|experience|work|development)|(?<!important )open.source (?:projects?|librar\w+|repositor\w+)"),
 ("Cloud & DevOps","Playwright",r"playwright"),
 ("Cloud & DevOps","Selenium",r"selenium"),
 ("Cloud & DevOps","Cypress",r"(?-i)\bCypress\b"),
@@ -379,6 +400,11 @@ T = [
 ("Domain knowledge","epidemiology / biostatistics",r"epidemiolog|biostatistic"),
 # Uppercase IoT: "NYSE: IOT" is a ticker.
 ("Domain knowledge","IoT / sensor data",r"(?-i:\bIoT\b)|internet of things|sensor data"),
+# A spoken language, kept here with domain knowledge. "Fluent English (native or bilingual level)"
+# and "a bilingual organization" or "bilingual data structures" aren't asks for French.
+("Domain knowledge","French / bilingual",r"(?:written|spoken|verbal|fluen\w*|proficien\w*|knowledge of|bilingual\w*)(?: \w+){0,4} (?:in )?french\b"
+ r"|french(?: language)? (?:skills|proficiency|is (?:considered |also )?an asset|as an asset|(?:and|&|/) english)|english (?:and|&|/) french"
+ r"|\bbilingual(?:ism)?\b(?! (?:level|data|organi[sz]ation))|both official languages"),
 # soft skills
 ("Soft skills","communication",r"communicat"),
 ("Soft skills","collaboration/teamwork",r"collaborat|team ?work|cross.functional|team player|(?:works?|interact) well with others"),
@@ -391,7 +417,7 @@ T = [
 ("Soft skills","time management / prioritization",r"time management|prioriti[sz]|multi.?task|deadlines|multiple (?:tasks|projects|priorities)|competing priorities|several (?:projects|tasks|things) at once"),
 ("Soft skills","independent / self-starter",r"independently|self.starter|self.motivated|self.directed|self.driven|autonomous|initiative|(?:minimal|limited|little) supervision|on (?:your|my|their) own"),
 ("Soft skills","leadership / mentoring",r"leadership|mentor"),
-("Soft skills","curiosity / learning",r"curious|curiosity|eager(?:ness)? to learn|continuous learning|growth mindset|(?:motivated|willing(?:ness)?|desire|keen) to learn|quick learner|learns? quickly"),
+("Soft skills","curiosity / learning",r"curious|curiosity|eager(?:ness)? to learn|continuous learning|growth mindset|(?:motivated|willing(?:ness)?|desire|keen) to learn|quick learner|learns? quickly|learning agility"),
 ("Soft skills","business acumen",r"business acumen|business needs|business problems"),
 ("Soft skills","documentation",r"document(?:ation|ing)"),
 ("Soft skills","adaptability",r"adaptab|fast.paced|ambiguity"),
@@ -400,7 +426,7 @@ T = [
 ("Soft skills","teaching / knowledge sharing",r"knowledge (?:sharing|transfer)|shar(?:e|es|ing) (?:your |their |our )?knowledge|(?:provide|deliver|conduct)\w* training|train(?:ing)? (?:users|staff|colleagues|others|team members|end users)|training (?:materials|sessions)|educat(?:e|ing) (?:users|stakeholders|teams|others)|\bteach|\bcoach"),
 ("Soft skills","judgment",r"\bjudge?ments?\b|critically (?:evaluate|assess|review)|challenge assumptions|discernment"),
 ("Soft skills","integrity / trustworthiness",r"(?<!data )\bintegrity\b(?! of)|trustworth|\bhonest|ethical (?:conduct|standards|behaviou?r)"),
-("Soft skills","discretion / confidentiality",r"\bdiscretion\b|confidentiality|(?:handl|maintain)\w* (?:sensitive|confidential)"),
+("Soft skills","discretion / confidentiality",r"(?<!['’�]s )(?<!sole )(?<!its )(?<!the )(?<!our )(?<!own )\bdiscretion\b|confidentiality|(?:handl|maintain)\w* (?:sensitive|confidential)"),
 ("Soft skills","influence / negotiation",r"influenc(?:e|ing) (?:stakeholders|decisions|others|leaders|without)|persua|negotiat"),
 ("Soft skills","proactive",r"proactiv"),
 ("Soft skills","entrepreneurial / bias to action",r"entrepreneur|bias (?:to|toward|towards|for) action|builder mindset|scrappy|startup (?:mindset|environment|experience)"),
@@ -413,6 +439,9 @@ T = [
 ("Soft skills","organization",r"organi[sz]ational skills|(?:well|highly|very|extremely|stay) organi[sz]ed|strong organi[sz]ation"),
 ("Soft skills","empathy / compassion",r"empath|compassion"),
 ("Soft skills","interpersonal skills",r"interpersonal"),
+# The company saying "we're always open to feedback" isn't asking it of the candidate.
+("Soft skills","receptive to feedback",r"receptive(?:ness)? to (?:constructive )?feedback|(?<!always )open to (?:constructive )?feedback"
+ r"|(?:incorporat|accept|receiv)\w* (?:constructive )?feedback|give and receive (?:constructive )?feedback|coachab"),
 # Credentials
 # \b before "b.sc": "subscriptions" contains "bsc".
 ("Credentials","Bachelor's degree",r"bachelor|undergraduate degree|\bb\.?sc|\bbs\b|\bba\b"),
@@ -484,7 +513,8 @@ _TYPES = {
     "ML / AI platform": ["Amazon SageMaker", "Azure Machine Learning", "Vertex AI", "MLflow", "Databricks",
                          "Amazon Bedrock", "Snowflake Cortex", "Dataiku", "Azure OpenAI"],
     "DevOps tool": ["Docker", "Kubernetes", "CI/CD", "Git", "Terraform/IaC", "Linux/Unix", "Datadog", "Ansible / Puppet",
-                    "AWS CloudFormation", "Grafana", "Prometheus", "ELK Stack"],
+                    "AWS CloudFormation", "Grafana", "Prometheus", "ELK Stack", "Splunk", "Nagios / Zabbix",
+                    "PagerDuty"],
     "business software": ["Salesforce/CRM", "ERP (SAP/Oracle/Workday)", "Jira/Confluence", "Visio / diagramming",
                           "Microsoft Access", "Microsoft Word", "Microsoft Office", "SharePoint", "Excel",
                           "Microsoft Outlook", "Microsoft PowerPoint", "Microsoft Teams", "Google Sheets / Workspace",
@@ -511,6 +541,7 @@ MEMBERS: dict[str, dict[str, str]] = {
                                                "Azure Synapse": r"synapse", "Azure Data Factory": r"data factory"},
     "SSIS/SSRS": {"SSIS": r"\bssis\b", "SSRS": r"\bssrs\b", "SSAS": r"\bssas\b"},
     "Kotlin/Swift": {"Kotlin": r"\bkotlin\b", "Swift": r"\bswift\b"},
+    "Nagios / Zabbix": {"Nagios": r"\bnagios\b", "Zabbix": r"\bzabbix\b"},
 }
 TOOL_TYPES: dict[str, set[str]] = {}
 for _type, _names in _TYPES.items():

@@ -281,3 +281,70 @@ def test_owasp_is_its_own_skill_not_data_privacy():
     assert tx.canonical("OWASP Top 10") == "secure coding / OWASP"
     assert tx.canonical("secure coding practices") == "secure coding / OWASP"
     assert tx.canonical("data security") == "data privacy / security"
+
+
+# Skills review, Dec 23 2026. Phrases are from real postings.
+@pytest.mark.parametrize("text, skill", [
+    ("Exposure to database monitoring tools (e.g., Nagios, Zabbix, or cloud-native solutions)", "Nagios / Zabbix"),
+    ("using CloudWatch, Dynatrace, Splunk, and Grafana", "Splunk"),
+    ("production monitoring tools such as Splunk or Datadog", "Splunk"),
+    ("Escalate critical incidents promptly via PagerDuty or alerting systems", "PagerDuty"),
+    ("connectivity issues to ensure high availability", "high availability / fault tolerance"),
+    ("scalable, fault-tolerant pipelines on AWS", "high availability / fault tolerance"),
+    ("database installation, configuration, monitoring, backup, and recovery procedures", "backup / disaster recovery"),
+    ("participating in disaster recovery exercises", "backup / disaster recovery"),
+    ("incident follow-ups, and operational runbooks", "runbooks"),
+    ("Write clear documentation and runbooks for the systems you work on", "runbooks"),
+    ("blockchain applications, or meaningful open-source contributions", "open-source contributions"),
+    ("Contributing to open-source projects, Version control systems", "open-source contributions"),
+    ("Knowledge of written and spoken French is an asset", "French / bilingual"),
+    ("Bilingualism in French and English is an asset", "French / bilingual"),
+    ("Proficiency in both official languages (French/English)", "French / bilingual"),
+    ("You're accountable and receptive to feedback", "receptive to feedback"),
+    ("Ability to work collaboratively and incorporate feedback", "receptive to feedback"),
+    # Fixes to existing entries.
+    ("Basic understanding of network technologies (DHCP, DNS, VLANs, firewalls, etc.)", "networking (TCP/IP)"),
+    ("Demonstrated learning agility, attention to detail, initiative", "curiosity / learning"),
+    ("Organizing, cleaning, and maintaining datasets", "data quality / validation"),
+    ("Clean data by removing errors and duplicate values", "data quality / validation"),
+    ("conducting descriptive analysis, preparing summaries", "descriptive statistics / correlation"),
+    ("basic database concepts such as transactions, normalization, and constraints", "relational databases / database design"),
+])
+def test_dec_23_review_matches(text, skill):
+    assert skill in taxonomy.find(text)
+
+
+@pytest.mark.parametrize("text, wrong", [
+    ("the Splunk AI Canvas team builds AI-powered experiences", "Splunk"),
+    ("the critical intersection of Cisco and Splunk integration", "Splunk"),
+    ("SIEM integrations with Splunk, Google SecOps, and Microsoft Sentinel", "Splunk"),
+    ("dependent daycare and backup care benefits", "backup / disaster recovery"),
+    ("provides backup support for other finance functions", "backup / disaster recovery"),
+    ("Act as backup to the shift lead hand", "backup / disaster recovery"),
+    ("We don't need a playbook to start", "runbooks"),
+    ("We're deeply committed to open-source contributions", "open-source contributions"),
+    ("publishes Ubuntu, one of the most important open-source projects", "open-source contributions"),
+    ("OpenAI, Anthropic, or open-source models", "open-source contributions"),
+    ("writing in fluent English (native or bilingual level)", "French / bilingual"),
+    ("Building and maintaining the bilingual data structures", "French / bilingual"),
+    ("we're always open to feedback.", "receptive to feedback"),
+    ("annually at the Company's discretion.", "discretion / confidentiality"),
+    ("at the Company\ufffds sole discretion", "discretion / confidentiality"),
+    ("withdraw any portion of this posting at its sole discretion", "discretion / confidentiality"),
+    ("a Backend Django Engineer who loves clean data models", "data quality / validation"),
+    ("runs the test with the lab, and delivers clean data", "data quality / validation"),
+    ("Creates data collection, normalization, and cleaning procedures", "relational databases / database design"),
+])
+def test_dec_23_review_false_matches(text, wrong):
+    assert wrong not in taxonomy.find(text)
+
+
+def test_dec_23_review_products_and_concepts():
+    for concept in ["high availability / fault tolerance", "backup / disaster recovery", "runbooks",
+                    "open-source contributions", "French / bilingual"]:
+        assert not _is_tool(concept), concept
+    for product in ["Splunk", "Nagios / Zabbix", "PagerDuty"]:
+        assert _is_tool(product), product
+        assert "DevOps tool" in taxonomy.TOOL_TYPES[product], product
+    assert taxonomy.members("Nagios or Zabbix") == {"Nagios / Zabbix": {"Nagios", "Zabbix"}}
+    assert "discretion / confidentiality" in taxonomy.find("handle sensitive matters with discretion")
