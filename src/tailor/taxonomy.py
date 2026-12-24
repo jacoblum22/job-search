@@ -91,7 +91,7 @@ T = [
 ("BI & analytics","data visualization",r"visuali[sz]"),
 ("BI & analytics","reporting",r"\breporting\b|\breports\b|\bbuild(?:ing)? reports?"),
 ("BI & analytics","KPIs/metrics",r"\bkpis?\b|key performance|metrics"),
-("BI & analytics","A/B testing / experimentation",r"a/b test|experiment(?:ation|al design| design)|\bab test"),
+("BI & analytics","A/B testing / experimentation",r"a/b test|experiment(?:ation|al design| design)|\bab test|switchback|geo.?(?:tests?|testing|experiments?)\b"),
 ("BI & analytics","Power Query",r"power query"),
 ("BI & analytics","Power Automate",r"power automate"),
 ("BI & analytics","Power Apps",r"power apps"),
@@ -105,6 +105,9 @@ T = [
 ("BI & analytics","Amplitude / Mixpanel",r"(?-i)\bAmplitude\b|\b[Mm]ixpanel\b"),
 ("BI & analytics","Hex",r"(?-i)\bHex\b(?! (?:code|codes|colou?rs?|values?|keys?))"),
 ("BI & analytics","Statsig",r"statsig"),
+# Capitalised, and not "Omni-channel".
+("BI & analytics","Omni",r"(?-i)\bOmni\b(?![-\w])"),
+("BI & analytics","RudderStack",r"rudderstack"),
 # The discipline, not a tool. Bare "BI" counts only when it isn't part of "Power BI" or Databricks' "AI/BI".
 ("BI & analytics","business intelligence",r"business intelligence|(?-i:(?<!Power )(?<!AI/)\bBI\b)"),
 ("BI & analytics","data analysis",r"\bdata analysis\b|exploratory data analys"),
@@ -121,6 +124,7 @@ T = [
 ("Data platforms","Alteryx",r"alteryx"),
 ("Data platforms","Prefect",r"(?-i)\bPrefect\b"),
 ("Data platforms","Fivetran",r"fivetran"),
+("Data platforms","Polytomic",r"polytomic"),
 ("Data platforms","Flink",r"\bflink\b"),
 ("Data platforms","Elasticsearch",r"elasticsearch|opensearch"),
 ("Data platforms","vector databases",r"vector (?:database|db|store)s?|pinecone|weaviate|pgvector"),
@@ -132,7 +136,9 @@ T = [
 ("Data platforms","data warehouse",r"data warehous|warehouse|data lake|lakehouse"),
 ("Data platforms","data modeling",r"data model|dimensional model|star schema|fact (?:and|&) dimension|(?:fact|dimension) tables?|slowly changing dimension"),
 ("Data platforms","data quality / validation",r"data quality|data integrity|data validation|data cleans|data cleaning"
- r"|\bdata qa\b|\bvalidated\b[^.;]{0,100}\bdata\b"),
+ r"|\bdata qa\b|\bvalidated\b[^.;]{0,100}\bdata\b|dedup|de-duplicat"
+ # "Collect, clean, and validate data"; not "write clean, maintainable code and integrate data".
+ r"|\b(?:clean(?:s|ed|ing)?|cleans(?:e|ing))\b(?![^.;\n]{0,40}\bcode\b)(?:,? (?:and |or )?\w+){0,4},? (?:the )?(?:raw |messy )?(?:data|datasets)\b"),
 ("Data platforms","data governance",r"data governance|data stewardship|metadata"),
 # Relational databases (PostgreSQL, MySQL, SQL Server, SQLite) stay under SQL: SQL skill carries
 # over between them. NoSQL databases each work differently, so each is its own skill (Jake, Oct 18 2026).
@@ -155,7 +161,7 @@ T = [
 ("Data platforms","Dataiku",r"dataiku"),
 # Lowercase "rest" is the word ("the rest of", "rest and recharge"); the API style is written REST.
 # Named API products (LLM APIs, API Gateway, Graph API) go to their own entries.
-("Data platforms","APIs / REST",r"(?<!llm )(?<!graph )\bapis?\b(?! gateway)|\brestful\b|(?-i:\bREST\b)"),
+("Data platforms","APIs / REST",r"(?<!llm )(?<!graph )\bapis?\b(?! gateway)|\brestful\b|(?-i:\bREST\b)|\bwebhooks?\b"),
 ("Data platforms","Microsoft Fabric / Azure Synapse / ADF",r"microsoft fabric|\bfabric\b(?= data| lakehouse)|synapse|data factory"),
 ("Data platforms","SSIS/SSRS",r"\bssis\b|\bssrs\b|\bssas\b"),
 # Cloud & devops
@@ -180,6 +186,8 @@ T = [
 ("Cloud & DevOps","Amazon RDS",r"(?-i)\bRDS\b|[Rr]elational [Dd]atabase [Ss]ervice"),
 ("Cloud & DevOps","Google Cloud Composer",r"cloud composer"),
 ("Cloud & DevOps","Datadog",r"datadog"),
+# Not Cisco's Splunk teams describing themselves.
+("Cloud & DevOps","Splunk",r"(?<!cisco.s )\bsplunk\b(?! (?:ai canvas|data management))"),
 ("Cloud & DevOps","Grafana",r"grafana"),
 ("Cloud & DevOps","Prometheus",r"(?-i)\bPrometheus\b"),
 ("Cloud & DevOps","ELK Stack",r"elk stack|(?-i:\bELK\b)"),
@@ -196,7 +204,7 @@ T = [
 ("Cloud & DevOps","Git",r"\bgit\b|github(?! copilot)|gitlab|bitbucket|version control"),
 ("Cloud & DevOps","Terraform/IaC",r"terraform|infrastructure as code"),
 ("Cloud & DevOps","MLOps",r"mlops|llmops|model deployment|deploy(?:ing)? models|model monitoring|(?:model|data|concept) drift|retrain(?:ing)? models?|model retraining"
- r"|experiment tracking|model registr|feature stores?"),
+ r"|experiment tracking|model registr|feature stores?|performance drift|ml tracking"),
 ("Cloud & DevOps","MLflow",r"mlflow"),
 # Regression testing is re-running tests after a change, not statistical regression.
 ("Cloud & DevOps","testing (unit/automated)",r"unit test|automated test|test automation|pytest|\btdd\b|(?-i:\bBDD\b)|behaviou?r.driven"
@@ -208,7 +216,7 @@ T = [
 ("ML & statistics","AI (any mention)",r"\bai\b|artificial intelligence"),
 ("ML & statistics","statistics",r"statistic|probability (?:theory|distributions)"),
 ("ML & statistics","descriptive statistics / correlation",r"descriptive statistic|standard deviation|\bmedian\b(?! (?:salary|pay|base|compensation|income))"
- r"|\bcorrelations?\b(?! rules)|\bquartiles?\b|trendline"),
+ r"|\bcorrelations?\b(?! rules)|\bquartiles?\b|trendline|descriptive analy"),
 ("ML & statistics","predictive modeling",r"predictive|forecast"),
 ("ML & statistics","regression",r"regression(?! test| suites?)(?!,? (?:acceptance|integration|system|unit|smoke)\b)"),
 ("ML & statistics","classification",r"classification|classifier"),
@@ -273,7 +281,9 @@ T = [
 ("Business tools","Microsoft Office",r"microsoft office|ms office|office 365|microsoft 365|word, excel|powerpoint"),
 ("Business tools","Agile/Scrum",r"\bagile\b|scrum|kanban|sprint"),
 ("Business tools","project management",r"project management|project manager|pmp|pmbok|\bcapm\b"),
-("Business tools","change management",r"change management"),
+# ITIL's "incident, problem and change management" is IT service management (below), not organisational change.
+("Business tools","change management",r"(?<!problem and )(?<!problem, and )(?<!problem & )change management"),
+("Business tools","ITIL / IT service management",r"\bitil\b|\bitsm\b|it service management|problem management"),
 ("Business tools","market research",r"market research|market sizing|competitive (?:analysis|landscape|intelligence)"),
 ("Business tools","robotic process automation (RPA)",r"robotic process automation|(?-i:\bRPA\b)|uipath|automation anywhere|blue prism"),
 ("Business tools","low-code / no-code",r"low.code|\bno-code\b"),
@@ -284,14 +294,16 @@ T = [
 # The terminal and data, not the company: "At Bloomberg, we..." isn't a skill.
 ("Business tools","Bloomberg",r"bloomberg (?:terminal|bql|api|data license)|(?-i:(?<!At )(?<!at )\bBloomberg\b(?=[,)]| (?:and|or|is (?:desired|an asset|required|preferred))\b))"
  r"|(?<=, )bloomberg\b|(?<=and )bloomberg\b"),
-("Business tools","GIS",r"\bgis\b|arcgis|geospatial"),
+("Business tools","AutoCAD",r"autocad"),
+("Business tools","Civil 3D",r"civil ?3d"),
+("Business tools","GIS",r"\bgis\b|arcgis|geospatial|spatial (?:data|analysis|analytics|index(?:es|ing)?)|spatio.?temporal|spatial.temporal|gps (?:traces|data)"),
 ("BI & analytics","Amazon QuickSight",r"quicksight"),
 ("Business tools","SharePoint",r"sharepoint"),
 ("Data platforms","GraphQL",r"graphql"),
 ("Data platforms","JSON",r"\bjson\b"),
 ("ML & statistics","AI agents / agentic AI / MCP",r"agentic|ai agents?|\bmcp\b|model context protocol|langgraph|tool.calling|function.calling|\btool.use\b"),
 ("Cloud & DevOps","SDLC",r"\bsdlc\b|software development life ?cycle"),
-("Cloud & DevOps","networking (TCP/IP)",r"tcp/ip|\btcp\b|\budp\b|networking protocols"),
+("Cloud & DevOps","networking (TCP/IP)",r"tcp/ip|\btcp\b|\budp\b|networking protocols|\bdns\b|\bdhcp\b|http/https"),
 ("Cloud & DevOps","QA / UAT",r"\buat\b|user acceptance|quality assurance|acceptance testing|manual testing|exploratory testing|test (?:cases|plans)\b"
  r"|\b(?:acceptance|exploratory)\b[^.\n]{0,50}\btests\b"),
 # Data work and engineering practice (Oct 19 2026, from an audit of the 73 A-tier postings).
@@ -299,7 +311,8 @@ T = [
 # Combining sources is integration work ("multi-source data", "combining data from several sources").
 ("Data platforms","data integration",r"data integration|system integrations?|integrat(?:e|ing) data|integrations? (?:between|across) (?:systems|platforms|tools)|(?:third.party|enterprise|platform) integrations?|integrat(?:e|ed|es|ing|ion) (?:of )?(?:the )?(?:third.party|external|outside|vendor) (?:\S+ ){0,3}?(?:data|sources?|systems|feeds)|multi.source|combin(?:e|ed|ing) (?:data from )?(?:multiple|several|different|many) (?:data )?sources"),
 ("Data platforms","secure coding / OWASP",r"secure coding|secure (?:software|code) (?:development|practices)|\bowasp\b"),
-("Data platforms","data privacy / security",r"data privacy|privacy (?:laws|legislation|regulations|requirements|by design)|\bpii\b|personally identifiable|\bgdpr\b|\bccpa\b|\bpipeda\b|\bfoippa\b|\bhipaa\b|data security|data protection|\bencryption\b|access controls?|role.based access|row.level security|information security|cyber.?security|secrets? management"),
+("Data platforms","data privacy / security",r"data privacy|privacy (?:laws|legislation|regulations|requirements|by design)|\bpii\b|personally identifiable|\bgdpr\b|\bccpa\b|\bpipeda\b|\bfoippa\b|\bhipaa\b|data security|data protection|\bencryption\b|access controls?|role.based access|row.level security|information security|cyber.?security|secrets? management"
+ r"|least.privilege|data residency|data sovereignty"),
 ("Data platforms","query / performance tuning",r"query (?:optimi[sz]ation|performance|tuning)|optimi[sz](?:e|ing) (?:sql|queries|query)|performance (?:tuning|optimi[sz]ation)|(?:sql|query|database) tuning|tun(?:e|ing) (?:sql|queries)|(?:efficient|cost.effective) (?:sql|queries)|(?:sql|queries|query) (?:\w+ )?efficient|query costs?"),
 ("Data platforms","data lineage / catalog",r"data lineage|\blineage\b|data catalog(?:ue)?s?|data dictionar|metadata management"),
 ("Data platforms","semantic layer / metrics layer",r"semantic (?:layers?|models?|views)|governed metrics|metrics? (?:layer|store|registry)|metric (?:definitions|governance)"),
@@ -315,6 +328,13 @@ T = [
 ("Data platforms","data engineering",r"data engineering"),
 ("Data platforms","analytics engineering",r"analytics engineer"),
 ("Data platforms","data migration",r"data migrations?|migrat(?:e|ing|ion of) (?:the )?data\b"),
+("Data platforms","data ingestion",r"\bingest(?:ion|ing|ed|s)?\b"),
+# Data workflow orchestration (Airflow, Prefect, Dagster); container and LLM/agent orchestration are other things.
+("Data platforms","workflow orchestration",r"(?:data|workflow|pipeline|job|etl|elt) orchestration"
+ r"|orchestrat(?:e|es|ed|ing|ion of) (?:data |etl |the )?(?:pipelines|workflows|jobs|dags)"
+ r"|(?<!llm )(?<!agent )(?<!agentic )(?<!container )orchestration (?:tools?|tooling)"),
+("Data platforms","data products",r"\bdata products?\b"),
+("Data platforms","idempotency / retry handling",r"idempoten|retry (?:logic|handling|policies|mechanisms)|dead.letter queues?|exactly.once"),
 ("Data platforms","data mapping",r"data mapping|source.to.target|field mapping"),
 ("Data platforms","OLAP / cubes",r"\bolap\b|\bmdx\b|multidimensional (?:databases?|cubes?|models?)"),
 ("Data platforms","big data",r"big data"),
@@ -323,7 +343,16 @@ T = [
 ("Cloud & DevOps","debugging / troubleshooting",r"debug|troubleshoot"),
 ("Cloud & DevOps","code review",r"code reviews?|review(?:ing)? (?:code|pull requests|prs)\b|pull requests?"),
 ("Cloud & DevOps","pipeline monitoring / alerting",r"\balerting\b|observability|monitor(?:ing)? (?:of )?(?:data )?(?:pipelines?|jobs|loads|dags|data quality)"),
-("Cloud & DevOps","incident response / on-call",r"\bon.call\b|incident (?:response|management)|production support|data incidents?"),
+("Cloud & DevOps","backup / disaster recovery",r"backup and (?:recovery|restore)|backups?,? (?:and )?restor|disaster recovery|point.in.time recovery|failover"
+ r"|(?:database|data|streaming|logical|postgresql) replication|replication lag"),
+("Cloud & DevOps","event-driven architecture / message queues",r"event.driven|message (?:queues?|brokers?|bus(?:es)?)|messaging (?:platforms?|systems?|queues?)"
+ r"|rabbitmq|\bactivemq\b|event streaming|queue.based"),
+("Cloud & DevOps","system design",r"\bsystems? design\b"),
+("Cloud & DevOps","runbooks",r"\brun.?books?\b"),
+("Cloud & DevOps","release management",r"release management|release (?:process(?:es)?|planning|coordination|verification)|rollback procedures"
+ r"|post.release (?:checks|verification)"),
+("Cloud & DevOps","incident response / on-call",r"\bon.call\b|incident (?:response|management)|production support|data incidents?"
+ r"|\bl[123](?:/l[123])* support|application support"),
 ("Cloud & DevOps","Playwright",r"playwright"),
 ("Cloud & DevOps","Selenium",r"selenium"),
 ("Cloud & DevOps","Cypress",r"(?-i)\bCypress\b"),
@@ -350,7 +379,9 @@ T = [
 ("BI & analytics","marketing analytics / attribution",r"marketing analytics|(?:marketing|multi.?touch|campaign|channel) attribution|attribution model|marketing mix model|(?-i:\bUTMs?\b)"),
 ("BI & analytics","report / process automation",r"automat(?:e|ed|ing|ion of) (?:the |our )?(?:recurring |manual |routine )?(?:reports?|reporting|processes|workflows?|tasks|data (?:loads|ingest|ingestion|collection))|(?:report|reporting|process|workflow) automation|automat(?:e|es|ed|ing) (?:repetitive|manual)\b"),
 ("ML & statistics","anomaly detection",r"anomaly detection|detect(?:ing)? anomalies|outlier detection"),
-("ML & statistics","model interpretability / explainability",r"interpretab|explainab|(?-i:\bSHAP\b)"),
+# "Numbers must be right and explainable" is about data: plain "explainable" needs an AI or model nearby.
+("ML & statistics","model interpretability / explainability",r"interpretab|explainability|explainable (?:ai|ml|models?|machine learning|predictions|outputs)"
+ r"|\b(?:ai|ml|models?)\b[^.\n]{0,60}\bexplainable\b|(?-i:\bSHAP\b)"),
 ("ML & statistics","responsible AI / AI ethics",r"responsible ai|ai ethics|ethical ai|ethics of ai|model governance|ai governance|bias mitigation"),
 ("ML & statistics","LLM / AI evaluation",r"llm evaluation|evaluat(?:e|ing|ion of) (?:llms?|model outputs?|ai outputs?|agents?|ai systems)|llm.as.a.judge|llm judges?|\bevals\b"),
 ("ML & statistics","prompt engineering",r"prompt (?:engineering|design|development|evaluation|optimi[sz]ation|templates?)|structured prompting|\bprompting\b"),
@@ -376,6 +407,16 @@ T = [
 # B2B marketing's lead funnel. Uppercase MQL only; "SQLs" is left out, it reads as the language.
 ("Domain knowledge","demand generation / lead funnel (MQLs)",r"demand gen(?:eration)?\b|(?-i:\bMQLs?\b)|marketing.qualified leads?"
  r"|(?:marketing|sales|lead) funnels?"),
+("Domain knowledge","pricing / revenue management",r"pricing (?:models?|algorithms?|analytics|analysis|optimi[sz]ation|experiments?|strateg(?:y|ies))"
+ r"|dynamic pricing|price optimi[sz]ation|price elasticity|revenue management"),
+# Experience in the industry, not an employer calling itself a SaaS company.
+("Domain knowledge","SaaS / B2B software",r"\bb2b saas\b|saas (?:experience|industry|environments?|background)|experience (?:in|with|at) (?:a |an )?(?:b2b )?saas"),
+# Asked of the candidate; "we regulate B.C.'s financial services sector" is the employer.
+("Domain knowledge","financial services / banking knowledge",r"(?:experience|knowledge|background|understanding) (?:in|of|with|within) (?:the )?"
+ r"(?:financial (?:services|industry|markets|institutions)|banking|capital markets|wealth management|brokerage)"
+ r"|financial.services experience|capital markets experience|(?:banking|open.banking) data|brokerage accounting"),
+("Domain knowledge","supply chain / logistics knowledge",r"(?:knowledge of|experience (?:in|with)|background in|understanding of) (?:[\w-]+ ){0,2}(?:logistics|supply chain)"
+ r"|(?:logistics|supply chain) (?:experience|knowledge|domains?|background|analytics)|on.demand logistics"),
 ("Domain knowledge","epidemiology / biostatistics",r"epidemiolog|biostatistic"),
 # Uppercase IoT: "NYSE: IOT" is a ticker.
 ("Domain knowledge","IoT / sensor data",r"(?-i:\bIoT\b)|internet of things|sensor data"),
@@ -389,7 +430,7 @@ T = [
 ("Soft skills","critical thinking",r"critical thinking"),
 ("Soft skills","presentation / storytelling",r"present(?:ation|ing|ed) (?:skills|findings|results|insights|to)|storytelling|\bpresentations?\b(?! layer)"),
 ("Soft skills","time management / prioritization",r"time management|prioriti[sz]|multi.?task|deadlines|multiple (?:tasks|projects|priorities)|competing priorities|several (?:projects|tasks|things) at once"),
-("Soft skills","independent / self-starter",r"independently|self.starter|self.motivated|self.directed|self.driven|autonomous|initiative|(?:minimal|limited|little) supervision|on (?:your|my|their) own"),
+("Soft skills","independent / self-starter",r"independently|self.starter|self.motivated|self.directed|self.driven|autonomous|\binitiative\b|(?:minimal|limited|little) supervision|on (?:your|my|their) own"),
 ("Soft skills","leadership / mentoring",r"leadership|mentor"),
 ("Soft skills","curiosity / learning",r"curious|curiosity|eager(?:ness)? to learn|continuous learning|growth mindset|(?:motivated|willing(?:ness)?|desire|keen) to learn|quick learner|learns? quickly"),
 ("Soft skills","business acumen",r"business acumen|business needs|business problems"),
@@ -400,19 +441,23 @@ T = [
 ("Soft skills","teaching / knowledge sharing",r"knowledge (?:sharing|transfer)|shar(?:e|es|ing) (?:your |their |our )?knowledge|(?:provide|deliver|conduct)\w* training|train(?:ing)? (?:users|staff|colleagues|others|team members|end users)|training (?:materials|sessions)|educat(?:e|ing) (?:users|stakeholders|teams|others)|\bteach|\bcoach"),
 ("Soft skills","judgment",r"\bjudge?ments?\b|critically (?:evaluate|assess|review)|challenge assumptions|discernment"),
 ("Soft skills","integrity / trustworthiness",r"(?<!data )\bintegrity\b(?! of)|trustworth|\bhonest|ethical (?:conduct|standards|behaviou?r)"),
-("Soft skills","discretion / confidentiality",r"\bdiscretion\b|confidentiality|(?:handl|maintain)\w* (?:sensitive|confidential)"),
+# "At the Company's discretion" / "sole discretion" is pay boilerplate.
+("Soft skills","discretion / confidentiality",r"(?<!'s )(?<!’s )(?<!sole )\bdiscretion\b|confidentiality|(?:handl|maintain)\w* (?:sensitive|confidential)"),
 ("Soft skills","influence / negotiation",r"influenc(?:e|ing) (?:stakeholders|decisions|others|leaders|without)|persua|negotiat"),
 ("Soft skills","proactive",r"proactiv"),
 ("Soft skills","entrepreneurial / bias to action",r"entrepreneur|bias (?:to|toward|towards|for) action|builder mindset|scrappy|startup (?:mindset|environment|experience)"),
 ("Soft skills","relationship building",r"(?:build|develop|maintain|cultivat|foster|nurtur|strengthen)\w* (?:\w+ ){0,3}relationships|relationship.building|trusted (?:partner|advisor)"),
 ("Soft skills","rigour / thoroughness",r"rigou?r|methodical|\bthorough"),
-("Soft skills","resilience / working under pressure",r"under pressure|resilien|persever|tenaci"),
+# "Resilience patterns" and "resilient systems" are engineering, not the soft skill.
+("Soft skills","resilience / working under pressure",r"under pressure|resilien(?!(?:ce|t) (?:patterns?|systems?|architecture|design|services|infrastructure|engineering))"
+ r"|persever|tenaci"),
 ("Soft skills","continuous improvement",r"continuous(?:ly)? improv|improvement mindset"),
 ("Soft skills","creativity / innovation",r"creativ|innovative (?:solutions|ideas|thinking|approaches)|out.of.the.box|think outside"),
 ("Soft skills","strategic thinking",r"strategic (?:thinking|thinker|mindset)|think strategically"),
 ("Soft skills","organization",r"organi[sz]ational skills|(?:well|highly|very|extremely|stay) organi[sz]ed|strong organi[sz]ation"),
 ("Soft skills","empathy / compassion",r"empath|compassion"),
 ("Soft skills","interpersonal skills",r"interpersonal"),
+("Soft skills","facilitation",r"facilitation\b|facilitat(?:e|es|ing) (?:\w+ )?(?:workshops?|meetings?|sessions?|discussions?)"),
 # Credentials
 # \b before "b.sc": "subscriptions" contains "bsc".
 ("Credentials","Bachelor's degree",r"bachelor|undergraduate degree|\bb\.?sc|\bbs\b|\bba\b"),
@@ -423,6 +468,11 @@ T = [
 # "MS" before a Microsoft product ("MS SQL", "MS Office") is Microsoft, not a Master of Science.
 ("Credentials","Master's degree",r"master'?s|\bm\.?sc\b|\bms\b(?![ -]?(?:sql|office|excel|word|access|teams|project|dynamics|azure|365|outlook|powerpoint|visio|sharepoint|fabric|power))|graduate degree"),
 ("Credentials","PhD",r"\bph\.?d"),
+# Uppercase EIT; "P.Eng" needs the dot or space ("Peng" is a surname).
+("Credentials","P.Eng / EIT (engineering registration)",r"engineer.in.training|(?-i:\bE\.?I\.?T\b)|\bp(?:\.|\. | )eng\b|professional engineer\b"
+ r"|\bapega\b|\begbc\b|engineers and geoscientists (?:bc|british columbia)"),
+("Credentials","French / bilingual (English-French)",r"bilingual(?:ism)?\b(?! (?:data|taxonomies|content))|(?:fluen\w*|proficien\w*) in (?:both )?(?:english and )?french"
+ r"|french (?:and|&|/) english|english (?:and|&|/) french|both official languages|french language"),
 ("Credentials","degree in CS",r"(?:degree|bachelor|master|diploma|b\.?sc|ph\.?d|post-secondary|education)(?:(?!experience)[^.;]){0,80}computer science|computer science[^.;]{0,30}degree"),
 ("Credentials","degree in statistics/math",r"(?:degree|bachelor|master|diploma|b\.?sc|ph\.?d|post-secondary|education)(?:(?!experience)[^.;]){0,80}(?:statistics|mathematics|math)\b"),
 ("Credentials","degree in engineering",r"(?:degree|bachelor|master|diploma|b\.?sc|ph\.?d|post-secondary|education)(?:(?!experience)[^.;]){0,80}engineering"),
@@ -445,7 +495,7 @@ RELATED = {"AWS S3": "AWS", "AWS Lambda": "AWS", "Amazon SageMaker": "AWS", "Ama
            "SQL stored procedures": "SQL", "Amazon SQS / SNS": "AWS", "Amazon ECS": "AWS",
            "Delta Lake": "Databricks", "Unity Catalog": "Databricks", "Snowflake Cortex": "Snowflake",
            "Dataform": "GCP", "Agentforce": "Salesforce/CRM", "ELK Stack": "Elasticsearch",
-           "SOQL": "Salesforce/CRM", "Acumatica": "ERP (SAP/Oracle/Workday)"}
+           "SOQL": "Salesforce/CRM", "Acumatica": "ERP (SAP/Oracle/Workday)", "Civil 3D": "AutoCAD"}
 
 # The kind of tool each one is. An open list ("e.g. Tableau, QuickSight", "or similar tools")
 # takes its type from the tools it names, so any tool of that type can stand in. Excel isn't a
@@ -462,8 +512,8 @@ _TYPES = {
     "AI assistant": ["Claude / Claude Code", "ChatGPT", "GitHub Copilot", "Microsoft Copilot", "Cursor", "Codex",
                      "Gemini"],
     "BI / visualization tool": ["Power BI", "Tableau", "Looker", "Looker Studio", "Qlik", "Superset", "Metabase",
-                                "Sigma", "MicroStrategy", "Cognos", "Amazon QuickSight", "SSIS/SSRS", "Hex"],
-    "product analytics": ["Google Analytics", "Amplitude / Mixpanel", "Statsig"],
+                                "Sigma", "MicroStrategy", "Cognos", "Amazon QuickSight", "SSIS/SSRS", "Hex", "Omni"],
+    "product analytics": ["Google Analytics", "Amplitude / Mixpanel", "Statsig", "RudderStack"],
     "data warehouse": ["Snowflake", "Databricks", "BigQuery", "Redshift", "Microsoft Fabric / Azure Synapse / ADF"],
     "table format": ["Delta Lake", "Apache Iceberg"],
     "data catalog": ["Unity Catalog"],
@@ -474,7 +524,7 @@ _TYPES = {
     "data warehouse / query engine": ["Amazon Athena", "Presto/Trino"],
     "orchestration / ETL tool": ["Airflow", "Prefect", "Dagster", "dbt", "Fivetran", "SSIS/SSRS", "Alteryx", "AWS Glue",
                                  "Google Cloud Composer",
-                                 "Microsoft Fabric / Azure Synapse / ADF", "Dataform", "SQLMesh", "VisualCron"],
+                                 "Microsoft Fabric / Azure Synapse / ADF", "Dataform", "SQLMesh", "VisualCron", "Polytomic"],
     "cloud platform": ["AWS", "Azure", "GCP", "AWS S3", "AWS Lambda", "Amazon SageMaker", "Amazon Bedrock",
                        "Amazon Kinesis", "Azure Machine Learning", "Vertex AI", "AWS Glue", "Amazon Athena",
                        "Amazon EMR", "Amazon EC2", "AWS CloudFormation", "Google Cloud Composer", "Google Cloud Storage",
@@ -484,7 +534,8 @@ _TYPES = {
     "ML / AI platform": ["Amazon SageMaker", "Azure Machine Learning", "Vertex AI", "MLflow", "Databricks",
                          "Amazon Bedrock", "Snowflake Cortex", "Dataiku", "Azure OpenAI"],
     "DevOps tool": ["Docker", "Kubernetes", "CI/CD", "Git", "Terraform/IaC", "Linux/Unix", "Datadog", "Ansible / Puppet",
-                    "AWS CloudFormation", "Grafana", "Prometheus", "ELK Stack"],
+                    "AWS CloudFormation", "Grafana", "Prometheus", "ELK Stack", "Splunk"],
+    "CAD software": ["AutoCAD", "Civil 3D"],
     "business software": ["Salesforce/CRM", "ERP (SAP/Oracle/Workday)", "Jira/Confluence", "Visio / diagramming",
                           "Microsoft Access", "Microsoft Word", "Microsoft Office", "SharePoint", "Excel",
                           "Microsoft Outlook", "Microsoft PowerPoint", "Microsoft Teams", "Google Sheets / Workspace",
