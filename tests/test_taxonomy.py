@@ -275,6 +275,105 @@ def test_bare_ownership_is_the_soft_skill_but_home_ownership_isnt():
     assert tx.canonical("employee ownership plan") is None
 
 
+@pytest.mark.parametrize("text, skill", [
+    # Skills review, Dec 24 2026: real posting wording.
+    ("Familiarity with standard data integration services (e.g. Fivetran, Polytomic)", "Polytomic"),
+    ("nobody in the organization can create dashboards in our BI layer (Omni)", "Omni"),
+    ("modern BI tools (Omni, Tableau, Looker) is a significant plus", "Omni"),
+    ("Frontend event tracking is done via **Rudderstack**.", "RudderStack"),
+    ("monitoring tools like Splunk or Datadog", "Splunk"),
+    ("Exposure to AutoCAD, Civil 3D, GIS, data-management tools", "AutoCAD"),
+    ("Exposure to AutoCAD, Civil 3D, GIS, data-management tools", "Civil 3D"),
+    ("managing our Snowflake data warehouse, the associated data ingestion", "data ingestion"),
+    ("Strong command of at least one data orchestration tool (e.g Airflow, Dagster, or Prefect)",
+     "workflow orchestration"),
+    ("Proficiency with data orchestration and workflow management tooling", "workflow orchestration"),
+    ("work closely with the Product team on data products offered by Ashby", "data products"),
+    ("queues and event-driven processing, idempotency and retries", "idempotency / retry handling"),
+    ("queues and event-driven processing, idempotency and retries", "event-driven architecture / message queues"),
+    ("documenting backup, restore and failover tests", "backup / disaster recovery"),
+    ("Support PostgreSQL point-in-time recovery where configured", "backup / disaster recovery"),
+    ("Basic system design skills (scalability, reliability, performance)", "system design"),
+    ("keeping runbooks, capacity reports and access reviews up to date", "runbooks"),
+    ("Participate in deployment, release management, and change control activities", "release management"),
+    ("Familiarity with AMS and ITIL processes, including incident, problem and change management",
+     "ITIL / IT service management"),
+    ("deliver world-class dynamic pricing systems", "pricing / revenue management"),
+    ("You have working experience in B2B SaaS", "SaaS / B2B software"),
+    ("Knowledge of the Financial Industry and understanding of brokerage accounting",
+     "financial services / banking knowledge"),
+    ("Experience with financial, accounting, banking or open-banking data", "financial services / banking knowledge"),
+    ("Background in on-demand logistics, ride-hailing, food delivery marketplaces", "supply chain / logistics knowledge"),
+    ("Knowledge of supply chain, fulfillment, or logistics domains preferred", "supply chain / logistics knowledge"),
+    ("Excellent communication, interpersonal and facilitation skills", "facilitation"),
+    ("facilitating workshops, gathering requirements", "facilitation"),
+    ("Eligibility to register as an Engineer-in-Training with APEGA", "P.Eng / EIT (engineering registration)"),
+    ("registration with EGBC as a P.Eng. or EIT is an asset", "P.Eng / EIT (engineering registration)"),
+    ("Bilingualism (English/French) is a strong asset", "French / bilingual (English-French)"),
+    ("Fluency in French (spoken and written) is considered an asset", "French / bilingual (English-French)"),
+    # Fixes to existing entries.
+    ("experimentation frameworks, such as A/B, switchback, and geo testing", "A/B testing / experimentation"),
+    ("REST APIs and webhooks", "APIs / REST"),
+    ("Monitor live model health and triage performance drift", "MLOps"),
+    ("basic networking concepts (TCP/IP, DNS, HTTP/HTTPS)", "networking (TCP/IP)"),
+    ("Experience with reconciliation, deduplication or data-quality tooling", "data quality / validation"),
+    ("cleaning, organizing, merging, and validating data from multiple sources", "data quality / validation"),
+    ("Collect, clean, and validate data from multiple sources", "data quality / validation"),
+    ("Manage database roles and service accounts with least-privilege access", "data privacy / security"),
+    ("familiar with multi-site and data residency considerations", "data privacy / security"),
+    ("provide application maintenance, database administration and L2/L3 support", "incident response / on-call"),
+    ("conducting descriptive analysis, preparing summaries", "descriptive statistics / correlation"),
+    ("Hands-on experience working with GPS traces, spatial indexing (e.g., H3, S2)", "GIS"),
+    ("help build AI solutions that are reliable, explainable, and appropriate", "model interpretability / explainability"),
+    ("Sound judgment and discretion when handling confidential information", "discretion / confidentiality"),
+    ("Strong initiative and ownership", "independent / self-starter"),
+    ("Change Management & Adoption", "change management"),
+])
+def test_dec_24_review_matches(text, skill):
+    assert skill in taxonomy.find(text)
+
+
+@pytest.mark.parametrize("text, wrong", [
+    ("distributed systems concepts, including service-to-service communication, eventual consistency, and "
+     "resilience patterns", "resilience / working under pressure"),
+    ("building scalable, resilient services powered by ML", "resilience / working under pressure"),
+    ("You build systems where numbers must be right and explainable.", "model interpretability / explainability"),
+    ("Bonus eligibility is reviewed at time of hire and annually at the Company's discretion.",
+     "discretion / confidentiality"),
+    ("subject to the sole discretion of ERM", "discretion / confidentiality"),
+    ("what specific aspects of democratization initiatives and self serve we did not like",
+     "independent / self-starter"),
+    ("ITIL processes, including incident, problem and change management", "change management"),
+    ("design and write clean, maintainable code and integrate data from a large number of services",
+     "data quality / validation"),
+    ("experience with Omni-channel retail", "Omni"),
+    ("container orchestration tools (Docker, Kubernetes)", "workflow orchestration"),
+    ("Familiarity with LLM orchestration tools such as LangChain", "workflow orchestration"),
+    ("The Splunk AI Canvas team builds AI-powered experiences", "Splunk"),
+    ("help customers bring data in, as part of Cisco's Splunk organization", "Splunk"),
+    ("We regulate B.C.'s financial services sector", "financial services / banking knowledge"),
+    ("We are a fast-growing SaaS company", "SaaS / B2B software"),
+    ("Collaborate with engineers and geoscientists on multi-disciplinary teams", "P.Eng / EIT (engineering registration)"),
+    ("Dr. Peng leads the lab", "P.Eng / EIT (engineering registration)"),
+    ("Building and maintaining the bilingual data structures for the taxonomy", "French / bilingual (English-French)"),
+    ("Understanding of mobile concerns: battery, memory, GPS, background transitions", "GIS"),
+])
+def test_dec_24_review_false_matches(text, wrong):
+    assert wrong not in taxonomy.find(text)
+
+
+def test_dec_24_review_products_and_concepts():
+    for name in ["data ingestion", "workflow orchestration", "data products", "idempotency / retry handling",
+                 "backup / disaster recovery", "event-driven architecture / message queues", "system design",
+                 "runbooks", "release management", "ITIL / IT service management",
+                 "pricing / revenue management", "facilitation", "P.Eng / EIT (engineering registration)"]:
+        assert not _is_tool(name), name
+    for name in ["Omni", "Polytomic", "RudderStack", "Splunk", "AutoCAD", "Civil 3D"]:
+        assert _is_tool(name), name
+        assert name in taxonomy.TOOL_TYPES, name
+    assert taxonomy.RELATED["Civil 3D"] == "AutoCAD"
+
+
 def test_owasp_is_its_own_skill_not_data_privacy():
     from src.tailor import taxonomy as tx
 
