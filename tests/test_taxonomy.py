@@ -203,9 +203,23 @@ def test_real_matches_still_work(text, right):
     ("Identify opportunities to automate repetitive reporting", "report / process automation"),
     ("automate manual processes where possible", "report / process automation"),
     ("conversion funnels and cohort retention", "product analytics (funnels / cohorts / LTV)"),
+    # Daily review, Dec 25 2026.
+    ("Utilize graph theory to build entitlement paths", "graph analytics / graph algorithms"),
+    ("Experience with graph databases and network analysis techniques", "graph analytics / graph algorithms"),
+    ("Link graph analysis: PageRank-style authority", "graph analytics / graph algorithms"),
 ])
 def test_new_skills(text, skill):
     assert skill in taxonomy.find(text)
+
+
+@pytest.mark.parametrize("text", [
+    "Experience with graph databases such as Neo4j",
+    "Microsoft Graph API integrations",
+    "network traffic analysis with Wireshark",
+    "Network Analyst II, IT infrastructure",
+])
+def test_graph_analytics_false_matches(text):
+    assert "graph analytics / graph algorithms" not in taxonomy.find(text)
 
 
 def test_new_concepts_are_not_tier_score_tools():

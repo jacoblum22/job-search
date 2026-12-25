@@ -363,6 +363,10 @@ T = [
 ("ML & statistics","model serving / inference optimization",r"model serving|serving models|inference (?:optimi[sz]ation|serving|latency|endpoints?)|quantization|(?:model|knowledge) distillation"),
 ("ML & statistics","search / information retrieval",r"information retrieval|retrieval systems|re-?rank(?:ing|ers?)\b|hybrid search|vector search|semantic search|search relevance|retrieval.based"),
 ("ML & statistics","text-to-SQL / conversational analytics",r"text.to.sql|natural language (?:to sql|queries|querying)|conversational analytics"),
+# Graph methods, not graph storage (knowledge graphs entry) or Microsoft Graph API; "network" only with
+# analysis/science, so IT "network traffic analysis" and "network analyst" stay out.
+("ML & statistics","graph analytics / graph algorithms",r"graph (?:theory|algorithms?|analytics|analysis|mining|neural networks?)"
+ r"|(?<!traffic )\bnetwork (?:analysis|science)\b|\bgnns?\b|\bpagerank\b"),
 ("Business tools","requirements gathering",r"requirements? gathering|gather(?:ing)?(?: and document(?:ing)?)? (?:the )?(?:business |data |reporting |user |stakeholder )?requirements|(?:business|data|reporting|analytical|analytics|user|functional) requirements|business analysis"),
 # Business Process Outsourcing is an industry (call centres), not process work.
 ("Business tools","process improvement",r"process improvements?|business process(?:es)?(?! outsourcing)|process mapping|improv(?:e|ing) (?:business |existing |internal )?processes|process (?:optimi[sz]ation|re-?engineering)"),
