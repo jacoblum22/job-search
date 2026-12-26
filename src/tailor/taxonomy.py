@@ -48,9 +48,9 @@ T = [
 ("Languages","VBA",r"\bvba\b|\bmacros?\b"),
 ("Languages","Bash/Shell",r"\bbash\b|shell script"),
 ("Cloud & DevOps","Linux/Unix",r"\blinux\b|\bunix\b"),
-("Languages","Kotlin/Swift",r"\bkotlin\b|\bswift\b"),
+("Languages","Kotlin/Swift",r"\bkotlin\b|(?-i:\bSwift\b)"),  # not the adjective ("swift decisions")
 ("Languages","Rust",r"\brust\b"),
-("Languages","HTML/CSS",r"(?<![./-])\bhtml\b|(?<![./-])\bcss\b"),  # not a file name ("about-cibc.html")
+("Languages","HTML/CSS",r"(?<![./-])\bhtml5?\b|(?<![./-])\bcss3?\b"),  # not a file name ("about-cibc.html")
 ("Languages","PHP",r"\bphp\b"),
 ("Languages","kdb+/q",r"\bkdb\b"),
 # Salesforce's query language. RELATED links it to Salesforce.
@@ -99,6 +99,7 @@ T = [
 ("BI & analytics","Dataverse",r"dataverse"),
 ("BI & analytics","Superset",r"\bsuperset\b"),
 ("BI & analytics","Metabase",r"metabase"),
+("BI & analytics","Redash",r"\bredash\b"),
 ("BI & analytics","Sigma",r"(?-i)(?<!Six )(?<!six )(?<!6 )\bSigma\b(?! ?(?:Xi|Chi))|sigma computing"),
 ("BI & analytics","MicroStrategy",r"microstrategy"),
 ("BI & analytics","Cognos",r"cognos"),
@@ -126,7 +127,7 @@ T = [
 ("Data platforms","vector databases",r"vector (?:database|db|store)s?|pinecone|weaviate|pgvector"),
 ("Data platforms","Kafka",r"\bkafka\b"),
 ("Data platforms","Confluent",r"\bconfluent\b"),
-("Data platforms","Hadoop/Hive",r"hadoop|\bhive\b|\bhbase\b|mapreduce"),
+("Data platforms","Hadoop/Hive",r"hadoop|\bhive\b|\bhbase\b|mapreduce|\bhdfs\b"),
 ("Data platforms","ETL/ELT",r"\betl\b|\belt\b|extract, transform"),
 ("Data platforms","data pipelines",r"data pipelines?|etl pipelines?|ml pipelines?|pipelines? (?:for|that) data"),
 ("Data platforms","data warehouse",r"data warehous|warehouse|data lake|lakehouse"),
@@ -134,6 +135,8 @@ T = [
 ("Data platforms","data quality / validation",r"data quality|data integrity|data validation|data cleans|data cleaning"
  r"|\bdata qa\b|\bvalidated\b[^.;]{0,100}\bdata\b"),
 ("Data platforms","data governance",r"data governance|data stewardship|metadata"),
+# Batch-plus-stream pipeline designs, not the AWS product (AWS Lambda skips this wording).
+("Data platforms","Lambda / Kappa architecture",r"lambda ?(?:and|or|&|/|,) ?kappa|kappa ?(?:and|or|&|/|,) ?lambda|(?<!aws )\blambda (?:data )?architectures?|\bkappa (?:data )?architectures?"),
 # Relational databases (PostgreSQL, MySQL, SQL Server, SQLite) stay under SQL: SQL skill carries
 # over between them. NoSQL databases each work differently, so each is its own skill (Jake, Oct 18 2026).
 ("Data platforms","NoSQL",r"\bnosql\b"),
@@ -163,13 +166,14 @@ T = [
 # RELATED links each product to its platform ("AWS S3" in the vault matches both).
 ("Cloud & DevOps","AWS",r"\baws\b|amazon web services"),
 ("Cloud & DevOps","AWS S3",r"\bs3\b"),
-("Cloud & DevOps","AWS Lambda",r"\blambda\b(?! ?(?:function|expression|calculus))|aws lambda"),
+("Cloud & DevOps","AWS Lambda",r"\blambda\b(?! ?(?:function|expression|calculus|(?:data )?architecture)| ?(?:and|or|&|/|,) ?kappa)|aws lambda"),
 ("Cloud & DevOps","Amazon SageMaker",r"sagemaker"),
 ("Cloud & DevOps","Amazon Bedrock",r"bedrock"),
 ("Cloud & DevOps","Amazon Kinesis",r"kinesis|firehose"),
 ("Cloud & DevOps","AWS Glue",r"(?-i)\b(?:AWS )?Glue\b"),
 ("Cloud & DevOps","Amazon Athena",r"(?-i)\bAthena\b"),
-("Cloud & DevOps","Amazon EMR",r"(?-i)\bEMR\b(?! (?:system|record|data))"),
+# "Electronic Medical Record (EMR) systems" is healthcare, not the AWS product.
+("Cloud & DevOps","Amazon EMR",r"(?-i)\bEMR\b(?!\)? (?:system|record|data))"),
 ("Cloud & DevOps","Amazon EC2",r"\bec2\b"),
 ("Cloud & DevOps","Amazon SQS / SNS",r"(?-i)\bSQS\b|\bSNS\b"),
 # Bare "ECS" only inside a comma list of services: "log schemas such as ECS" is Elastic Common Schema.
@@ -192,7 +196,10 @@ T = [
 ("Cloud & DevOps","Vertex AI",r"vertex ai"),
 ("Cloud & DevOps","Docker",r"docker|containeri[sz]"),
 ("Cloud & DevOps","Kubernetes",r"kubernetes|\bk8s\b"),
-("Cloud & DevOps","CI/CD",r"ci/cd|continuous integration|continuous deliver|github actions|jenkins|azure devops|azure pipelines"),
+("Cloud & DevOps","CI/CD",r"ci/cd|continuous integration|continuous deliver|github actions|jenkins|azure devops|azure pipelines"
+ r"|deployment pipelines?|(?-i:\bBamboo\b)"),  # not BambooHR
+# Build tools. "Benefits through Maven" is the family-care company.
+("Cloud & DevOps","Gradle / Maven",r"\bgradle\b|(?<!through )(?-i:\bMaven\b)"),
 ("Cloud & DevOps","Git",r"\bgit\b|github(?! copilot)|gitlab|bitbucket|version control"),
 ("Cloud & DevOps","Terraform/IaC",r"terraform|infrastructure as code"),
 ("Cloud & DevOps","MLOps",r"mlops|llmops|model deployment|deploy(?:ing)? models|model monitoring|(?:model|data|concept) drift|retrain(?:ing)? models?|model retraining"
@@ -279,6 +286,7 @@ T = [
 ("Business tools","low-code / no-code",r"low.code|\bno-code\b"),
 ("Business tools","Anaplan",r"anaplan"),
 ("Business tools","Acumatica",r"acumatica"),
+("Business tools","amoCRM",r"\bamocrm\b"),
 ("Business tools","Marketo",r"marketo"),
 ("Business tools","Agentforce",r"agentforce"),
 # The terminal and data, not the company: "At Bloomberg, we..." isn't a skill.
@@ -300,7 +308,7 @@ T = [
 ("Data platforms","data integration",r"data integration|system integrations?|integrat(?:e|ing) data|integrations? (?:between|across) (?:systems|platforms|tools)|(?:third.party|enterprise|platform) integrations?|integrat(?:e|ed|es|ing|ion) (?:of )?(?:the )?(?:third.party|external|outside|vendor) (?:\S+ ){0,3}?(?:data|sources?|systems|feeds)|multi.source|combin(?:e|ed|ing) (?:data from )?(?:multiple|several|different|many) (?:data )?sources"),
 ("Data platforms","secure coding / OWASP",r"secure coding|secure (?:software|code) (?:development|practices)|\bowasp\b"),
 ("Data platforms","data privacy / security",r"data privacy|privacy (?:laws|legislation|regulations|requirements|by design)|\bpii\b|personally identifiable|\bgdpr\b|\bccpa\b|\bpipeda\b|\bfoippa\b|\bhipaa\b|data security|data protection|\bencryption\b|access controls?|role.based access|row.level security|information security|cyber.?security|secrets? management"),
-("Data platforms","query / performance tuning",r"query (?:optimi[sz]ation|performance|tuning)|optimi[sz](?:e|ing) (?:sql|queries|query)|performance (?:tuning|optimi[sz]ation)|(?:sql|query|database) tuning|tun(?:e|ing) (?:sql|queries)|(?:efficient|cost.effective) (?:sql|queries)|(?:sql|queries|query) (?:\w+ )?efficient|query costs?"),
+("Data platforms","query / performance tuning",r"query (?:optimi[sz]ation|performance|tuning)|optimi[sz](?:e|ing) (?:sql|queries|query)|performance (?:tuning|optimi[sz]ation)|(?:sql|query|database) tuning|tun(?:e|ing) (?:sql|queries)|(?:efficient|cost.effective) (?:sql|queries)|(?:sql|queries|query) (?:\w+ )?efficient|query costs?|query efficiency"),
 ("Data platforms","data lineage / catalog",r"data lineage|\blineage\b|data catalog(?:ue)?s?|data dictionar|metadata management"),
 ("Data platforms","semantic layer / metrics layer",r"semantic (?:layers?|models?|views)|governed metrics|metrics? (?:layer|store|registry)|metric (?:definitions|governance)"),
 ("Data platforms","data reconciliation",r"data reconciliation|reconcil(?:e|ing) (?:data|numbers|figures|across)"),
@@ -444,7 +452,7 @@ RELATED = {"AWS S3": "AWS", "AWS Lambda": "AWS", "Amazon SageMaker": "AWS", "Ama
            "prompt engineering": "LLMs / generative AI", "SQL window functions / CTEs": "SQL",
            "SQL stored procedures": "SQL", "Amazon SQS / SNS": "AWS", "Amazon ECS": "AWS",
            "Delta Lake": "Databricks", "Unity Catalog": "Databricks", "Snowflake Cortex": "Snowflake",
-           "Dataform": "GCP", "Agentforce": "Salesforce/CRM", "ELK Stack": "Elasticsearch",
+           "Dataform": "GCP", "Agentforce": "Salesforce/CRM", "amoCRM": "Salesforce/CRM", "ELK Stack": "Elasticsearch",
            "SOQL": "Salesforce/CRM", "Acumatica": "ERP (SAP/Oracle/Workday)"}
 
 # The kind of tool each one is. An open list ("e.g. Tableau, QuickSight", "or similar tools")
@@ -461,7 +469,7 @@ _TYPES = {
     "web framework": ["React", "FastAPI/Flask/Django", "Angular", "Vue", "Spring", "Node.js"],
     "AI assistant": ["Claude / Claude Code", "ChatGPT", "GitHub Copilot", "Microsoft Copilot", "Cursor", "Codex",
                      "Gemini"],
-    "BI / visualization tool": ["Power BI", "Tableau", "Looker", "Looker Studio", "Qlik", "Superset", "Metabase",
+    "BI / visualization tool": ["Power BI", "Tableau", "Looker", "Looker Studio", "Qlik", "Superset", "Metabase", "Redash",
                                 "Sigma", "MicroStrategy", "Cognos", "Amazon QuickSight", "SSIS/SSRS", "Hex"],
     "product analytics": ["Google Analytics", "Amplitude / Mixpanel", "Statsig"],
     "data warehouse": ["Snowflake", "Databricks", "BigQuery", "Redshift", "Microsoft Fabric / Azure Synapse / ADF"],
@@ -484,14 +492,14 @@ _TYPES = {
     "ML / AI platform": ["Amazon SageMaker", "Azure Machine Learning", "Vertex AI", "MLflow", "Databricks",
                          "Amazon Bedrock", "Snowflake Cortex", "Dataiku", "Azure OpenAI"],
     "DevOps tool": ["Docker", "Kubernetes", "CI/CD", "Git", "Terraform/IaC", "Linux/Unix", "Datadog", "Ansible / Puppet",
-                    "AWS CloudFormation", "Grafana", "Prometheus", "ELK Stack"],
+                    "AWS CloudFormation", "Grafana", "Prometheus", "ELK Stack", "Gradle / Maven"],
     "business software": ["Salesforce/CRM", "ERP (SAP/Oracle/Workday)", "Jira/Confluence", "Visio / diagramming",
                           "Microsoft Access", "Microsoft Word", "Microsoft Office", "SharePoint", "Excel",
                           "Microsoft Outlook", "Microsoft PowerPoint", "Microsoft Teams", "Google Sheets / Workspace",
                           "ServiceNow", "Stripe", "test management (TestRail, qTest, Xray)",
                           "project controls (Primavera P6, EcoSys)",
                           "Microsoft Power Platform", "Power Apps", "Power Automate", "Power Query", "Dataverse",
-                          "Anaplan", "Marketo", "Agentforce", "Bloomberg", "Acumatica"],
+                          "Anaplan", "Marketo", "Agentforce", "Bloomberg", "Acumatica", "amoCRM"],
 }
 # Entries above that bundle several different tools. The bundle says a posting wants this kind of tool;
 # MEMBERS says which one. Having one member covers the entry only partly for a posting that names a
@@ -506,11 +514,12 @@ MEMBERS: dict[str, dict[str, str]] = {
     "matplotlib/seaborn/plotly": {"matplotlib": r"matplotlib", "seaborn": r"seaborn", "plotly": r"plotly",
                                   "ggplot": r"ggplot"},
     "XGBoost/LightGBM": {"XGBoost": r"xgboost", "LightGBM": r"lightgbm", "CatBoost": r"catboost"},
-    "Hadoop/Hive": {"Hadoop": r"hadoop|mapreduce", "Hive": r"\bhive\b", "HBase": r"\bhbase\b"},
+    "Hadoop/Hive": {"Hadoop": r"hadoop|mapreduce|\bhdfs\b", "Hive": r"\bhive\b", "HBase": r"\bhbase\b"},
     "Microsoft Fabric / Azure Synapse / ADF": {"Microsoft Fabric": r"microsoft fabric|\bfabric\b(?= data| lakehouse)",
                                                "Azure Synapse": r"synapse", "Azure Data Factory": r"data factory"},
     "SSIS/SSRS": {"SSIS": r"\bssis\b", "SSRS": r"\bssrs\b", "SSAS": r"\bssas\b"},
-    "Kotlin/Swift": {"Kotlin": r"\bkotlin\b", "Swift": r"\bswift\b"},
+    "Kotlin/Swift": {"Kotlin": r"\bkotlin\b", "Swift": r"(?-i:\bSwift\b)"},
+    "Gradle / Maven": {"Gradle": r"\bgradle\b", "Maven": r"(?<!through )(?-i:\bMaven\b)"},
 }
 TOOL_TYPES: dict[str, set[str]] = {}
 for _type, _names in _TYPES.items():
