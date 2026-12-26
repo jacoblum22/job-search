@@ -49,6 +49,14 @@ from src.tailor import taxonomy
      "product analytics (funnels / cohorts / LTV)"),
     ("Strong SQLs and Python", "demand generation / lead funnel (MQLs)"),
     ("generate demand for our products", "demand generation / lead funnel (MQLs)"),
+    # Daily review, Dec 26 2026.
+    ("Knowledge of ETL, ELT, Lambda and Kappa data architectures", "AWS Lambda"),
+    ("AWS Lambda architecture", "Lambda / Kappa architecture"),
+    ("S3, Glue, Athena, Lambda, and Redshift", "Lambda / Kappa architecture"),
+    ("enable leaders to make swift, fact-based decisions", "Kotlin/Swift"),
+    ("connect our billing solutions with Electronic Medical Record (EMR) systems", "Amazon EMR"),
+    ("Family Planning and Parenting Support Benefits through Maven", "Gradle / Maven"),
+    ("HR, ERP or CRM systems such as BambooHR", "CI/CD"),
 ])
 def test_false_matches_are_gone(text, wrong):
     assert wrong not in taxonomy.find(text)
@@ -203,6 +211,21 @@ def test_real_matches_still_work(text, right):
     ("Identify opportunities to automate repetitive reporting", "report / process automation"),
     ("automate manual processes where possible", "report / process automation"),
     ("conversion funnels and cohort retention", "product analytics (funnels / cohorts / LTV)"),
+    # Daily review, Dec 26 2026: real posting wording.
+    ("Experience with BI tools (we use Redash and Looker)", "Redash"),
+    ("Redash, Looker, Amplitude, AmoCRM", "amoCRM"),
+    ("Source Control systems (e.g. Gradle, Maven, Bamboo, TeamCity, Git)", "Gradle / Maven"),
+    ("CI/CD tooling including Jenkins, Maven, Gradle and Docker", "Gradle / Maven"),
+    ("Knowledge of ETL, ELT, Lambda and Kappa data architectures", "Lambda / Kappa architecture"),
+    ("AWS experience, especially Amazon Connect and Lambda", "AWS Lambda"),
+    ("React Native, Swift, or Kotlin", "Kotlin/Swift"),
+    ("Airflow, Spark/EMR, SQL", "Amazon EMR"),
+    ("Proficient with HTML5/CSS/JavaScript technologies", "HTML/CSS"),
+    ("frontend languages: CSS3", "HTML/CSS"),
+    ("issues encountered in HDFS, Yarn, Ranger", "Hadoop/Hive"),
+    ("troubleshoot failing build plans in Bamboo", "CI/CD"),
+    ("release updates through automated deployment pipelines", "CI/CD"),
+    ("enhance data models and improve data query efficiency", "query / performance tuning"),
 ])
 def test_new_skills(text, skill):
     assert skill in taxonomy.find(text)
@@ -281,3 +304,13 @@ def test_owasp_is_its_own_skill_not_data_privacy():
     assert tx.canonical("OWASP Top 10") == "secure coding / OWASP"
     assert tx.canonical("secure coding practices") == "secure coding / OWASP"
     assert tx.canonical("data security") == "data privacy / security"
+
+
+def test_dec_26_review_products_and_concepts():
+    assert not _is_tool("Lambda / Kappa architecture")
+    for product in ["Redash", "amoCRM", "Gradle / Maven"]:
+        assert _is_tool(product), product
+        assert product in taxonomy.TOOL_TYPES, product
+    assert taxonomy.RELATED["amoCRM"] == "Salesforce/CRM"
+    assert taxonomy.members("Jenkins and Gradle") == {"Gradle / Maven": {"Gradle"}}
+    assert "Kotlin/Swift" not in taxonomy.members("swift decisions")
