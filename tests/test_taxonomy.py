@@ -49,6 +49,11 @@ from src.tailor import taxonomy
      "product analytics (funnels / cohorts / LTV)"),
     ("Strong SQLs and Python", "demand generation / lead funnel (MQLs)"),
     ("generate demand for our products", "demand generation / lead funnel (MQLs)"),
+    # Daily review, Dec 27 2026.
+    ("recognized by various market research firms, including Forrester and Gartner", "market research"),
+    ("Cloud Storage: AWS S3", "Google Cloud Storage"),
+    ("best practices in the use of Cloud storage networks", "Google Cloud Storage"),
+    ("fine-tuning models and writing SQL", "query / performance tuning"),
 ])
 def test_false_matches_are_gone(text, wrong):
     assert wrong not in taxonomy.find(text)
@@ -203,6 +208,12 @@ def test_real_matches_still_work(text, right):
     ("Identify opportunities to automate repetitive reporting", "report / process automation"),
     ("automate manual processes where possible", "report / process automation"),
     ("conversion funnels and cohort retention", "product analytics (funnels / cohorts / LTV)"),
+    # Daily review, Dec 27 2026: real posting wording.
+    ("unstructured data capabilities (Directory Tables, Scoped URLs, Snowpark)", "Snowpark"),
+    ("ETL/ELT processes using BigQuery, Cloud Storage, and Dataflow", "Google Cloud Storage"),
+    ("GCP services such as Cloud Run, Cloud Scheduler, Cloud Storage, or Cloud SQL", "Google Cloud Storage"),
+    ("Tune complex SQL queries and Python-based processing jobs", "query / performance tuning"),
+    ("Write, change and tune Oracle SQL and PL/SQL code", "query / performance tuning"),
 ])
 def test_new_skills(text, skill):
     assert skill in taxonomy.find(text)
@@ -238,6 +249,12 @@ def test_oct_20_review_products_and_concepts():
         assert product in taxonomy.TOOL_TYPES, product
         assert taxonomy.RELATED[product] == platform
         assert taxonomy.category(platform), platform
+
+
+def test_snowpark_is_a_snowflake_product():
+    assert _is_tool("Snowpark")
+    assert "Snowpark" in taxonomy.TOOL_TYPES
+    assert taxonomy.RELATED["Snowpark"] == "Snowflake"
 
 
 def test_named_api_products_and_node_get_their_own_skills():
