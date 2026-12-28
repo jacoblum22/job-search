@@ -49,6 +49,20 @@ from src.tailor import taxonomy
      "product analytics (funnels / cohorts / LTV)"),
     ("Strong SQLs and Python", "demand generation / lead funnel (MQLs)"),
     ("generate demand for our products", "demand generation / lead funnel (MQLs)"),
+    # Daily review, Dec 28 2026.
+    ("the shell company structure; clients include Shell and BP", "Bash/Shell"),
+    ("a cypher puzzle", "SPARQL / Cypher"),
+    ("operational risk management (ORM) and regulatory compliance programs", "ORM (Hibernate / Entity Framework)"),
+    ("let the laptop hibernate", "ORM (Hibernate / Entity Framework)"),
+    ("our integration capabilities make it easy to ingest, transform, and prepare data", "data ingestion"),
+    ("compatibility, and concurrency tests in test case management tools", "concurrency / multithreading"),
+    ("ability to manage multiple concurrent development tasks", "concurrency / multithreading"),
+    ("une rémunération concurrentielle", "concurrency / multithreading"),
+    ("build multi-threaded relationships with buyers", "concurrency / multithreading"),
+    ("We use Tofu, a fraud detection tool, to validate the authenticity of applications",
+     "fraud detection / prevention"),
+    ("Recruitment fraud is a scheme in which fictitious job offers", "fraud detection / prevention"),
+    ("scammers may be fraudulently using our company's name", "fraud detection / prevention"),
 ])
 def test_false_matches_are_gone(text, wrong):
     assert wrong not in taxonomy.find(text)
@@ -203,6 +217,28 @@ def test_real_matches_still_work(text, right):
     ("Identify opportunities to automate repetitive reporting", "report / process automation"),
     ("automate manual processes where possible", "report / process automation"),
     ("conversion funnels and cohort retention", "product analytics (funnels / cohorts / LTV)"),
+    # Daily review, Dec 28 2026: real posting wording.
+    ("Experience with knowledge graphs, SPARQL or Cypher, Docker/Kubernetes", "SPARQL / Cypher"),
+    ("knowledge graphs, and their languages (e.g. GraphQL, Cypher)", "SPARQL / Cypher"),
+    ("SQL and ORM technologies (JPA2, Hibernate) is a plus", "ORM (Hibernate / Entity Framework)"),
+    ("ASP.NET WebForms, or Entity Framework is an asset", "ORM (Hibernate / Entity Framework)"),
+    ("Experience with SQL databases and object-relational mapping technologies", "ORM (Hibernate / Entity Framework)"),
+    ("AI architectures spanning data ingestion, retrieval, reasoning layers", "data ingestion"),
+    ("robust data pipelines that ingest, process, and store unstructured data formats", "data ingestion"),
+    ("You'll build and run ingestion at real scale", "data ingestion"),
+    ("from ingesting and transforming large volumes of data", "data ingestion"),
+    # Vault wording, so the skill isn't flagged as missing.
+    ("Automated monthly emailed-CSV ingest into BigQuery", "data ingestion"),
+    ("Worked on multithreaded applications", "concurrency / multithreading"),
+    ("systems programming, concurrency, and API development", "concurrency / multithreading"),
+    ("Operating Systems, Multi-threaded/Multi-Process Applications, IPC", "concurrency / multithreading"),
+    ("push the boundary of what's possible in fraud detection", "fraud detection / prevention"),
+    ("deep learning to detect fraudulent behavior", "fraud detection / prevention"),
+    ("1-5 years experience in Java, Shell, Python development", "Bash/Shell"),
+    ("Experience in Shell and Python", "Bash/Shell"),
+    ("Experience with test-driven development is a plus", "testing (unit/automated)"),
+    ("Help design/build distributed real-time systems and features", "distributed systems"),
+    ("evaluation strategies, agent orchestration and tool integration", "AI agents / agentic AI / MCP"),
 ])
 def test_new_skills(text, skill):
     assert skill in taxonomy.find(text)
@@ -238,6 +274,17 @@ def test_oct_20_review_products_and_concepts():
         assert product in taxonomy.TOOL_TYPES, product
         assert taxonomy.RELATED[product] == platform
         assert taxonomy.category(platform), platform
+
+
+def test_dec_28_review_products_and_concepts():
+    for name in ["data ingestion", "concurrency / multithreading", "fraud detection / prevention"]:
+        assert taxonomy.category(name), name
+        assert not _is_tool(name), name
+    for name in ["SPARQL / Cypher", "ORM (Hibernate / Entity Framework)"]:
+        assert _is_tool(name), name
+        assert name in taxonomy.TOOL_TYPES, name
+        assert name in taxonomy.MEMBERS, name
+    assert taxonomy.category(taxonomy.RELATED["SPARQL / Cypher"])
 
 
 def test_named_api_products_and_node_get_their_own_skills():

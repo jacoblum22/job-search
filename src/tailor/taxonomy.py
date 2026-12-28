@@ -46,7 +46,9 @@ T = [
 ("Languages","Ruby",r"\bruby\b"),
 ("Languages","PowerShell",r"powershell"),
 ("Languages","VBA",r"\bvba\b|\bmacros?\b"),
-("Languages","Bash/Shell",r"\bbash\b|shell script"),
+# Bare "Shell" counts only next to another language ("Java, Shell, Python"): alone it can be the oil company.
+("Languages","Bash/Shell",r"\bbash\b|shell script|\bshell\b(?=(?:,|/| and| or|, and|, or)\s*(?:python|perl|ruby|java)\b)"
+ r"|(?:(?<=python, )|(?<=python and )|(?<=python or ))shell\b"),
 ("Cloud & DevOps","Linux/Unix",r"\blinux\b|\bunix\b"),
 ("Languages","Kotlin/Swift",r"\bkotlin\b|\bswift\b"),
 ("Languages","Rust",r"\brust\b"),
@@ -55,6 +57,8 @@ T = [
 ("Languages","kdb+/q",r"\bkdb\b"),
 # Salesforce's query language. RELATED links it to Salesforce.
 ("Languages","SOQL",r"\bsoql\b"),
+# Graph query languages. Capitalised Cypher only: lowercase "cypher" is a spelling of "cipher".
+("Languages","SPARQL / Cypher",r"\bsparql\b|(?-i:\bCypher\b)"),
 # Python/data libs
 ("Libraries","pandas",r"\bpandas\b"),
 ("Libraries","NumPy",r"\bnumpy\b"),
@@ -74,6 +78,9 @@ T = [
 ("Libraries","Vue",r"(?-i)\bVue(?:\.js)?\b"),
 ("Libraries","Spring",r"(?-i)\bSpring(?: Boot)?\b(?! (?:term|semester|break|20\d\d))"),
 ("Libraries","FastAPI/Flask/Django",r"fastapi|\bflask\b|django"),
+# Bare "ORM" is left out: "operational risk management (ORM)". Capitalised Hibernate only: lowercase is the verb.
+("Libraries","ORM (Hibernate / Entity Framework)",r"object.relational mapp|\borm (?:tools?|technolog|frameworks?|librar)|(?-i:\bHibernate\b|\bJPA2?\b)"
+ r"|entity framework|sqlalchemy"),
 # BI / analytics
 # Capitalised "Excel" is the tool; lowercase "excel" is usually the verb ("our people can excel").
 # A sentence that opens "Excel at" / "Excel in" is the verb too.
@@ -128,6 +135,9 @@ T = [
 ("Data platforms","Confluent",r"\bconfluent\b"),
 ("Data platforms","Hadoop/Hive",r"hadoop|\bhive\b|\bhbase\b|mapreduce"),
 ("Data platforms","ETL/ELT",r"\betl\b|\belt\b|extract, transform"),
+# Moving source data in. The bare verb "ingest" is left out: it also describes what a product does for its users.
+("Data platforms","data ingestion",r"\bingestions?\b|\bingesting (?:\w+ ){0,5}data\b|multi.source ingest|\bingest into\b"
+ r"|pipelines (?:that|to) ingest"),
 ("Data platforms","data pipelines",r"data pipelines?|etl pipelines?|ml pipelines?|pipelines? (?:for|that) data"),
 ("Data platforms","data warehouse",r"data warehous|warehouse|data lake|lakehouse"),
 ("Data platforms","data modeling",r"data model|dimensional model|star schema|fact (?:and|&) dimension|(?:fact|dimension) tables?|slowly changing dimension"),
@@ -199,10 +209,12 @@ T = [
  r"|experiment tracking|model registr|feature stores?"),
 ("Cloud & DevOps","MLflow",r"mlflow"),
 # Regression testing is re-running tests after a change, not statistical regression.
-("Cloud & DevOps","testing (unit/automated)",r"unit test|automated test|test automation|pytest|\btdd\b|(?-i:\bBDD\b)|behaviou?r.driven"
+("Cloud & DevOps","testing (unit/automated)",r"unit test|automated test|test automation|pytest|\btdd\b|test.driven|(?-i:\bBDD\b)|behaviou?r.driven"
  r"|regression test|integration test|end.to.end test"),
 ("Cloud & DevOps","microservices",r"microservice"),
-("Cloud & DevOps","distributed systems",r"distributed system"),
+("Cloud & DevOps","distributed systems",r"distributed (?:real.time |data |fault.tolerant )?system"),
+# Not concurrency tests (QA wording), "multiple concurrent projects", or French "rémunération concurrentielle".
+("Cloud & DevOps","concurrency / multithreading",r"multi.?thread(?:ed|ing)\b(?! (?:relationships?|stakeholders?))|\bconcurrency\b(?! tests?)|concurrent (?:programming|systems)"),
 # ML / stats methods
 ("ML & statistics","machine learning",r"machine learning|\bml\b|(?:un)?supervised learning|tree.based models?|random forests?|decision trees?"),
 ("ML & statistics","AI (any mention)",r"\bai\b|artificial intelligence"),
@@ -289,7 +301,8 @@ T = [
 ("Business tools","SharePoint",r"sharepoint"),
 ("Data platforms","GraphQL",r"graphql"),
 ("Data platforms","JSON",r"\bjson\b"),
-("ML & statistics","AI agents / agentic AI / MCP",r"agentic|ai agents?|\bmcp\b|model context protocol|langgraph|tool.calling|function.calling|\btool.use\b"),
+("ML & statistics","AI agents / agentic AI / MCP",r"agentic|ai agents?|\bmcp\b|model context protocol|langgraph|tool.calling|function.calling|\btool.use\b"
+ r"|agent orchestration|orchestrat(?:e|es|ing) (?:ai )?agents"),
 ("Cloud & DevOps","SDLC",r"\bsdlc\b|software development life ?cycle"),
 ("Cloud & DevOps","networking (TCP/IP)",r"tcp/ip|\btcp\b|\budp\b|networking protocols"),
 ("Cloud & DevOps","QA / UAT",r"\buat\b|user acceptance|quality assurance|acceptance testing|manual testing|exploratory testing|test (?:cases|plans)\b"
@@ -376,6 +389,8 @@ T = [
 # B2B marketing's lead funnel. Uppercase MQL only; "SQLs" is left out, it reads as the language.
 ("Domain knowledge","demand generation / lead funnel (MQLs)",r"demand gen(?:eration)?\b|(?-i:\bMQLs?\b)|marketing.qualified leads?"
  r"|(?:marketing|sales|lead) funnels?"),
+# Not hiring-scam notices ("recruitment fraud", "fraudulent job offers") or "Tofu, a fraud detection tool" (applicant screening).
+("Domain knowledge","fraud detection / prevention",r"\bfraud (?:detection(?! tools?,? to validate)|prevention|analytics|surveillance|investigations?|monitoring)|detect(?:ing)? fraud"),
 ("Domain knowledge","epidemiology / biostatistics",r"epidemiolog|biostatistic"),
 # Uppercase IoT: "NYSE: IOT" is a ticker.
 ("Domain knowledge","IoT / sensor data",r"(?-i:\bIoT\b)|internet of things|sensor data"),
@@ -445,7 +460,8 @@ RELATED = {"AWS S3": "AWS", "AWS Lambda": "AWS", "Amazon SageMaker": "AWS", "Ama
            "SQL stored procedures": "SQL", "Amazon SQS / SNS": "AWS", "Amazon ECS": "AWS",
            "Delta Lake": "Databricks", "Unity Catalog": "Databricks", "Snowflake Cortex": "Snowflake",
            "Dataform": "GCP", "Agentforce": "Salesforce/CRM", "ELK Stack": "Elasticsearch",
-           "SOQL": "Salesforce/CRM", "Acumatica": "ERP (SAP/Oracle/Workday)"}
+           "SOQL": "Salesforce/CRM", "Acumatica": "ERP (SAP/Oracle/Workday)",
+           "SPARQL / Cypher": "knowledge graphs / ontologies"}
 
 # The kind of tool each one is. An open list ("e.g. Tableau, QuickSight", "or similar tools")
 # takes its type from the tools it names, so any tool of that type can stand in. Excel isn't a
@@ -453,12 +469,13 @@ RELATED = {"AWS S3": "AWS", "AWS Lambda": "AWS", "Amazon SageMaker": "AWS", "Ama
 _TYPES = {
     "programming language": ["SQL", "Python", "R", "Java", "JavaScript", "TypeScript", "C#/.NET", "C/C++", "Go",
                              "Scala", "Julia", "Perl", "Ruby", "PowerShell", "VBA", "Bash/Shell", "Kotlin/Swift",
-                             "Rust", "MATLAB", "SAS", "PHP", "kdb+/q", "SOQL"],
+                             "Rust", "MATLAB", "SAS", "PHP", "kdb+/q", "SOQL", "SPARQL / Cypher"],
     "statistical software": ["SAS", "SPSS", "Stata", "MATLAB", "R", "Python", "Julia"],
     "ML framework": ["PyTorch", "TensorFlow/Keras", "JAX", "scikit-learn", "XGBoost/LightGBM", "Hugging Face",
                      "LangChain/LlamaIndex", "spaCy / NLTK", "vLLM"],
     "data library": ["pandas", "NumPy", "scikit-learn", "matplotlib/seaborn/plotly", "Jupyter"],
     "web framework": ["React", "FastAPI/Flask/Django", "Angular", "Vue", "Spring", "Node.js"],
+    "ORM": ["ORM (Hibernate / Entity Framework)"],
     "AI assistant": ["Claude / Claude Code", "ChatGPT", "GitHub Copilot", "Microsoft Copilot", "Cursor", "Codex",
                      "Gemini"],
     "BI / visualization tool": ["Power BI", "Tableau", "Looker", "Looker Studio", "Qlik", "Superset", "Metabase",
@@ -501,6 +518,9 @@ _TYPES = {
 MEMBERS: dict[str, dict[str, str]] = {
     "FastAPI/Flask/Django": {"FastAPI": r"fastapi", "Flask": r"\bflask\b", "Django": r"django"},
     "Salesforce/CRM": {"Salesforce": r"salesforce", "HubSpot": r"hubspot", "Dynamics 365": r"dynamics 365"},
+    "ORM (Hibernate / Entity Framework)": {"Hibernate": r"\bhibernate\b", "Entity Framework": r"entity framework",
+                                           "SQLAlchemy": r"sqlalchemy"},
+    "SPARQL / Cypher": {"SPARQL": r"\bsparql\b", "Cypher": r"\bcypher\b"},
     "spaCy / NLTK": {"spaCy": r"\b(?:med)?spacy\b", "NLTK": r"\bnltk\b"},
     "LangChain/LlamaIndex": {"LangChain": r"langchain|langgraph", "LlamaIndex": r"llamaindex"},
     "matplotlib/seaborn/plotly": {"matplotlib": r"matplotlib", "seaborn": r"seaborn", "plotly": r"plotly",
