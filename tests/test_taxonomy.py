@@ -49,6 +49,21 @@ from src.tailor import taxonomy
      "product analytics (funnels / cohorts / LTV)"),
     ("Strong SQLs and Python", "demand generation / lead funnel (MQLs)"),
     ("generate demand for our products", "demand generation / lead funnel (MQLs)"),
+    # Daily review, Dec 29 2026.
+    ("Our team works with modern programming technologies", "collaboration/teamwork"),
+    ("join a team working on live priorities", "collaboration/teamwork"),
+    ("a human always reviews AI-generated output", "LLM / AI evaluation"),
+    ("designers rapidly prototyping and iterating with AI-generated mockups", "LLM / AI evaluation"),
+    ("Canada's largest Indigenous-owned software testing and technology services company", "QA / UAT"),
+    ("deep experience in QA, software testing, and IT services", "QA / UAT"),
+    ("e-commerce solutions, software testing, branding support, and IT staffing", "QA / UAT"),
+    ("A small team that ships fast with coding agents", "AI-assisted coding"),
+    ("enabling AI-assisted engineering, and ensuring cloud-readiness", "AI-assisted coding"),
+    ("keep a clean work area and follow the dress code", "clean code / code quality"),
+    ("clean and safe building code inspections", "clean code / code quality"),
+    ("knowledge of ICD-10 coding standards", "clean code / code quality"),
+    ("optimize code quality", "query / performance tuning"),
+    ("adapt to the needs of each person and each family", "adaptability"),
 ])
 def test_false_matches_are_gone(text, wrong):
     assert wrong not in taxonomy.find(text)
@@ -203,6 +218,22 @@ def test_real_matches_still_work(text, right):
     ("Identify opportunities to automate repetitive reporting", "report / process automation"),
     ("automate manual processes where possible", "report / process automation"),
     ("conversion funnels and cohort retention", "product analytics (funnels / cohorts / LTV)"),
+    # Daily review, Dec 29 2026: real posting wording.
+    ("Familiarity with prompt engineering and AI-assisted coding tools is preferred", "AI-assisted coding"),
+    ("Familiarity with AI-assisted development tools", "AI-assisted coding"),
+    ("experience using coding agents with python in their workflow", "AI-assisted coding"),
+    ("Understanding of software testing, code quality, and programming best practices", "clean code / code quality"),
+    ("write clean and well-documented code", "clean code / code quality"),
+    ("Deliver secure, maintainable and testable code", "clean code / code quality"),
+    ("software development best practices, including coding standards", "clean code / code quality"),
+    ("Understanding of software testing, code quality, and programming best practices", "QA / UAT"),
+    ("review, analyze, test, and evaluate AI-generated code and technical responses", "LLM / AI evaluation"),
+    ("critically validate, verify, and integrate AI-generated code", "LLM / AI evaluation"),
+    ("software development principles, debugging, and code optimization", "query / performance tuning"),
+    ("manage multiple assignments", "time management / prioritization"),
+    ("adapt to evolving technical requirements", "adaptability"),
+    ("adapt quickly to changing client requirements", "adaptability"),
+    ("Strong teamwork and team working skills", "collaboration/teamwork"),
 ])
 def test_new_skills(text, skill):
     assert skill in taxonomy.find(text)
@@ -238,6 +269,11 @@ def test_oct_20_review_products_and_concepts():
         assert product in taxonomy.TOOL_TYPES, product
         assert taxonomy.RELATED[product] == platform
         assert taxonomy.category(platform), platform
+
+
+def test_dec_29_review_concepts():
+    for name in ["AI-assisted coding", "clean code / code quality"]:
+        assert not _is_tool(name), name
 
 
 def test_named_api_products_and_node_get_their_own_skills():
