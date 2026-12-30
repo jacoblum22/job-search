@@ -49,6 +49,34 @@ from src.tailor import taxonomy
      "product analytics (funnels / cohorts / LTV)"),
     ("Strong SQLs and Python", "demand generation / lead funnel (MQLs)"),
     ("generate demand for our products", "demand generation / lead funnel (MQLs)"),
+    # Daily review, Dec 30 2026.
+    ("structures and schemas, including Snowflake and Star schemas", "Snowflake"),
+    ("facts, dimensions, star/snowflake schemas", "Snowflake"),
+    ("relational databases, and object-oriented data models", "object-oriented programming"),
+    ("cloud cost (compute sizing, Photon, workload optimization)", "optimization / OR"),
+    ("cloud cost optimization, or data platform infrastructure", "optimization / OR"),
+    ("support the delivery of data solutions for Vancity initiatives", "independent / self-starter"),
+    ("this initiative provides access to career development opportunities", "independent / self-starter"),
+    ("using Unity Catalog to make data trustworthy and AI-ready", "integrity / trustworthiness"),
+    ("financial resilience for our members", "resilience / working under pressure"),
+    ("Amplitude is the leading AI analytics platform", "Amplitude / Mixpanel"),
+    ("in G2's Winter 2026 Report, Amplitude is the best-in-class solution", "Amplitude / Mixpanel"),
+    ("At Amplitude, our values guide how we show up", "Amplitude / Mixpanel"),
+    ("a genie in a bottle", "Databricks Genie"),
+    ("Databricks Assistant/Genie Code, GitHub Copilot", "Databricks Genie"),
+    ("provide a medallion signature guarantee", "medallion architecture (bronze / silver / gold)"),
+    ("Bronze, Silver and Gold sponsorship tiers", "medallion architecture (bronze / silver / gold)"),
+    ("follow CDC guidelines on vaccination", "incremental loads / CDC"),
+    ("make incremental process improvements", "incremental loads / CDC"),
+    ("clean and safe building code", "clean code / code quality"),
+    ("clean work area and follow the dress code", "clean code / code quality"),
+    ("ICD-10 coding standards", "clean code / code quality"),
+    ("Monitor website performance and provide reporting support", "web performance"),
+    ("our team ships fast with coding agents", "AI-assisted coding"),
+    ("enabling AI-assisted engineering", "AI-assisted coding"),
+    ("a human always reviews AI-generated output", "LLM / AI evaluation"),
+    ("We are a leading financial services company", "banking / financial services knowledge"),
+    ("experience with a leading financial services company", "banking / financial services knowledge"),
 ])
 def test_false_matches_are_gone(text, wrong):
     assert wrong not in taxonomy.find(text)
@@ -203,6 +231,39 @@ def test_real_matches_still_work(text, right):
     ("Identify opportunities to automate repetitive reporting", "report / process automation"),
     ("automate manual processes where possible", "report / process automation"),
     ("conversion funnels and cohort retention", "product analytics (funnels / cohorts / LTV)"),
+    # Daily review, Dec 30 2026: real posting wording.
+    ("Lakeflow (Connect, Spark Declarative Pipelines, Jobs)", "Databricks Lakeflow"),
+    ("Databricks Asset Bundles or Delta Live Tables", "Databricks Lakeflow"),
+    ("natural-language data access (e.g., Genie)", "Databricks Genie"),
+    ("infrastructure-as-code (e.g., Databricks Asset Bundles, Terraform)", "Databricks Asset Bundles"),
+    ("infrastructure-as-code principles", "Terraform/IaC"),
+    ("streaming and real-time data (Structured Streaming, Kafka)", "Spark/PySpark"),
+    ("Delta Lake, and a medallion architecture", "medallion architecture (bronze / silver / gold)"),
+    ("Lakehouse architecture (Bronze, Silver and Gold layers, OneLake)", "medallion architecture (bronze / silver / gold)"),
+    ("(Structured Streaming, Kafka) and change data capture", "incremental loads / CDC"),
+    ("real-time stream processing, CDC pipelines", "incremental loads / CDC"),
+    ("Tune queries, incremental models, and warehouse usage", "incremental loads / CDC"),
+    ("Applying DataOps and MLOps practices", "DataOps"),
+    ("Monitoring platform performance and cloud cost", "FinOps / cloud cost management"),
+    ("Understanding of FinOps principles", "FinOps / cloud cost management"),
+    ("Event-based data systems, timelines, or high-volume applications", "event-driven architecture"),
+    ("distributed systems, or event-driven architectures", "event-driven architecture"),
+    ("Write readable, maintainable, and well-tested code", "clean code / code quality"),
+    ("Browser instrumentation, rrweb, web performance, or developer tools", "web performance"),
+    ("Using AI coding assistants (e.g., GitHub Copilot)", "AI-assisted coding"),
+    ("Experience using AI-assisted development tools to improve productivity", "AI-assisted coding"),
+    ("privacy, and responsible AI considerations in a regulated financial services environment",
+     "banking / financial services knowledge"),
+    ("Experience in banking, credit unions, or financial services", "banking / financial services knowledge"),
+    ("facts, dimensions, star/snowflake schemas", "data modeling"),
+    ("including feature pipelines, vector search", "MLOps"),
+    ("model-serving integrations with Data Science teams", "model serving / inference optimization"),
+    ("reviewing and validating AI-generated code", "LLM / AI evaluation"),
+    ("Investigate customer issues, reproduce bugs, and verify fixes", "debugging / troubleshooting"),
+    ("Redash, Looker, Amplitude, AmoCRM", "Amplitude / Mixpanel"),
+    ("product event data (Amplitude or similar)", "Amplitude / Mixpanel"),
+    ("Hands-on experience with Snowflake", "Snowflake"),
+    ("takes initiative", "independent / self-starter"),
 ])
 def test_new_skills(text, skill):
     assert skill in taxonomy.find(text)
@@ -238,6 +299,18 @@ def test_oct_20_review_products_and_concepts():
         assert product in taxonomy.TOOL_TYPES, product
         assert taxonomy.RELATED[product] == platform
         assert taxonomy.category(platform), platform
+
+
+def test_dec_30_review_products_and_concepts():
+    for name in ["medallion architecture (bronze / silver / gold)", "incremental loads / CDC", "DataOps",
+                 "FinOps / cloud cost management", "event-driven architecture", "clean code / code quality",
+                 "web performance", "AI-assisted coding", "banking / financial services knowledge"]:
+        assert taxonomy.category(name), name
+        assert not _is_tool(name), name
+    for product in ["Databricks Lakeflow", "Databricks Genie", "Databricks Asset Bundles"]:
+        assert _is_tool(product), product
+        assert product in taxonomy.TOOL_TYPES, product
+        assert taxonomy.RELATED[product] == "Databricks"
 
 
 def test_named_api_products_and_node_get_their_own_skills():
