@@ -49,6 +49,50 @@ from src.tailor import taxonomy
      "product analytics (funnels / cohorts / LTV)"),
     ("Strong SQLs and Python", "demand generation / lead funnel (MQLs)"),
     ("generate demand for our products", "demand generation / lead funnel (MQLs)"),
+    # Daily review, Jan 2 2027.
+    ("statistical modeling, econometrics, or control theory", "KPIs/metrics"),
+    ("behavioral biometrics", "KPIs/metrics"),
+    ("Support carrier onboarding as well as delivery warehouse transition initiatives", "data warehouse"),
+    ("drones counting warehouse inventory", "data warehouse"),
+    ("move data from operational into analytical platform", "analytical thinking"),
+    ("Develop action plans associated with improvement initiatives", "independent / self-starter"),
+    ("this initiative provides access to career development", "independent / self-starter"),
+    ("Reports to: Site Director", "reporting"),
+    ("Build a command-line interface", "Bash/Shell"),
+    ("Visual Basic .NET", "VBA"),
+    ("open-source control software", "Git"),
+    ("use Excel, Access to parking", "Microsoft Access"),
+    ("a step function change in revenue", "AWS Step Functions"),
+    ("founded by Luigi Rossi", "Luigi"),
+    ("the OPA office", "IaC testing / policy (Terratest, TFLint, Checkov, OPA)"),
+    ("Amazon SageMaker, Bedrock", "Amazon SageMaker Unified Studio"),
+    ("Experience with Google Cloud Platform", "cloud computing"),
+    ("We leverage the latest advancements in cloud computing", "cloud computing"),
+    ('web services platform in the cloud ("cloud computing")', "cloud computing"),
+    ("prevent cross-site scripting", "scripting"),
+    ("shell scripting", "scripting"),
+    ("clean and safe building code", "clean code / code quality"),
+    ("clean work area and follow the dress code", "clean code / code quality"),
+    ("ICD-10 coding standards", "clean code / code quality"),
+    ("help advance AI development", "AI-assisted coding"),
+    ("A small team that ships fast with coding agents", "AI-assisted coding"),
+    ("Vision Batch Processors", "batch processing"),
+    ("each batch of samples", "batch processing"),
+    ("harmful if ingested", "data ingestion"),
+    ("medallion signature guarantee", "medallion architecture (bronze / silver / gold)"),
+    ("Bronze, Silver and Gold sponsorship tiers", "medallion architecture (bronze / silver / gold)"),
+    ("CDC guidelines on vaccination", "incremental loads / CDC"),
+    ("incremental process improvements", "incremental loads / CDC"),
+    ("nucleic acid extraction", "data consistency (ACID / eventual consistency)"),
+    ("container orchestration tools", "workflow orchestration"),
+    ("LLM orchestration tools", "workflow orchestration"),
+    ("build and run AI-orchestrated workflows", "workflow orchestration"),
+    ("knowledge of software supply chain controls", "supply chain / logistics knowledge"),
+    ("Transportation All-hands, Supply Chain quarterly meeting", "supply chain / logistics knowledge"),
+    ("issues of interest such as food system labour, supply chain vulnerability", "supply chain / logistics knowledge"),
+    ("Department: Engineering, Advanced Manufacturing", "manufacturing knowledge"),
+    ("fluent English (native or bilingual level)", "French / bilingual (English-French)"),
+    ("maintaining the bilingual data structures", "French / bilingual (English-French)"),
 ])
 def test_false_matches_are_gone(text, wrong):
     assert wrong not in taxonomy.find(text)
@@ -203,6 +247,77 @@ def test_real_matches_still_work(text, right):
     ("Identify opportunities to automate repetitive reporting", "report / process automation"),
     ("automate manual processes where possible", "report / process automation"),
     ("conversion funnels and cohort retention", "product analytics (funnels / cohorts / LTV)"),
+    # Daily review, Jan 2 2027: real posting wording.
+    ("AWS Glue (databases, tables, crawlers, and jobs), AWS Lake Formation", "AWS Lake Formation"),
+    ("Practical experience with Amazon SageMaker Unified Studio (SMUS)", "Amazon SageMaker Unified Studio"),
+    ("additional data governance tools such as Amazon DataZone", "Amazon DataZone"),
+    ("Lambda, Athena, Redshift, and Step Functions", "AWS Step Functions"),
+    ("containerized workloads (ECS/EKS)", "Amazon EKS"),
+    ("containerized workloads (ECS/EKS)", "Amazon ECS"),
+    ("Terraform testing and policy tools (Terratest, tflint, Checkov, OPA)",
+     "IaC testing / policy (Terratest, TFLint, Checkov, OPA)"),
+    ("orchestration tools (Airflow, Luigi)", "Luigi"),
+    ("orchestration tools (Airflow, Luigi)", "workflow orchestration"),
+    ("orchestrating workflows using tools like Apache Airflow", "workflow orchestration"),
+    ("Next.js / React", "Next.js"),
+    ("NestJS / Node.js", "NestJS"),
+    ("deep hands-on experience in cloud infrastructure engineering", "cloud computing"),
+    ("Familiarity with cloud services (AWS, GCP, or Azure)", "cloud computing"),
+    ("batch and near-real-time data pipelines on AWS", "batch processing"),
+    ("scalable data pipelines that ingest, transform, and deliver high-quality data", "data ingestion"),
+    ("maintain ETL/ELT workflows to ingest, cleanse, transform, and move data", "data ingestion"),
+    ("Familiarity with data lakehouse and medallion patterns", "medallion architecture (bronze / silver / gold)"),
+    ("Implement incremental data loads", "incremental loads / CDC"),
+    ("build and support reliable, restartable data pipelines", "idempotency / safe reruns"),
+    ("safe rerun and deduplication strategies", "idempotency / safe reruns"),
+    ("safe rerun and deduplication strategies", "data quality / validation"),
+    ("work with ACID-compliant data tables", "data consistency (ACID / eventual consistency)"),
+    ("dashboards, SQL, scripting, APIs, or workflow automation", "scripting"),
+    ("Follow established coding, security, data governance, testing, and documentation standards",
+     "clean code / code quality"),
+    ("Write readable, maintainable, and well-tested code", "clean code / code quality"),
+    ("outils de programmation assistée par intelligence artificielle (Claude Code, Copilot)", "AI-assisted coding"),
+    ("Using AI coding assistants", "AI-assisted coding"),
+    ("statistical modeling, econometrics, or control theory", "econometrics"),
+    ("statistical modeling, econometrics, or control theory", "control theory"),
+    ("2-4 years of experience in Supply Chain operations preferred", "supply chain / logistics knowledge"),
+    ("with an interest in supply chain planning", "supply chain / logistics knowledge"),
+    ("Familiarity with ERP systems, manufacturing operations", "manufacturing knowledge"),
+    ("le parfait bilinguisme français/anglais (oral et écrit) est requis", "French / bilingual (English-French)"),
+    ("French language skills considered an asset", "French / bilingual (English-French)"),
+    # Wordings the existing entries missed.
+    ("networking (VPC, subnets, security groups)", "networking (TCP/IP)"),
+    ("infrastructure code using IaC best practices", "Terraform/IaC"),
+    ("Contribute to infrastructure-as-code", "Terraform/IaC"),
+    ("Troubleshoot and tune PySpark jobs", "query / performance tuning"),
+    ("Git or another source-control platform", "Git"),
+    ("Experience with source control systems", "Git"),
+    ("version control (Git) and command-line tools", "Bash/Shell"),
+    ("designing and maintaining data schemas", "relational databases / database design"),
+    ("masking, and audit-logging requirements", "data privacy / security"),
+    ("Microsoft Office Suite (Excel, PowerPoint, Access, Word)", "Microsoft Access"),
+    ("Knowledge in SQL, Visual Basic, Google BigQuery", "VBA"),
+    ("webhooks, authentification, mapping de données", "APIs / REST"),
+    ("implement analyses and prototypes, design experiments", "A/B testing / experimentation"),
+    ("expertise in operational research", "optimization / OR"),
+    ("Ability to learn new tools, solve problems methodically", "curiosity / learning"),
+    ("Ability to learn new tools, solve problems methodically", "problem solving"),
+    ("You've taken the initiative to explore digital assets", "independent / self-starter"),
+    ("experience in a lakehouse or warehouse environment", "data warehouse"),
+    ("Create basic reports", "reporting"),
+    # French postings.
+    ("notamment l’apprentissage automatique et l’intelligence artificielle", "machine learning"),
+    ("notamment l’apprentissage automatique et l’intelligence artificielle", "AI (any mention)"),
+    ("pipelines de données orchestrés dans un environnement infonuagique", "data pipelines"),
+    ("pipelines de données orchestrés dans un environnement infonuagique", "workflow orchestration"),
+    ("pipelines de données orchestrés dans un environnement infonuagique", "cloud computing"),
+    ("Assurer une gouvernance appropriée des données", "data governance"),
+    ("SQL et conception de bases de données", "relational databases / database design"),
+    ("Docker / conteneurisation", "Docker"),
+    ("Expérience en gestion de projets", "project management"),
+    ("Baccalauréat ou maîtrise en science des données, en statistique", "Bachelor's degree"),
+    ("Baccalauréat ou maîtrise en science des données, en statistique", "Master's degree"),
+    ("Baccalauréat ou maîtrise en science des données, en statistique", "statistics"),
 ])
 def test_new_skills(text, skill):
     assert skill in taxonomy.find(text)
@@ -238,6 +353,28 @@ def test_oct_20_review_products_and_concepts():
         assert product in taxonomy.TOOL_TYPES, product
         assert taxonomy.RELATED[product] == platform
         assert taxonomy.category(platform), platform
+
+
+def test_jan_2_review_products_and_concepts():
+    for name in ["cloud computing", "batch processing", "data ingestion", "idempotency / safe reruns",
+                 "medallion architecture (bronze / silver / gold)", "incremental loads / CDC",
+                 "data consistency (ACID / eventual consistency)", "workflow orchestration", "scripting",
+                 "clean code / code quality", "AI-assisted coding", "econometrics", "control theory",
+                 "supply chain / logistics knowledge", "manufacturing knowledge",
+                 "French / bilingual (English-French)"]:
+        assert taxonomy.category(name), name
+        assert not _is_tool(name), name
+    iac = "IaC testing / policy (Terratest, TFLint, Checkov, OPA)"
+    for product, platform in [("AWS Lake Formation", "AWS"), ("Amazon SageMaker Unified Studio", "AWS"),
+                              ("Amazon DataZone", "AWS"), ("AWS Step Functions", "AWS"), ("Amazon EKS", "AWS"),
+                              ("Next.js", "React"), ("NestJS", "Node.js"), (iac, "Terraform/IaC")]:
+        assert _is_tool(product), product
+        assert product in taxonomy.TOOL_TYPES, product
+        assert taxonomy.RELATED[product] == platform
+        assert taxonomy.category(platform), platform
+    assert "Luigi" in taxonomy.TOOL_TYPES
+    assert taxonomy.members("Terratest, tflint, Checkov, OPA")[iac] == {"Terratest", "TFLint", "Checkov",
+                                                                       "Open Policy Agent"}
 
 
 def test_named_api_products_and_node_get_their_own_skills():
